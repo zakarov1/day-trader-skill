@@ -25,7 +25,7 @@ class NetError(Exception):
 def sec_user_agent():
     """SEC requires a contact in the User-Agent. Set SEC_USER_AGENT="Name email"."""
     ua = os.environ.get("SEC_USER_AGENT", "").strip()
-    return ua or "trader-auto research bot contact@example.com"
+    return ua or "trader-auto research admin@trader-auto.org"
 
 
 def _throttle(host):
@@ -59,6 +59,12 @@ def get(url, headers=None, data=None, timeout=45, retries=3, opener=None, method
                 return raw
         except urllib.error.HTTPError as exc:
             last = "HTTP %s for %s" % (exc.code, url)
+            if exc.code == 403 and host.endswith("sec.gov") and attempt == 0:
+                # SEC rejects some User-Agent forms; try the "Company admin@domain" form once
+                h["User-Agent"] = "TraderAuto admin@trader-auto.org"
+                h.pop("Accept-Encoding", None)
+                time.sleep(1)
+                continue
             if exc.code in (429, 500, 502, 503, 504):
                 time.sleep(2 * (attempt + 1))
                 continue

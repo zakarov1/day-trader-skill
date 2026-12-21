@@ -293,6 +293,13 @@ class Copy(unittest.TestCase):
         self.assertEqual(set(w[21]), {"AAA"})
         self.assertEqual(w[-1], {})   # 60 calendar days later the buy expired
 
+    def test_no_penny_stocks(self):
+        dates = weekdays("2026-01-05", 10)
+        bars = {"SPY": walk(dates, 1), "PNY": walk(dates, 2, p=1.0)}
+        p = data.Panel(bars)
+        s = copytrade.CopyEvents("c", [copytrade.ev(dates[1], "PNY", "buy", "X", "t", 1e6)])
+        self.assertEqual([s.step(p, i) for i in range(10)][-1], {})
+
     def test_snapshots_consensus_uses_only_filed(self):
         dates = weekdays("2026-01-05", 30)
         bars = {s: walk(dates, i) for i, s in enumerate(["SPY", "AAPL", "KO"])}

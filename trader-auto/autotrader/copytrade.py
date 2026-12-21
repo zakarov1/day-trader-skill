@@ -187,6 +187,7 @@ def congress_senate(cache, since, offline=False, log=print):
             return out
     if listing is None:
         return out
+    fails = 0
     for row in json.loads(listing.decode()):
         # [first, last, office, link html, filed mm/dd/yyyy]
         try:
@@ -205,11 +206,18 @@ def congress_senate(cache, since, offline=False, log=print):
             try:
                 if op is None:
                     op, tok = _senate_session()
-                html = net.get(SENATE + m.group(1), opener=op).decode("utf-8", "replace")
+                html = net.get(SENATE + m.group(1), opener=op,
+                               headers={"Referer": SENATE + "/search/"}).decode("utf-8", "replace")
                 hit = json.dumps(parse_senate_ptr(html)).encode()
                 cache.write(rel, hit)
+                fails = 0
             except net.NetError as exc:
-                log("senate %s: %s" % (m.group(1), exc))
+                fails += 1
+                if fails <= 3:
+                    log("senate %s: %s" % (m.group(1), exc))
+                if fails >= 10:
+                    log("senate: 10 report pages refused in a row; using the listing only")
+                    break
                 continue
         who = ("%s %s" % (first, last)).strip()
         for d in json.loads(hit.decode()):
@@ -566,6 +574,8 @@ def superinvestors(cache, offline=False, log=print, today=None):
             rows = [r for r in parse_dataroma_grand(html) if r[0]]
             if rows:
                 cache.write(rel, json.dumps(rows).encode())
+            else:
+                log("dataroma: page came back without the holdings table (%d bytes)" % len(html))
         except net.NetError as exc:
             log("dataroma: %s" % exc)
     return _snapshots(cache, "dataroma", "grand-", "Dataroma superinvestors", top=15)
@@ -653,6 +663,8 @@ def ark(cache, offline=False, log=print, today=None):
 
 # ================================================================= strategies
 
+MIN_PRICE = 5.0   # never copy into stocks under $5 (penny stocks, same rule as the desk)
+
 class CopyEvents(Strategy):
     """Hold what the copied traders disclosed buying: each buy is held for
     `hold_days` calendar days after disclosure, or until the same actor
@@ -694,7 +706,8 @@ class CopyEvents(Strategy):
             del self.live[k]
         score, actors = {}, {}
         for (actor, sym), v in self.live.items():
-            if panel.px(sym, i) is None:
+            px = panel.px(sym, i)
+            if px is None or px < MIN_PRICE:
                 continue
             score[sym] = score.get(sym, 0.0) + math.log10(max(v["usd"], 1000))
             actors.setdefault(sym, set()).add(actor)
@@ -744,7 +757,7 @@ class CopySnapshots(Strategy):
         score = {}
         for s in latest.values():
             for sym, w in s["weights"].items():
-                if panel.px(sym, i) is not None:
+                if (panel.px(sym, i) or 0) >= MIN_PRICE:
                     score[sym] = score.get(sym, 0.0) + w
         ranked = sorted(((v, k) for k, v in score.items()), reverse=True)[:self.top]
         tot = sum(v for v, _ in ranked)

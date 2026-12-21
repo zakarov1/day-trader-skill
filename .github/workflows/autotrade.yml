@@ -29,6 +29,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # the branch head, so the latest results are on disk
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
