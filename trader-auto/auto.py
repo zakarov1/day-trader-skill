@@ -7,6 +7,7 @@
     python3 auto.py desk                # one meeting of the six-seat day-trading desk
     python3 auto.py tick                # what the scheduler calls: desk every 30 min in
                                         # market hours, the long-term rebalance once a day
+    python3 auto.py mark                # price the account now, redraw LIVE.md
     python3 auto.py status              # the latest results
     python3 auto.py resume              # turn the drawdown kill switch back off
 
@@ -25,7 +26,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from autotrader import engine, net, report  # noqa: E402
+from autotrader import engine, live, net, report  # noqa: E402
 from autotrader import desk as deskmod  # noqa: E402
 
 
@@ -141,8 +142,20 @@ def cmd_tick(cfg, args):
         with open(stamp, "w") as fh:
             fh.write(now.date().isoformat())
         ran.append("core")
+    if is_open and cfg["broker"] == "paper":
+        book = engine.desk_book(cfg) if cfg["desk"].get("enabled") else None
+        m = live.mark(cfg, book, engine.ny_now().strftime("%Y-%m-%d %H:%M"))
+        if m:
+            ran.append("live mark %.2f" % m["total"])
     print("tick %s NY: market %s, ran %s" % (now.strftime("%Y-%m-%d %H:%M"),
                                              "open" if is_open else "closed", ran or "nothing"))
+    return 0
+
+
+def cmd_mark(cfg, args):
+    book = engine.desk_book(cfg) if cfg["desk"].get("enabled") else None
+    m = live.mark(cfg, book, engine.ny_now(_now_utc(args)).strftime("%Y-%m-%d %H:%M"))
+    print(m or "no paper account yet")
     return 0
 
 
@@ -169,7 +182,8 @@ def cmd_resume(cfg, args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["backtest", "run", "desk", "tick", "status", "resume"])
+    ap.add_argument("cmd", choices=["backtest", "run", "desk", "tick", "mark", "status",
+                                       "resume"])
     ap.add_argument("--config", default=os.path.join(HERE, "config.json"))
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -180,7 +194,7 @@ def main(argv=None):
     cfg = engine.load_config(args.config)
     try:
         return {"backtest": cmd_backtest, "run": cmd_run, "desk": cmd_desk, "tick": cmd_tick,
-                "status": cmd_status, "resume": cmd_resume}[args.cmd](cfg, args)
+                "mark": cmd_mark, "status": cmd_status, "resume": cmd_resume}[args.cmd](cfg, args)
     except net.NetError as exc:
         print("trader-auto: %s" % exc, file=sys.stderr)
         return 2

@@ -472,6 +472,30 @@ class EndToEnd(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_live_mark_and_chart(self):
+        from autotrader import live
+        tmp = tempfile.mkdtemp()
+        try:
+            cfg = {"results_dir": tmp}
+            p = brokers.PaperBroker(os.path.join(tmp, "paper-account.json"), 750, "EUR")
+            p.fund(1.0, "2026-12-21 12:33")
+            p.execute([{"sym": "SPY", "side": "buy", "qty": 1, "usd": 500}], {"SPY": 500},
+                      "2026-12-21 12:33")
+            p.save()
+            d = desk.DeskBook(os.path.join(tmp, "d.json"), 250, "EUR")
+            m1 = live.mark(cfg, d, "2026-12-21 13:05", prices={"SPY": 500, data.FX_EURUSD: 1.0})
+            m2 = live.mark(cfg, d, "2026-12-21 13:35", prices={"SPY": 550, data.FX_EURUSD: 1.0})
+            self.assertGreater(m2["total"], m1["total"])
+            marks = brokers.PaperBroker(os.path.join(tmp, "paper-account.json")).s["marks"]
+            self.assertEqual(marks[0]["total"], 1000.0)   # seeded at the start amount
+            self.assertEqual(len(marks), 3)
+            svg = open(os.path.join(tmp, "live.svg"), encoding="utf-8").read()
+            self.assertIn('fill="#000000"', svg)
+            md = open(os.path.join(tmp, "LIVE.md"), encoding="utf-8").read()
+            self.assertIn("| SPY |", md)
+        finally:
+            shutil.rmtree(tmp)
+
     def test_ny_clock(self):
         self.assertEqual(engine.ny_now(dt.datetime(2026, 7, 1, 14, 0)).hour, 10)
         self.assertEqual(engine.ny_now(dt.datetime(2026, 12, 1, 14, 0)).hour, 9)

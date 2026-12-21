@@ -27,14 +27,14 @@ def svg_lines(series, w=760, h=260, title=""):
     pad = 36
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" '
            'viewBox="0 0 %d %d" font-family="Helvetica,Arial,sans-serif" font-size="12">'
-           % (w, h, w, h), '<rect width="100%" height="100%" fill="#ffffff"/>',
-           '<text x="%d" y="18" font-weight="bold" fill="#222">%s</text>' % (pad, title)]
+           % (w, h, w, h), '<rect width="100%" height="100%" fill="#000000"/>',
+           '<text x="%d" y="18" font-weight="bold" fill="#ffffff">%s</text>' % (pad, title)]
     for k in range(5):
         y = pad + (h - 2 * pad) * k / 4
         v = hi - (hi - lo) * k / 4
-        out.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#e5e5e5"/>'
+        out.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#2a2a2a"/>'
                    % (pad, w - 10, y, y))
-        out.append('<text x="2" y="%.1f" fill="#777">%s</text>' % (y + 4, "{:,.0f}".format(v)
+        out.append('<text x="2" y="%.1f" fill="#aaaaaa">%s</text>' % (y + 4, "{:,.0f}".format(v)
                                                                    if hi > 50 else "%.2f" % v))
     lx = pad
     for label, color, s in series:
@@ -50,7 +50,7 @@ def svg_lines(series, w=760, h=260, title=""):
                    % (color, " ".join(pts)))
         out.append('<rect x="%d" y="%d" width="10" height="10" fill="%s"/>'
                    % (lx, h - 18, color))
-        out.append('<text x="%d" y="%d" fill="#333">%s</text>' % (lx + 14, h - 9, label))
+        out.append('<text x="%d" y="%d" fill="#dddddd">%s</text>' % (lx + 14, h - 9, label))
         lx += 20 + 8 * len(label)
     out.append("</svg>")
     return "\n".join(out)
@@ -143,8 +143,8 @@ def write(results_dir, ev, acct, desk=None):
     L = []
     L.append("# trader-auto results")
     L.append("")
-    L.append("Updated %s New York time. Broker: **%s**. Paper money, not financial advice."
-             % (ev["now_ny"], acct["broker"]))
+    L.append("Updated %s New York time. Broker: **%s**. Paper money, not financial advice. "
+             "Live value every 30 minutes: [LIVE.md](LIVE.md)." % (ev["now_ny"], acct["broker"]))
     L.append("")
     start = acct.get("start_amount")
     hist = acct.get("history") or []
@@ -261,15 +261,15 @@ def write(results_dir, ev, acct, desk=None):
         fh.write("\n".join(L) + "\n")
 
     if len(hist) >= 2:
-        svg = svg_lines([("account (%s)" % ccy, "#1f6feb", [h["equity"] for h in hist])],
+        svg = svg_lines([("account (%s)" % ccy, "#3d9bff", [h["equity"] for h in hist])],
                         title="Paper account value")
         if svg:
             _save(os.path.join(results_dir, "account.svg"), svg)
     meta_eq = equity(ev["meta_returns"][rep_i:], 100.0)
     spy_r = ev["results"]["benchmark_spy"]["run"]["returns"][rep_i:]
     step = max(1, len(meta_eq) // 400)
-    svg = svg_lines([("allocator", "#1f6feb", meta_eq[::step]),
-                     ("S&P 500", "#999999", equity(spy_r, 100.0)[::step])],
+    svg = svg_lines([("allocator", "#3d9bff", meta_eq[::step]),
+                     ("S&P 500", "#8a8a8a", equity(spy_r, 100.0)[::step])],
                     title="Backtest: 100 invested on %s" % panel.dates[rep_i])
     if svg:
         _save(os.path.join(results_dir, "backtest.svg"), svg)
