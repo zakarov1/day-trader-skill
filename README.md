@@ -73,6 +73,36 @@ or in the `SEC_USER_AGENT` environment variable.
 | `/trader-analyst` | Earnings Analyst | Reads earnings reports and sums up what changed. |
 | `/trader-pelosi` | Pelosi Tracker | Reads Congress's stock-trade disclosures the minute they are filed. |
 
+## Autopilot: `/trader-auto`
+
+A twelfth skill, and the one exception to "nothing trades without your yes":
+it is built for **paper money** and runs by itself, so its record can be
+judged before anyone risks a cent.
+
+- **11 rule-based strategies**: multi-asset trend, 12-month momentum, stock
+  momentum, dual momentum, RSI(2) mean reversion, Donchian breakouts, low
+  volatility, crypto trend, risk parity, sector rotation, and SPY as the bar.
+- **9 copy-trading strategies** from public disclosures: Congress (House and
+  Senate PTRs, and Nancy Pelosi alone), SEC Form 4 insider buying and insider
+  clusters, 13F holdings of 17 famous funds, Schedule 13D activist stakes,
+  Dataroma's superinvestors, and ARK Invest's daily trades.
+- **A six-seat day-trading desk** (scanner, news checker, entry/exit,
+  risk, skeptic, desk lead), with Claude in the seats if you add an API key,
+  fixed rules otherwise. Money rules are code: 0.5% risk per trade, 10% max
+  per position, bracket exits, flat before the close.
+- **An allocator** that backtests every strategy walk-forward after costs and
+  gives capital to the ones that are working; **risk limits in code** (20% per
+  asset, 30% crypto, a 25% drawdown kill switch).
+- **A built-in paper account** (EUR 1,000 by default) or Alpaca paper, run every
+  30 minutes by `.github/workflows/autotrade.yml`, with a results page at
+  `trader-auto/live/REPORT.md`.
+
+```bash
+python3 trader-auto/auto.py backtest     # every strategy and the allocator
+python3 trader-auto/auto.py run          # rebalance the paper account
+python3 trader-auto/auto.py tick         # what the schedule runs
+```
+
 ## How to use it
 
 Everything lands in a `trader/` folder in your project, and each skill reads

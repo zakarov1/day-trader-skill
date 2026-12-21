@@ -1,0 +1,69 @@
+name: autotrade
+
+# trader-auto on a schedule: the day-trading desk every 30 minutes in US market
+# hours, the long-term rebalance once a day near the close. Paper money.
+# Results are committed to trader-auto/live/ (REPORT.md is the results page).
+
+on:
+  schedule:
+    - cron: "5,35 13-20 * * 1-5"   # UTC; the script checks the real NYSE session
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run the long-term rebalance now"
+        type: boolean
+        default: false
+  push:
+    branches: [autotrader-live]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autotrade
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools (pdftotext for House PTRs, the Claude SDK for the desk)
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils
+          pip install -q anthropic
+      - uses: actions/cache/restore@v4
+        with:
+          path: trader-auto/.cache
+          key: autotrade-${{ github.run_id }}
+          restore-keys: autotrade-
+      - name: Tick
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DESK_MODEL: ${{ secrets.DESK_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || format('trader-auto {0}@users.noreply.github.com', github.repository_owner) }}
+        run: |
+          cfg=trader-auto/config.json; [ -f "$cfg" ] || cfg=trader-auto/config.example.json
+          python3 trader-auto/auto.py tick --config "$cfg" ${{ inputs.force && '--force' || '' }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: trader-auto/.cache
+          key: autotrade-${{ github.run_id }}
+      - name: Commit the results
+        run: |
+          git config user.name "trader-auto"
+          git config user.email "trader-auto@users.noreply.github.com"
+          git add trader-auto/live
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "trader-auto results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
