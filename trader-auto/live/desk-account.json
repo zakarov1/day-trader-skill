@@ -54,6 +54,31 @@
    "opened": [],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-21 13:16",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "ASTS 32.29 +14.8% vol 5.4x\nONDS 5.20 +11.0% vol 2.1x"
+    ],
+    [
+     "NEWS",
+     "ASTS: HARD - AST SpaceMobile stock soars on deal with big 3 telecom giants (Yahoo Finance, 2h ago)\nONDS: HARD - ONDS Stock On Track To Hit Over 1 Month High: Army\u2019s DZYNE Contract Selection A \u2018Massive Win,\u2019 Says Oppenheimer (Stocktwits, 0h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "ASTS: fading, price in the lower half of today's range. WAIT\nONDS: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -64,6 +89,11 @@
   },
   {
    "at": "2026-12-21 12:46",
+   "equity_usd": 267.44,
+   "equity": 250.0
+  },
+  {
+   "at": "2026-12-21 13:16",
    "equity_usd": 267.44,
    "equity": 250.0
   }

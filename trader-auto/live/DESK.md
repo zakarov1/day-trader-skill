@@ -2,6 +2,33 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-21 13:16 (rules)
+
+**SCANNER**
+
+```
+ASTS 32.29 +14.8% vol 5.4x
+ONDS 5.20 +11.0% vol 2.1x
+```
+**NEWS**
+
+```
+ASTS: HARD - AST SpaceMobile stock soars on deal with big 3 telecom giants (Yahoo Finance, 2h ago)
+ONDS: HARD - ONDS Stock On Track To Hit Over 1 Month High: Army’s DZYNE Contract Selection A ‘Massive Win,’ Says Oppenheimer (Stocktwits, 0h ago)
+```
+**SKEPTIC**
+
+```
+ASTS: fading, price in the lower half of today's range. WAIT
+ONDS: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-21 12:46 (rules)
 
 **SCANNER**
