@@ -1,0 +1,17 @@
+{
+  "description": "trader-broker's order gate: an Alpaca order call runs only if trader-risk passed that exact order today and the user's yes for it is recorded today. Fails closed.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*alpaca.*__(place_.*order|replace_order.*|close_all_positions|exercise_options_position)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/trader-broker/ticket.py\" gate",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

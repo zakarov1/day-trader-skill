@@ -49,7 +49,13 @@ def plan(**kw):
     return tm.normalize_plan(raw)
 
 
+REEL = {"block": 1, "slippage_bps": 0}   # the reel's sim.py: bar-by-bar draws, no slippage
+REEL_FLAGS = ["--block", "1", "--slippage", "0"]
+
+
 def machine(p=None, text=TEXT, now=NOW_UTC, **kw):
+    for k, v in REEL.items():
+        kw.setdefault(k, v)
     return tm.time_machine(text, p or plan(), now, **kw)
 
 
@@ -73,7 +79,9 @@ def et(ts):
     return tm.to_eastern(tm.utc_of(ts))
 
 
-def run(argv):
+def run(argv, reel=True):
+    if reel and argv and argv[0] in ("run", "chart") and "--from" not in argv:
+        argv = list(argv) + REEL_FLAGS
     out, err = io.StringIO(), io.StringIO()
     with redirect_stdout(out), redirect_stderr(err):
         code = tm.main(argv)
@@ -423,7 +431,8 @@ class Plans(unittest.TestCase):
         # stop 362.00, 2R target 368.54: 33.5 % vs 62.4 % looks lopsided, but 2R only needs a third
         doc = machine(plan(stop=362.0, target=368.54, stop_rule="pct"))
         m = doc["mc"]
-        self.assertEqual((m["r_at_target"], m["p_target"], m["p_stop"], m["avg_R"]), (2.0, 0.3345, 0.6238, 0.068))
+        self.assertEqual((m["r_at_target"], m["p_target"], m["p_stop"], m["avg_R"]), (2.0, 0.3345, 0.6238, 0.067))
+        # 0.068 before bars that open through the stop or the target filled at their open
         self.assertEqual(doc["verdict"], "Close to break-even: at 2R the target has to come first in 33 % of the "
                                          "replays that hit one side; it did in 35 % (target first 33.5 % vs stop "
                                          "first 62.4 %).")
@@ -612,3 +621,49 @@ class Cli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BlocksAndSlippage(unittest.TestCase):
+    """The default replay: one-hour blocks from one past session, 2 bps on market fills."""
+
+    def test_defaults_are_blocks_and_slippage(self):
+        m = tm.time_machine(TEXT, plan(), NOW_UTC, replays=2000)["mc"]
+        self.assertEqual((m["block"], m["slippage_bps"]), (tm.BLOCK_BARS, tm.SLIPPAGE_BPS))
+        self.assertAlmostEqual(m["p_target"] + m["p_stop"] + m["p_neither"], 1.0, places=6)
+
+    def test_same_seed_same_numbers(self):
+        a = machine(replays=1000, block=12, slippage_bps=2)["mc"]
+        b = machine(replays=1000, block=12, slippage_bps=2)["mc"]
+        self.assertEqual(a, b)
+
+    def test_slippage_only_costs(self):
+        a = machine(replays=2000, block=12, slippage_bps=0)["mc"]
+        b = machine(replays=2000, block=12, slippage_bps=10)["mc"]
+        self.assertEqual((a["p_target"], a["p_stop"]), (b["p_target"], b["p_stop"]))   # same paths
+        self.assertLess(b["avg_R"], a["avg_R"])
+
+    def test_whole_sessions_replay_one_day_each(self):
+        pool = [[(1.0, 1.0, 1.0, 1.0 + 0.001 * s) for s in range(3)] for _ in range(tm.SESSION_BARS)]
+        m = tm.simulate(pool, 100.0, 90.0, 200.0, 10, 30, replays=300, seed=1, window=0, block=78,
+                        slippage_bps=0)
+        # every bar of a replay comes from one session: its close is 100 * (1 + 0.001 s) ** 20
+        finals = {round(p[-1], 4) for p in m["sample_paths"]}
+        self.assertLessEqual(len(finals), 3)
+
+    def test_a_gap_through_the_stop_fills_at_the_open(self):
+        pool = [[(0.95, 0.95, 0.94, 0.95)] for _ in range(tm.SESSION_BARS)]   # every bar opens 5 % down
+        m = tm.simulate(pool, 100.0, 98.0, 110.0, 10, 20, replays=10, seed=1, window=0, block=1,
+                        slippage_bps=0)
+        self.assertEqual(m["p_stop"], 1.0)
+        self.assertAlmostEqual(m["avg_R"], -2.5, places=3)    # filled at 95, not 98: -5 / 2
+
+    def test_limits(self):
+        with self.assertRaises(tm.TMError):
+            machine(block=0)
+        with self.assertRaises(tm.TMError):
+            machine(slippage_bps=-1)
+        code, _, err = run(["run", "--offline", TSLA, "--symbol", "TSLA", "--date", "2026-10-19", "--entry", "364.18",
+                            "--stop", "358.32", "--target", "370.04", "--entry-time", "10:15 AM",
+                            "--now", "2026-10-19 10:49", "--block", "79"], reel=False)
+        self.assertIn("--block", err)
+        self.assertEqual(code, 1)

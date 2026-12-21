@@ -52,7 +52,10 @@ Project-local instead of global: copy the same folders into your repo's
 top of a chat and it runs as a mode. You lose the Python tools, but the method
 works.
 
-The tools need Python 3.8 or newer. Nothing to pip install. The SEC tools
+The tools need Python 3.8 or newer. Nothing to pip install. Every script
+imports `trader-common/tradercore.py` (New York time, the NYSE calendar and
+the order fingerprint), so copy `trader-common` along with the skills; the
+`cp -r trader-*` above does. The SEC tools
 (news filings, the analyst) ask you to identify yourself: put your name and
 email in `trader/config.json` (`"sec_user_agent": "Your Name you@example.com"`)
 or in the `SEC_USER_AGENT` environment variable.
@@ -99,10 +102,13 @@ An example, the trade in the reel: Tesla, Monday October 19 2026, real data.
 4. **`/trader-exit`** set the plan before the entry: stop at the range's
    midpoint, 358.32, so 5.86 a share at risk; target one times that risk,
    370.04; flat by 3:55 PM either way.
-5. **`/trader-timemachine`** replayed the rest of the day 10,000 times, each
-   5-minute candle drawn from TSLA's own candles at that time of day over the
-   previous 59 sessions (seed 19, so anyone can repeat it): target first
-   29.4 %, stop first 25.5 %, still open at the close 45.1 %. It also re-ran
+5. **`/trader-timemachine`** replayed the rest of the day 10,000 times, in
+   one-hour runs of 5-minute candles copied from TSLA's own past sessions at
+   that time of day over the previous 59 sessions, with 2 bps of slippage on
+   every market fill (seed 19, so anyone can repeat it): target first
+   27.5 %, stop first 22.6 %, still open at the close 49.9 %. (The reel drew
+   each candle separately with no slippage, `--block 1 --slippage 0`:
+   29.4 %, 25.5 %, 45.1 %.) It also re-ran
    the same rule on those 59 real sessions: it fired 33 times, 13 hit the
    target, 15 the stop, 5 neither. Its verdict: close to a coin flip. That is
    the point of looking before you risk a dollar.
@@ -150,7 +156,8 @@ python3 -m unittest discover -s tests -v
 The tests run offline, on fixtures cut from real data: TSLA's 5-minute bars
 for the 60 days to October 19 2026, the 10:15 AM opening-range scan, Yahoo's
 TSLA headlines that morning, the House Clerk's 2026 index, real PTR text and
-real XBRL facts. They reproduce every number in the example above.
+real XBRL facts. They reproduce every number in the example above. GitHub Actions runs them
+on Python 3.8, 3.12 and 3.13 on every push and pull request.
 
 ## Fine print
 
@@ -161,7 +168,11 @@ yourself, and talk to a licensed professional if you need advice.
 
 **No trade goes through until you say yes.** Only `/trader-broker` can lead to
 an order, and only after `/trader-risk` passes that exact order and you type
-yes for it in the chat. Set your brokerage tool to "Needs approval" in Claude
+yes for it in the chat. In Claude Code the plugin also installs a hook
+(`hooks/hooks.json`) that runs before every Alpaca order call and refuses it
+unless its arguments match an order that `/trader-risk` passed today and you
+said yes to today, once per yes. Claude Desktop chats do not run hooks, so
+there the Allow once card is the hard stop. Set your brokerage tool to "Needs approval" in Claude
 (Customize, Connectors, tool permissions), never "Always allow", so Claude's
 own "Allow once / Deny" card is a second check. No options, margin, short
 selling or leverage unless you turn them on.
@@ -210,6 +221,9 @@ trader-broker/      SKILL.md, ticket.py, claude_desktop_config.example.json
 trader-alerts/      SKILL.md, alerts.py, alerts.example.json
 trader-analyst/     SKILL.md, facts.py, metrics.example.json
 trader-pelosi/      SKILL.md, ptr.py
+trader-common/      tradercore.py: New York time, NYSE calendar, order fingerprint (shared)
+hooks/              hooks.json: the order gate (Claude Code plugin)
+.github/workflows/  tests.yml: the unittest suite on every push
 tests/              unittest suite + offline fixtures
 ```
 

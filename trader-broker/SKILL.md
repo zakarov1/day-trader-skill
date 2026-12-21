@@ -39,9 +39,10 @@ python3 "${CLAUDE_SKILL_DIR}/ticket.py" result --index 1 --status placed --broke
 python3 "${CLAUDE_SKILL_DIR}/ticket.py" fill --symbol TSLA --side sell --qty 8 --price 370.04
 python3 "${CLAUDE_SKILL_DIR}/ticket.py" flatten --symbol TSLA --qty 8
 python3 "${CLAUDE_SKILL_DIR}/ticket.py" log
+echo '{"tool_name":"mcp__alpaca__place_stock_order","tool_input":{...}}' | python3 "${CLAUDE_SKILL_DIR}/ticket.py" gate   # what the hook runs
 ```
 
-`ticket.py` never talks to a broker. It renders tickets, checks that a reply
+`ticket.py` never talks to a broker. Its `gate` command is the hook that stands between Claude and the order tool. It renders tickets, checks that a reply
 is a real yes for that order, builds the flatten ticket, and keeps the log in
 `trader/state/broker.json`. `--now "2026-10-19 10:15"` pins the clock (New York time).
 
@@ -114,6 +115,24 @@ against its source on 2026-10-20 (version 2.4.0).
 In Claude Code instead of Claude Desktop, keep the order tool on ask in
 `.claude/settings.json`: `"permissions": {"ask": ["mcp__alpaca__place_stock_order"]}`,
 and never put an order tool in `allow`.
+
+**The code-level gate (Claude Code).** Installed as a plugin, this pack ships a
+PreToolUse hook (`hooks/hooks.json`) that runs `ticket.py gate` before every
+Alpaca order call. It lets `place_stock_order` through only when its
+arguments match, field for field, an order in `trader/orders.json` that
+trader-risk passed today and that the user said yes to today, and only once
+per yes. It blocks option, crypto, replace, close-all and exercise calls
+outright, and any error blocks too. Copied the folders instead of installing
+the plugin? Add the same hook to `.claude/settings.json`, with the path to
+your copy:
+
+```json
+{"hooks": {"PreToolUse": [{"matcher": "mcp__.*alpaca.*__(place_.*order|replace_order.*|close_all_positions|exercise_options_position)",
+  "hooks": [{"type": "command", "command": "python3 ~/.claude/skills/trader-broker/ticket.py gate"}]}]}}
+```
+
+Claude Desktop chats do not run hooks: there the Allow once card is the hard
+gate, so keep `place_stock_order` on Needs approval.
 
 **Bracket orders on Alpaca.** `place_stock_order` takes
 `take_profit_limit_price` and `stop_loss_stop_price` (and an optional

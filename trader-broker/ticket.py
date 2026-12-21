@@ -35,16 +35,17 @@ New York dates; --now "2026-10-19 10:15" pins the clock.
 
 import argparse
 import datetime
-import hashlib
 import json
 import os
 import re
 import sys
 
-ALPACA_FIELDS = ("symbol", "side", "qty", "notional", "type", "time_in_force", "limit_price",
-                 "stop_price", "trail_price", "trail_percent", "extended_hours", "client_order_id",
-                 "order_class", "take_profit_limit_price", "stop_loss_stop_price",
-                 "stop_loss_limit_price", "advanced_instructions")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "trader-common"))
+from tradercore import (  # noqa: E402  shared with every skill: one copy, no drift
+    _nth_sunday, eastern_offset, to_eastern, eastern_to_utc, ALPACA_FIELDS, fingerprint,
+    rec_day,
+)
+
 STRING_FIELDS = ("qty", "notional", "limit_price", "stop_price", "trail_price", "trail_percent",
                  "take_profit_limit_price", "stop_loss_stop_price", "stop_loss_limit_price")
 TIF_WORDS = {"day": "good for today", "gtc": "good until canceled", "opg": "at the open",
@@ -60,34 +61,6 @@ class TicketError(Exception):
 
 
 # ---------------------------------------------------------------- time (New York, no tz files)
-
-def _nth_sunday(year, month, n):
-    d = datetime.date(year, month, 1)
-    d += datetime.timedelta(days=(6 - d.weekday()) % 7)
-    return d + datetime.timedelta(weeks=n - 1)
-
-
-def eastern_offset(utc):
-    """Hours from UTC for New York: -4 in daylight time, -5 otherwise.
-    DST runs from 2:00 a.m. on the second Sunday of March to 2:00 a.m. on the
-    first Sunday of November (US rule since 2007)."""
-    y = utc.year
-    start = datetime.datetime.combine(_nth_sunday(y, 3, 2), datetime.time(7, 0))   # 2:00 EST
-    end = datetime.datetime.combine(_nth_sunday(y, 11, 1), datetime.time(6, 0))    # 2:00 EDT
-    naive = utc.replace(tzinfo=None)
-    return -4 if start <= naive < end else -5
-
-
-def to_eastern(utc):
-    return utc.replace(tzinfo=None) + datetime.timedelta(hours=eastern_offset(utc))
-
-
-def eastern_to_utc(local):
-    for off in (-4, -5):
-        utc = local - datetime.timedelta(hours=off)
-        if eastern_offset(utc) == off:
-            return utc
-    return local + datetime.timedelta(hours=5)
 
 
 def parse_now(text):
@@ -135,18 +108,7 @@ def write_json(path, data):
     os.replace(tmp, path)
 
 
-def rec_day(rec):
-    """The trading day a decision belongs to: its "date" (the day it was made under), else the day of "at"."""
-    return str(rec.get("date") or str(rec.get("at", ""))[:10])
-
-
 # ---------------------------------------------------------------- the order
-
-def fingerprint(order):
-    """Same function as trader-risk/check.py: identifies the exact order."""
-    core = {k: order[k] for k in ALPACA_FIELDS if k in order and order[k] is not None}
-    blob = json.dumps(core, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
 
 
 def _str_num(v):
@@ -646,6 +608,70 @@ def cmd_log(a):
     return 0
 
 
+# ---------------------------------------------------------------- the code-level gate (a PreToolUse hook)
+
+STOCK_ORDER_TOOL = "place_stock_order"
+
+
+def _norm(args):
+    """Tool arguments as place_stock_order compares them: our field names, numbers as strings."""
+    return {k: (_str_num(v) if k in STRING_FIELDS else v)
+            for k, v in (args or {}).items() if k in ALPACA_FIELDS and v is not None}
+
+
+def gate_decision(tool_name, args, orders, risk, state, today):
+    """(allow, why, index). Allow only a stock order whose exact arguments match an
+    order that trader-risk passed today and that the user said yes to today, and
+    only once per yes. Everything else is refused."""
+    short = str(tool_name or "").rsplit("__", 1)[-1]
+    if short != STOCK_ORDER_TOOL:
+        return False, "%s is not a stock order; this pack only approves place_stock_order" % short, None
+    want = _norm(args)
+    if not want:
+        return False, "the order call has no arguments", None
+    for i, order in enumerate(orders, 1):
+        if tool_input(order) != want:
+            continue
+        fp = fingerprint(order)
+        rv, why = risk_verdict(risk, fp, today)
+        if rv is None:
+            return False, why, i
+        if rv.get("verdict") != "PASS":
+            return False, "trader-risk blocked this order: " + "; ".join(rv.get("reasons", [])), i
+        rec = latest(state, fp, today)
+        if not rec or rec.get("status") != "approved":
+            return False, "no yes from the user is recorded today for order %d (ticket.py approve)" % i, i
+        if rec.get("gate_passed_at"):
+            return False, ("this yes was already used at %s; record the result (ticket.py result) and ask "
+                           "the user again for a new order" % rec["gate_passed_at"]), i
+        return True, "order %d: trader-risk PASS and the user's yes, both today" % i, i
+    return False, "these arguments match no order in trader/orders.json, word for word", None
+
+
+def cmd_gate(a):
+    """Claude Code PreToolUse hook. Reads the hook's JSON on stdin; exit 0 allows the
+    call, exit 2 blocks it and tells Claude why. Any error blocks: it fails closed."""
+    try:
+        event = json.load(sys.stdin)
+        base = event.get("cwd") or os.getcwd()
+        for k in ("orders", "config", "risk", "state"):
+            path = getattr(a, k)
+            if not os.path.isabs(path):
+                setattr(a, k, os.path.join(base, path))
+        orders, cfg, risk, state, today, now = _load(a)
+        ok, why, idx = gate_decision(event.get("tool_name"), event.get("tool_input"), orders, risk, state, today)
+        if ok:
+            rec = latest(state, fingerprint(orders[idx - 1]), today)
+            rec["gate_passed_at"] = ny_iso(now)
+            write_json(a.state, state)
+            print("trader-broker gate: allowed, %s" % why)
+            return 0
+    except Exception as e:  # noqa: BLE001  fail closed on anything
+        why = "the gate could not check this order (%s: %s)" % (type(e).__name__, e)
+    print("trader-broker gate: BLOCKED, %s. No order was sent." % why, file=sys.stderr)
+    return 2
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Order tickets and your yes (trader-broker). Never places orders.")
     sub = ap.add_subparsers(dest="cmd")
@@ -700,6 +726,8 @@ def main(argv=None):
     p.add_argument("--plan", default="trader/plan.json")
     p.add_argument("--config", default="trader/config.json")
     clock(p)
+    p = sub.add_parser("gate", help="PreToolUse hook: allow an order call only after a PASS and a yes")
+    common(p)
     p = sub.add_parser("log", help="today's decisions")
     p.add_argument("--state", default="trader/state/broker.json")
     clock(p)
@@ -710,7 +738,7 @@ def main(argv=None):
         return 1
     try:
         return {"show": cmd_show, "approve": cmd_approve, "decline": cmd_decline, "result": cmd_result,
-                "fill": cmd_fill, "flatten": cmd_flatten, "log": cmd_log}[a.cmd](a)
+                "fill": cmd_fill, "flatten": cmd_flatten, "log": cmd_log, "gate": cmd_gate}[a.cmd](a)
     except TicketError as e:
         print("ticket.py: %s" % e, file=sys.stderr)
         return 1

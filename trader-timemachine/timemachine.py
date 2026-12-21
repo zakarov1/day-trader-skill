@@ -14,24 +14,32 @@ session in the data.
     python3 timemachine.py chart                        # ASCII fan chart of the replays
     python3 timemachine.py chart --from trader/timemachine.json
 
-How the replays work (the reel's sim.py, same algorithm, same random draws):
+How the replays work (--block 1 --slippage 0 is the reel's sim.py, same random draws):
   1. Fetch 60 days of 5-minute bars (Yahoo v8 chart, range=60d interval=5m;
      one request). Keep only FULL sessions before the plan's date: 78 bars,
      9:30 to 4:00 New York time. Half days, gaps and today are left out.
   2. The pool: for every bar slot 1..77 of the day, each past session's bar as
      ratios to the previous bar's close: (open, high, low, close) / prev close.
-  3. One replay starts at the entry price and walks the rest of the session.
-     For each bar i it picks a slot j = i + randint(-window, window), kept in
-     1..77, then one past bar from pool[j] (random.choice), and scales it to
-     the current price. The stop is checked before the target in every bar,
+  3. One replay starts at the entry price and walks the rest of the session
+     in blocks of --block bars (default 12, one hour). At the start of each
+     block it picks one past session and a shift d = randint(-window, window);
+     bar i of the block is that session's bar i + d (kept in 1..77), scaled
+     to the current price. Consecutive bars from one day keep its momentum
+     and volatility, which bar-by-bar draws throw away. --block 1 is the
+     reel's sim.py: every bar its own slot j = i + randint(-window, window)
+     and one past bar from pool[j] (random.choice). --block 78 follows one
+     past session for the whole replay. The stop is checked before the target in every bar,
      so a bar that touches both counts as the stop (the conservative call).
   4. Outcomes: "target" or "stop" (whichever was touched first), or "neither"
      when the trade is still open at --until (default 16:00, the close, or
      13:00 on an NYSE early-close day).
      "green" = target first, or above the entry at --until (below for a sell).
-     R = the target's R at the target, -1 at the stop, otherwise
-     (price at --until - entry) / risk. A gap through the stop still counts
-     -1R here; a real fill can be worse.
+     R = (exit fill - entry fill) / the plan's risk. Market fills (the
+     entry, the stop, the exit at --until) lose --slippage basis points
+     (default 2). A bar that opens through the stop fills at its open, so a
+     gap costs more than -1R. The take-profit is a limit: it fills at the
+     target, or at the open if the bar gaps past it. With --slippage 0 and no
+     gap, R is the target's R at the target and -1 at the stop.
   5. The price at --until: median and the 5th to 95th percentile of all
      replays (pct(a, q) = sorted a at index int(q * n)). The fan chart uses a
      second run of 2,000 paths with the same seed. The histogram has 24 bins
@@ -78,6 +86,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "trader-common"))
+from tradercore import (  # noqa: E402  shared with every skill: one copy, no drift
+    EPOCH, NYSE_EARLY_CLOSE, _nth_sunday, eastern_offset, to_eastern, eastern_to_utc, utc_of,
+)
+
 UA = "Mozilla/5.0 (compatible; day-trader-skill/2.0; +https://github.com/Jakeschincariol/day-trader-skill)"
 PAUSE = 0.5          # seconds between requests: be polite to free endpoints
 BACKOFF = 5.0        # seconds to wait once after a 429
@@ -94,13 +107,9 @@ HIST_BINS = 24
 COIN_FLIP = 0.05     # verdict thresholds, see the docstring
 STRONG = 0.15
 MANY_NEITHER = 0.40
-EPOCH = datetime.datetime(1970, 1, 1)
+BLOCK_BARS = 12       # block bootstrap: one hour of bars in a row from one past session
+SLIPPAGE_BPS = 2.0    # market fills this many basis points worse
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
-NYSE_EARLY_CLOSE = {  # 1:00 p.m. ET, from https://www.nyse.com/markets/hours-calendars (read 2026-10-13)
-    "2026-11-27": "day after Thanksgiving",
-    "2026-12-24": "Christmas Eve",
-    "2027-11-26": "day after Thanksgiving",
-}
 EARLY_MIN = 13 * 60
 
 
@@ -108,35 +117,7 @@ class TMError(Exception):
     pass
 
 
-# ---------------------------------------------------------------- time (copied from trader-alerts)
-
-def _nth_sunday(year, month, n):
-    d = datetime.date(year, month, 1)
-    d += datetime.timedelta(days=(6 - d.weekday()) % 7)
-    return d + datetime.timedelta(weeks=n - 1)
-
-
-def eastern_offset(utc):
-    """Hours from UTC for New York: -4 in daylight time, -5 otherwise.
-    DST runs from 2:00 a.m. on the second Sunday of March to 2:00 a.m. on the
-    first Sunday of November (US rule since 2007)."""
-    y = utc.year
-    start = datetime.datetime.combine(_nth_sunday(y, 3, 2), datetime.time(7, 0))   # 2:00 EST
-    end = datetime.datetime.combine(_nth_sunday(y, 11, 1), datetime.time(6, 0))    # 2:00 EDT
-    naive = utc.replace(tzinfo=None)
-    return -4 if start <= naive < end else -5
-
-
-def to_eastern(utc):
-    return utc.replace(tzinfo=None) + datetime.timedelta(hours=eastern_offset(utc))
-
-
-def eastern_to_utc(local):
-    for off in (-4, -5):
-        utc = local - datetime.timedelta(hours=off)
-        if eastern_offset(utc) == off:
-            return utc
-    return local + datetime.timedelta(hours=5)
+# ---------------------------------------------------------------- time
 
 
 def parse_now(text):
@@ -151,10 +132,6 @@ def parse_now(text):
     if dt.tzinfo is None:
         return eastern_to_utc(dt)
     return (dt - dt.utcoffset()).replace(tzinfo=None)
-
-
-def utc_of(ts):
-    return EPOCH + datetime.timedelta(seconds=int(ts))
 
 
 def parse_clock(text, what):
@@ -346,59 +323,88 @@ def pct(a, q):
     return a[min(len(a) - 1, int(q * len(a)))]
 
 
-def simulate(pool, entry, stop, target, k, last, replays=10000, seed=19, window=2, side="buy"):
-    """Monte Carlo replays of bars k+1..last. Same draws and order as the reel's sim.py."""
+def simulate(pool, entry, stop, target, k, last, replays=10000, seed=19, window=2, side="buy",
+             block=BLOCK_BARS, slippage_bps=SLIPPAGE_BPS):
+    """Monte Carlo replays of bars k+1..last.
+
+    block: bars drawn in a row from ONE past session (a block bootstrap), so a
+    replay keeps that day's momentum and volatility for the length of the
+    block. 1 = every bar from a different session (the reel's sim.py, same
+    draws); 78 or more = one past session for the whole replay.
+    slippage_bps: market fills (the entry, a stop, the exit at --until) are
+    this many basis points worse. A bar that opens through the stop fills at
+    its open, not at the stop. The take-profit is a limit: no slippage."""
     long = side == "buy"
     risk = (entry - stop) if long else (stop - entry)
     r_target = round(((target - entry) if long else (entry - target)) / risk, 4)
+    slip = slippage_bps / 10000.0
+    sgn = 1 if long else -1
+    entry_fill = entry * (1 + sgn * slip)
+    n_sess = len(pool[1])
 
     def slot(rng, i):
         return i if window == 0 else min(SESSION_BARS - 1, max(1, i + rng.randint(-window, window)))
 
+    def bars(rng):
+        """The replay's bars k+1..last as (o, h, l, c) ratios."""
+        if block <= 1:
+            choice = rng.choice
+            for i in range(k + 1, last + 1):
+                yield choice(pool[slot(rng, i)])
+            return
+        left = 0
+        for i in range(k + 1, last + 1):
+            if left == 0:
+                s_ix = rng.randrange(n_sess)
+                shift = 0 if window == 0 else rng.randint(-window, window)
+                left = block
+            left -= 1
+            yield pool[min(SESSION_BARS - 1, max(1, i + shift))][s_ix]
+
     rng = random.Random(seed)
-    choice = rng.choice
-    outcomes, closes, paths = [], [], []
+    outcomes, closes, Rs, paths = [], [], [], []
     for n in range(replays):
         p = entry
-        outcome = None
+        outcome, exit_px = None, None
         keep = n < SAMPLE_PATHS
         path = [entry]
-        for i in range(k + 1, last + 1):
-            o, h, l, c = choice(pool[slot(rng, i)])
-            hi, lo, cl = p * h, p * l, p * c
+        for o, h, l, c in bars(rng):
+            op, hi, lo, cl = p * o, p * h, p * l, p * c
             if outcome is None:
                 if long:
                     if lo <= stop:
                         outcome = "stop"        # both inside one bar: count the loss (conservative)
+                        exit_px = min(stop, op) * (1 - slip)
                     elif hi >= target:
                         outcome = "target"
+                        exit_px = max(target, op)
                 else:
                     if hi >= stop:
                         outcome = "stop"
+                        exit_px = max(stop, op) * (1 + slip)
                     elif lo <= target:
                         outcome = "target"
+                        exit_px = min(target, op)
             p = cl
             if keep:
                 path.append(round(p, 2))
+        if outcome is None:
+            exit_px = p * (1 - sgn * slip)
         outcomes.append(outcome or "close")
         closes.append(p)
+        Rs.append(sgn * (exit_px - entry_fill) / risk)
         if keep:
             paths.append(path)
     cnt = {x: outcomes.count(x) for x in ("target", "stop", "close")}
-    green = sum(1 for o, p in zip(outcomes, closes)
-                if o == "target" or (o == "close" and (p > entry if long else p < entry)))
-    Rs = [r_target if o == "target" else -1.0 if o == "stop" else ((p - entry) if long else (entry - p)) / risk
-          for o, p in zip(outcomes, closes)]
+    green = sum(1 for r in Rs if r > 0)
     srt = sorted(closes)
     # percentile bands per bar for the fan chart: a second run of 2,000 paths, same seed
     rng = random.Random(seed)
-    choice = rng.choice
     allp = []
     for n in range(BAND_PATHS):
         p = entry
         path = [entry]
-        for i in range(k + 1, last + 1):
-            o, h, l, c = choice(pool[slot(rng, i)])
+        for o, h, l, c in bars(rng):
             p = p * c
             path.append(p)
         allp.append(path)
@@ -414,7 +420,8 @@ def simulate(pool, entry, stop, target, k, last, replays=10000, seed=19, window=
         if 0 <= b < HIST_BINS:
             bins[b] += 1
     return {
-        "replays": replays, "seed": seed, "window": window, "bars_left": last - k,
+        "replays": replays, "seed": seed, "window": window, "block": block,
+        "slippage_bps": slippage_bps, "bars_left": last - k,
         "p_target": round(cnt["target"] / replays, 4), "p_stop": round(cnt["stop"] / replays, 4),
         "p_neither": round(cnt["close"] / replays, 4), "p_green": round(green / replays, 4),
         "median_close": round(pct(srt, 0.5), 2), "p5_close": round(pct(srt, 0.05), 2),
@@ -676,12 +683,17 @@ def verdict_notes(mc):
     return notes
 
 
-def time_machine(text, plan, now_utc, replays=10000, seed=19, window=2, until=None, source="yahoo"):
+def time_machine(text, plan, now_utc, replays=10000, seed=19, window=2, until=None, source="yahoo",
+                 block=BLOCK_BARS, slippage_bps=SLIPPAGE_BPS):
     """Chart JSON text + a normalized plan -> the timemachine.json document."""
     if not 1 <= replays <= 1000000:
         raise TMError("--replays must be between 1 and 1,000,000")
     if not 0 <= window <= 10:
         raise TMError("--window must be between 0 and 10 bars")
+    if not 1 <= block <= SESSION_BARS:
+        raise TMError("--block must be between 1 and %d bars" % SESSION_BARS)
+    if not 0 <= slippage_bps <= 100:
+        raise TMError("--slippage must be between 0 and 100 basis points")
     sym = plan["symbol"]
     result = chart_result(text, sym)
     meta, bars, dropped = parse_bars(result, now_utc)
@@ -721,7 +733,8 @@ def time_machine(text, plan, now_utc, replays=10000, seed=19, window=2, until=No
         raise TMError("only %d full session(s) of %s before %s in the data; the time machine needs at least %d"
                       % (len(sessions), sym, plan["date"], MIN_SESSIONS))
     pool = build_pool(sessions)
-    mc = simulate(pool, plan["entry"], plan["stop"], plan["target"], k, last, replays, seed, window, plan["side"])
+    mc = simulate(pool, plan["entry"], plan["stop"], plan["target"], k, last, replays, seed, window, plan["side"],
+                  block, slippage_bps)
     mc = dict(mc, until=clock24(until_min), pool_sessions=len(sessions), pool_from=sessions[0][0],
               pool_to=sessions[-1][0],
               band_times=[clock24(OPEN_MIN + 5 * (j + 1)) for j in range(k, last + 1)])
@@ -759,6 +772,19 @@ def pc(x):
     return "%.1f %%" % (100.0 * x)
 
 
+def draw_line(sym, m):
+    """How the replays drew their bars, in one sentence."""
+    src = "%s's own 5-min bars at the same time of day (+-%d bars) over its last %d full sessions (%s to %s)" % (
+        sym, m["window"], m["pool_sessions"], m["pool_from"], m["pool_to"])
+    block = m.get("block", 1)
+    if block <= 1:
+        return "Each bar is drawn whole from %s." % src
+    if block >= SESSION_BARS:
+        return "Each replay follows one past session, bar for bar, from %s." % src
+    return ("Bars are drawn in runs of %d (%d minutes) from one past session at a time, so each run keeps "
+            "that day's momentum: %s." % (block, 5 * block, src))
+
+
 def report(doc):
     p, m, h = doc["plan"], doc["mc"], doc["history"]
     long = p["side"] == "buy"
@@ -771,8 +797,7 @@ def report(doc):
            p["target"], ("%g" % r), p["risk_per_share"]),
         "%s replays of the rest of the session, %s to %s (%d five-minute bars), seed %d."
         % ("{:,}".format(m["replays"]), p["entry_time"], until, m["bars_left"], m["seed"]),
-        "Each bar is drawn whole from %s's own 5-min bars at the same time of day (+-%d bars) over its last "
-        "%d full sessions (%s to %s)." % (p["symbol"], m["window"], m["pool_sessions"], m["pool_from"], m["pool_to"]),
+        draw_line(p["symbol"], m),
         "",
         "  target first   %s" % pc(m["p_target"]),
         "  stop first     %s" % pc(m["p_stop"]),
@@ -782,8 +807,10 @@ def report(doc):
         "",
         "  Price at %s: median %.2f, 90 %% of replays between %.2f and %.2f."
         % (until, m["median_close"], m["p5_close"], m["p95_close"]),
-        "  Average R: %+.3f (R = the %.2f risk: %sR at the target, -1R at the stop)."
-        % (m["avg_R"], p["risk_per_share"], ("+%g" % m["r_at_target"]), ),
+        ("  Average R: %+.3f (R = the %.2f risk: %sR at the target, -1R at the stop)."
+         % (m["avg_R"], p["risk_per_share"], ("+%g" % m["r_at_target"]), ) if not m.get("slippage_bps") else
+         "  Average R: %+.3f (R = the %.2f risk, after %g bps on each market fill and stops filled past a gap)."
+         % (m["avg_R"], p["risk_per_share"], m["slippage_bps"])),
         "",
     ]
     if h.get("rule"):
@@ -874,7 +901,8 @@ def compute(a):
         text, source = read_offline(a.offline, plan["symbol"]), "offline"
     else:
         text, source = fetch_chart(plan["symbol"]), "yahoo"
-    return time_machine(text, plan, now, a.replays, a.seed, a.window, a.until, source)
+    return time_machine(text, plan, now, a.replays, a.seed, a.window, a.until, source,
+                        a.block, a.slippage)
 
 
 def cmd_run(a):
@@ -928,6 +956,10 @@ def main(argv=None):
         p.add_argument("--replays", type=int, default=10000)
         p.add_argument("--seed", type=int, default=19)
         p.add_argument("--window", type=int, default=2, help="draw from the same time of day +- this many bars")
+        p.add_argument("--block", type=int, default=BLOCK_BARS,
+                       help="bars in a row from one past session (1 = the reel's bar-by-bar draws, 78 = whole sessions)")
+        p.add_argument("--slippage", type=float, default=SLIPPAGE_BPS,
+                       help="basis points lost on each market fill (entry, stop, exit at --until)")
         p.add_argument("--until", help="end each replay at this time (default 16:00, the close)")
         p.add_argument("--offline", metavar="FILE", help="a saved Yahoo chart JSON (.json or .json.gz), no network")
         p.add_argument("--now", help='pretend it is this time ("2026-10-19 10:15" New York, or ISO with Z)')
