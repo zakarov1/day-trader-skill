@@ -496,6 +496,35 @@ class EndToEnd(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_feed_for_the_watch_page(self):
+        from autotrader import live
+        tmp = tempfile.mkdtemp()
+        try:
+            cfg = {"results_dir": tmp}
+            p = brokers.PaperBroker(os.path.join(tmp, "paper-account.json"), 750, "EUR")
+            p.fund(1.0, "2026-12-21 12:33")
+            p.execute([{"sym": "SPY", "side": "buy", "qty": 1, "usd": 500}], {"SPY": 500},
+                      "2026-12-21 12:33")
+            p.save()
+            before = open(os.path.join(tmp, "paper-account.json")).read()
+            d = desk.DeskBook(os.path.join(tmp, "d.json"), 250, "EUR")
+            f1 = live.feed(cfg, d, None, now=1766400000,
+                           prices={"SPY": 500, data.FX_EURUSD: 1.0})
+            f2 = live.feed(cfg, d, f1, now=1766400060,
+                           prices={"SPY": 510, data.FX_EURUSD: 1.0})
+            self.assertEqual(len(f2["points"]), 2)
+            self.assertGreater(f2["total"], f1["total"])
+            self.assertEqual(f2["holdings"][0]["s"], "SPY")
+            self.assertAlmostEqual(f2["holdings"][0]["pnl"], 2.0, delta=0.3)
+            self.assertEqual(f2["trades"][0]["s"], "SPY")
+            f3 = live.feed(cfg, d, f2, now=1766403600, market_open=False,
+                           prices={"SPY": 520, data.FX_EURUSD: 1.0})
+            self.assertEqual(len(f3["points"]), 2)      # no new point when closed
+            self.assertEqual(open(os.path.join(tmp, "paper-account.json")).read(), before)
+            json.dumps(f3)
+        finally:
+            shutil.rmtree(tmp)
+
     def test_ny_clock(self):
         self.assertEqual(engine.ny_now(dt.datetime(2026, 7, 1, 14, 0)).hour, 10)
         self.assertEqual(engine.ny_now(dt.datetime(2026, 12, 1, 14, 0)).hour, 9)

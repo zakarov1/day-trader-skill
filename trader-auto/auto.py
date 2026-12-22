@@ -8,6 +8,7 @@
     python3 auto.py tick                # what the scheduler calls: desk every 30 min in
                                         # market hours, the long-term rebalance once a day
     python3 auto.py mark                # price the account now, redraw LIVE.md
+    python3 auto.py feed --out F        # live value now + holdings as JSON for the watch page
     python3 auto.py status              # the latest results
     python3 auto.py resume              # turn the drawdown kill switch back off
 
@@ -159,6 +160,30 @@ def cmd_mark(cfg, args):
     return 0
 
 
+def cmd_feed(cfg, args):
+    """One point for the watch page. Reads --out (the previous feed) and rewrites it.
+    Prints "open" or "closed" so the caller knows whether to keep looping."""
+    out = args.out or os.path.join(cfg["results_dir"], "feed.json")
+    prev = None
+    if os.path.isfile(out):
+        try:
+            prev = json.load(open(out))
+        except ValueError:
+            prev = None
+    is_open, _ = market_state()
+    book = engine.desk_book(cfg) if cfg["desk"].get("enabled") else None
+    f = live.feed(cfg, book, prev, market_open=is_open)
+    if f is None:
+        print("no paper account yet")
+        return 1
+    tmp = out + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(f, fh, separators=(",", ":"))
+    os.replace(tmp, out)
+    print("%s %.2f" % ("open" if is_open else "closed", f["total"]))
+    return 0
+
+
 def cmd_status(cfg, args):
     p = os.path.join(cfg["results_dir"], "REPORT.md")
     if not os.path.isfile(p):
@@ -182,19 +207,20 @@ def cmd_resume(cfg, args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["backtest", "run", "desk", "tick", "mark", "status",
-                                       "resume"])
+    ap.add_argument("cmd", choices=["backtest", "run", "desk", "tick", "mark", "feed",
+                                       "status", "resume"])
     ap.add_argument("--config", default=os.path.join(HERE, "config.json"))
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--write", action="store_true", help="backtest: also write REPORT.md")
     ap.add_argument("--force", action="store_true", help="tick: run the rebalance now")
+    ap.add_argument("--out", help="feed: the JSON file to update")
     ap.add_argument("--now")
     args = ap.parse_args(argv)
     cfg = engine.load_config(args.config)
     try:
         return {"backtest": cmd_backtest, "run": cmd_run, "desk": cmd_desk, "tick": cmd_tick,
-                "mark": cmd_mark, "status": cmd_status, "resume": cmd_resume}[args.cmd](cfg, args)
+                "mark": cmd_mark, "feed": cmd_feed, "status": cmd_status, "resume": cmd_resume}[args.cmd](cfg, args)
     except net.NetError as exc:
         print("trader-auto: %s" % exc, file=sys.stderr)
         return 2
