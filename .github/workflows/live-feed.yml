@@ -1,0 +1,65 @@
+name: live-feed
+
+# Prices the paper account about once a minute while the US market is open and
+# force-pushes one small file, feed.json, to the `live-feed` branch. The watch page
+# (trader-auto/watch/index.html) reads it. Read-only on the accounts; paper money.
+
+on:
+  schedule:
+    - cron: "20 14 * * 1-5"        # just before the 9:30 New York open (14:30 UTC in winter)
+    - cron: "20 13 * * 1-5"        # the same in summer time
+    - cron: "0 16,18,20 * * 1-5"   # backups in case a run was delayed or dropped
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/live-feed.yml", "trader-auto/watch/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 400
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Price the account every minute until the close
+        run: |
+          git config user.name "trader-auto"
+          git config user.email "trader-auto@users.noreply.github.com"
+          cfg=trader-auto/config.json; [ -f "$cfg" ] || cfg=trader-auto/config.example.json
+          out=$RUNNER_TEMP/feed.json
+          git fetch -q --depth=1 origin live-feed 2>/dev/null && git show FETCH_HEAD:feed.json > "$out" || true
+          push() {
+            blob=$(git hash-object -w "$out")
+            tree=$(printf '100644 blob %s\tfeed.json\n' "$blob" | git mktree)
+            c=$(git commit-tree "$tree" -m "live feed $(date -u +%H:%MZ)")
+            git push -q -f origin "$c:refs/heads/live-feed" || echo "push failed, retrying next minute"
+          }
+          end=$((SECONDS + 390*60 - 600))
+          waited=0
+          while [ $SECONDS -lt $end ]; do
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- trader-auto/live || true
+            state=$(python3 trader-auto/auto.py feed --config "$cfg" --out "$out" | tail -1) || state="error"
+            echo "$(date -u +%H:%M:%S) $state"
+            case "$state" in
+              open*) push; waited=0 ;;
+              closed*)
+                # before the open: wait up to 75 minutes; after the close: one last push and stop
+                if [ $waited -lt 75 ] && [ "$(TZ=America/New_York date +%H%M)" -lt 0930 ]; then
+                  waited=$((waited + 1))
+                else
+                  push; break
+                fi ;;
+            esac
+            sleep 60
+          done

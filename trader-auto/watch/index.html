@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Live demo account</title>
+<style>
+:root{color-scheme:dark;--up:#2ecc71;--down:#ff5c5c;--dim:#8a8a8a;--line:#1c1c1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#fff;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow-x:clip}
+main{max-width:980px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--dim);font-size:14px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dim);margin-right:6px;vertical-align:1px}
+.dot.on{background:var(--up);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.dot.on{animation:none}}
+h1{margin:10px 0 0;font-size:46px;line-height:1.05;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.chg{font-size:18px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}
+.split{color:var(--dim);font-size:14px;margin-top:4px}
+.tabs{display:flex;gap:6px;margin:14px 0 6px}
+.tabs button{background:#111;color:#ccc;border:1px solid #222;border-radius:18px;padding:0 16px;height:36px;font:inherit;font-size:14px}
+.tabs button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+#chart{width:100%;height:min(52vh,380px);display:block;touch-action:pan-y}
+#tip{color:#ccc;font-size:14px;min-height:20px;font-variant-numeric:tabular-nums}
+h2{font-size:18px;margin:26px 0 8px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;align-items:baseline}
+.row .s{font-weight:600}.row small{color:var(--dim);font-weight:400;margin-left:6px}
+.row .n{text-align:right;min-width:72px}
+.bar{height:3px;background:#3d9bff;border-radius:2px;margin-top:4px}
+.seat{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;white-space:pre-wrap}
+.seat b{display:block;color:var(--dim);font-size:13px;font-weight:600}
+.note{color:var(--dim);font-size:13px;margin-top:22px}
+.warn{color:var(--down);font-size:14px;margin-top:6px}
+a{color:#3d9bff}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><span><span class="dot" id="dot"></span><span id="state">Loading…</span></span><span id="ago"></span></div>
+  <h1 id="total">–</h1>
+  <div class="chg" id="chg"></div>
+  <div class="split" id="split"></div>
+  <div class="warn" id="warn"></div>
+  <div class="tabs" role="group" aria-label="Range">
+    <button id="r-day" aria-pressed="true">Today</button>
+    <button id="r-all" aria-pressed="false">Since start</button>
+  </div>
+  <svg id="chart" role="img" aria-label="Account value over time"></svg>
+  <div id="tip"></div>
+  <h2>Holdings now</h2>
+  <div class="rows" id="hold"></div>
+  <h2>Latest trades</h2>
+  <div class="rows" id="trades"></div>
+  <h2>Day-trading desk, last meeting</h2>
+  <div id="desk"></div>
+  <p class="note">Paper money (a demo account), not real money. Prices update about once a minute while the US market is open; the long-term strategies rebalance once a day before the close and the desk meets every 30 minutes. Times are in your local time.</p>
+</main>
+<script>
+{
+const parts = location.pathname.split("/").filter(Boolean);
+const REPO = (location.hostname.includes("githack") && parts.length > 1) ? parts[0] + "/" + parts[1] : "zakarov1/day-trader-skill";
+const API = "https://api.github.com/repos/" + REPO + "/contents/feed.json?ref=live-feed";
+const RAW = "https://raw.githubusercontent.com/" + REPO + "/live-feed/feed.json";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let F = null, range = "day", lastOk = 0, useRaw = false;
+let money = v => v.toFixed(2);
+
+function setFmt(ccy) {
+  const nf = new Intl.NumberFormat(undefined, {style: "currency", currency: ccy || "EUR"});
+  money = v => nf.format(v);
+}
+const tfmt = t => new Date(t * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+const dfmt = t => new Date(t * 1000).toLocaleString([], {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"});
+
+function view() {
+  const pts = F.points || [];
+  if (range === "all" || !pts.length) return pts;
+  const lastDay = new Date(pts[pts.length - 1][0] * 1000).toDateString();
+  const day = pts.filter(p => new Date(p[0] * 1000).toDateString() === lastDay);
+  return day.length > 1 ? day : pts.slice(-2);
+}
+
+function draw() {
+  const svg = $("chart");
+  if (!F) return;
+  const W = svg.clientWidth, H = svg.clientHeight, pts = view();
+  const L = 8, R = 62, T = 12, B = 26;
+  const vals = pts.map(p => p[1]).concat([F.start]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = Math.max((hi - lo) * 0.12, F.start * 0.001);
+  lo -= pad; hi += pad;
+  const t0 = pts.length ? pts[0][0] : 0, t1 = pts.length ? pts[pts.length - 1][0] : 1;
+  const x = t => L + (W - L - R) * (t1 > t0 ? (t - t0) / (t1 - t0) : 1);
+  const y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  const up = F.total >= F.start, col = up ? "#2ecc71" : "#ff5c5c";
+  let g = "";
+  for (let k = 0; k <= 4; k++) {
+    const v = hi - (hi - lo) * k / 4, yy = y(v);
+    g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#1c1c1c"/>` +
+         `<text x="${W - R + 6}" y="${yy + 4}" fill="#8a8a8a" font-size="11">${esc(v.toFixed(v > 100 ? 0 : 2))}</text>`;
+  }
+  const ys = y(F.start);
+  g += `<line x1="${L}" x2="${W - R}" y1="${ys}" y2="${ys}" stroke="#555" stroke-dasharray="4 4"/>`;
+  if (pts.length) {
+    const d = pts.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join("");
+    const area = d + `L${x(t1).toFixed(1)} ${H - B}L${x(t0).toFixed(1)} ${H - B}Z`;
+    g += `<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>`;
+    g += `<path d="${area}" fill="url(#fill)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    const lx = x(t1), ly = y(pts[pts.length - 1][1]);
+    g += `<circle cx="${lx}" cy="${ly}" r="4.5" fill="${col}"/>`;
+    if (F.market_open) g += `<circle cx="${lx}" cy="${ly}" r="4.5" fill="none" stroke="${col}"><animate attributeName="r" from="4" to="14" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" from="1" to="0" dur="1.6s" repeatCount="indefinite"/></circle>`;
+    const f = range === "day" ? tfmt : dfmt;
+    g += `<text x="${L}" y="${H - 8}" fill="#8a8a8a" font-size="11">${esc(f(t0))}</text>` +
+         `<text x="${W - R}" y="${H - 8}" fill="#8a8a8a" font-size="11" text-anchor="end">${esc(f(t1))}</text>`;
+  }
+  g += `<line id="cur" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#666" visibility="hidden"/>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = g;
+  svg.onpointermove = e => {
+    const r = svg.getBoundingClientRect(), px = e.clientX - r.left;
+    if (!pts.length) return;
+    let best = pts[0];
+    for (const p of pts) if (Math.abs(x(p[0]) - px) < Math.abs(x(best[0]) - px)) best = p;
+    const c = $("cur"); c.setAttribute("x1", x(best[0])); c.setAttribute("x2", x(best[0])); c.setAttribute("visibility", "visible");
+    const pc = (best[1] / F.start - 1) * 100;
+    $("tip").textContent = dfmt(best[0]) + "  ·  " + money(best[1]) + "  (" + (pc >= 0 ? "+" : "") + pc.toFixed(2) + "%)";
+  };
+  svg.onpointerleave = () => { $("cur")?.setAttribute("visibility", "hidden"); $("tip").textContent = ""; };
+}
+
+function render() {
+  setFmt(F.ccy);
+  const diff = F.total - F.start, pc = diff / F.start * 100, cls = diff >= 0 ? "up" : "down";
+  $("total").textContent = money(F.total);
+  $("chg").className = "chg " + cls;
+  $("chg").textContent = (diff >= 0 ? "+" : "−") + money(Math.abs(diff)) + "  (" + (pc >= 0 ? "+" : "") + pc.toFixed(2) + "%) since the start at " + money(F.start);
+  $("split").textContent = "Long-term strategies " + money(F.core) + " · day-trading desk " + money(F.desk) + " · cash " + money(F.cash);
+  $("warn").textContent = F.halted ? "The drawdown kill switch has stopped trading." : "";
+  $("dot").className = "dot" + (F.market_open ? " on" : "");
+  $("state").textContent = F.market_open ? "Live · US market open" : "US market closed · last prices";
+  const maxV = Math.max(1, ...F.holdings.map(h => h.v));
+  $("hold").innerHTML = F.holdings.map(h => {
+    const c = h.pnl == null ? "" : (h.pnl >= 0 ? "up" : "down");
+    return `<div class="row"><div><span class="s">${esc(h.s)}</span>${h.desk ? "<small>desk</small>" : ""}<div class="bar" style="width:${(h.v / maxV * 100).toFixed(1)}%"></div></div>` +
+      `<span class="n">${esc(money(h.v))}</span><span class="n ${c}">${h.pnl == null ? "–" : (h.pnl >= 0 ? "+" : "") + esc(h.pnl.toFixed(1)) + "%"}</span></div>`;
+  }).join("") || `<div class="row"><span>Nothing held, all cash</span></div>`;
+  $("trades").innerHTML = F.trades.slice(0, 25).map(t =>
+    `<div class="row"><div><span class="s ${t.side === "buy" ? "up" : "down"}">${t.side === "buy" ? "Buy" : "Sell"} ${esc(t.s)}</span><small>${esc(t.who)}${t.why ? ", " + esc(t.why) : ""}</small></div>` +
+    `<span class="n">${esc(money(t.v))}</span><span class="n" style="color:#8a8a8a">${esc(dfmt(t.t))}</span></div>`).join("") ||
+    `<div class="row"><span>No trades yet</span></div>`;
+  $("desk").innerHTML = (F.desk_calls || []).map(c => `<div class="seat"><b>${esc(c.seat)} · ${esc(tfmt(c.t))}</b>${esc(c.text)}</div>`).join("") ||
+    `<div class="seat">No desk meeting yet.</div>`;
+  draw();
+}
+
+async function load() {
+  try {
+    let r;
+    if (!useRaw) {
+      r = await fetch(API, {cache: "no-cache", headers: {Accept: "application/vnd.github.raw+json"}});
+      if (r.status === 403 || r.status === 429) { useRaw = true; setTimeout(() => useRaw = false, 15 * 60e3); }
+    }
+    if (useRaw) r = await fetch(RAW + "?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    F = await r.json();
+    lastOk = Date.now();
+    render();
+  } catch (e) {
+    if (!F) $("state").textContent = "Waiting for the first data…";
+  }
+}
+
+function tick() {
+  if (!F) return;
+  const s = Math.round(Date.now() / 1000 - F.updated);
+  $("ago").textContent = "updated " + (s < 90 ? s + "s" : s < 5400 ? Math.round(s / 60) + " min" : dfmt(F.updated)) + " ago";
+  if (s >= 5400) $("ago").textContent = "updated " + dfmt(F.updated);
+}
+
+for (const [id, v] of [["r-day", "day"], ["r-all", "all"]]) $(id).addEventListener("click", () => {
+  range = v;
+  $("r-day").setAttribute("aria-pressed", v === "day");
+  $("r-all").setAttribute("aria-pressed", v === "all");
+  draw();
+});
+const ro = new ResizeObserver(draw); ro.observe($("chart"));
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+load();
+setInterval(() => { if (!document.hidden) load(); }, 75e3);
+setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>

@@ -111,6 +111,105 @@ def svg_live(marks, start, ccy, w=820, h=300):
     return "\n".join(out)
 
 
+def holdings(p, desk, px, rate):
+    """Rows {s, v, paid, pnl, desk} for every position, biggest first (values in the
+    account currency; pnl in % against what was paid)."""
+    cost = {}
+    for t in p.s.get("trades", []):
+        c = cost.setdefault(t["sym"], [0.0, 0.0])
+        if t["side"] == "buy":
+            c[0] += t["qty"]
+            c[1] += t["usd"]
+        elif c[0] > 0:
+            frac = min(1.0, t["qty"] / c[0])
+            c[1] *= 1 - frac
+            c[0] -= t["qty"]
+    rows = []
+    for s, q in p.positions().items():
+        rows.append((q * px.get(s, 0.0) / rate, s, cost.get(s, [0, 0])[1] / rate, False))
+    if desk is not None:
+        for t in desk.s["open"]:
+            rows.append((t["qty"] * px.get(t["symbol"], t["entry_fill"]) / rate, t["symbol"],
+                         t["usd"] / rate, True))
+    return [{"s": s, "v": round(v, 2), "paid": round(paid, 2), "desk": d,
+             "pnl": round(100 * (v / paid - 1), 2) if paid else None}
+            for v, s, paid, d in sorted(rows, reverse=True)]
+
+
+def _ny_epoch(at):
+    """'YYYY-MM-DD HH:MM' New York time -> unix seconds."""
+    import datetime as dt
+    from .engine import ny_now
+    ny = dt.datetime.strptime(at[:16], "%Y-%m-%d %H:%M")
+    for off in (5, 4):
+        utc = ny + dt.timedelta(hours=off)
+        if ny_now(utc) == ny:
+            return int((utc - dt.datetime(1970, 1, 1)).total_seconds())
+    return int((ny + dt.timedelta(hours=5) - dt.datetime(1970, 1, 1)).total_seconds())
+
+
+def feed(cfg, desk, prev=None, now=None, market_open=True, get=None, prices=None):
+    """The data behind the watch page: value now, a point per call (one a minute in
+    market hours), holdings, recent trades and desk calls. Reads the accounts and
+    never writes them, so it can run beside the trading job."""
+    import time
+    path = os.path.join(cfg["results_dir"], "paper-account.json")
+    if not os.path.isfile(path):
+        return None
+    now = int(now or time.time())
+    p = PaperBroker(path)
+    held = list(p.positions()) + ([t["symbol"] for t in desk.s["open"]] if desk else [])
+    px = dict(prices) if prices is not None else quotes(held + [FX_EURUSD], get)
+    last_px = p.s.get("last_prices", {})
+    stale = [s for s in held if s not in px]
+    for s in stale:
+        if s in last_px:
+            px[s] = last_px[s]
+    fx = px.get(FX_EURUSD) or (p.s["history"][-1]["fx"] if p.s["history"] else 1.0)
+    rate = 1.0 if p.s["currency"] == "USD" else fx
+    core = p.equity_usd(px) / rate
+    dv = float(desk.s["start_amount"]) if desk is not None else 0.0
+    if desk is not None and desk.s.get("cash_usd") is not None:
+        dv = desk.equity_usd(px) / rate
+    total = round(core + dv, 2)
+    start = p.s["start_amount"] + (desk.s["start_amount"] if desk is not None else 0)
+    pts = [list(x) for x in (prev or {}).get("points", [])]
+    if not pts:
+        pts = [[_ny_epoch(m["at"]), m["total"]] for m in p.s.get("marks", [])]
+    if market_open or not pts:
+        if pts and now - pts[-1][0] < 20:
+            pts[-1] = [now, total]
+        else:
+            pts.append([now, total])
+    pts = [x for x in pts if x[0] > now - 14 * 86400][-6000:]
+    trades = [{"t": _ny_epoch(t["at"]), "side": t["side"], "s": t["sym"],
+               "v": round(t["usd"] / rate, 2), "who": "long-term"}
+              for t in p.s.get("trades", [])]
+    if desk is not None:
+        for t in desk.s.get("closed", []) + desk.s["open"]:
+            if t.get("opened"):
+                trades.append({"t": _ny_epoch(t["opened"]), "side": "buy", "s": t["symbol"],
+                               "v": round(t["usd"] / rate, 2), "who": "desk"})
+            if t.get("closed"):
+                trades.append({"t": _ny_epoch(t["closed"]), "side": "sell", "s": t["symbol"],
+                               "v": round((t["usd"] + t.get("pnl_usd", 0)) / rate, 2),
+                               "who": "desk",
+                               "why": t.get("exit_reason")})
+    trades.sort(key=lambda t: -t["t"])
+    calls = []
+    if desk is not None and desk.s.get("rounds"):
+        r = desk.s["rounds"][-1]
+        calls = [{"t": _ny_epoch(r["at"]), "seat": seat, "text": text[:600]}
+                 for seat, text in r.get("chat", [])]
+    return {"updated": now, "market_open": bool(market_open), "ccy": p.s["currency"],
+            "start": start, "total": total, "core": round(core, 2), "desk": round(dv, 2),
+            "cash": round(p.s["cash_usd"] / rate + ((desk.s.get("cash_usd") or 0) / rate
+                                                   if desk is not None else 0), 2),
+            "halted": bool(p.s.get("halted")), "stale": sorted(stale),
+            "points": pts, "holdings": holdings(p, desk, px, rate), "trades": trades[:40],
+            "desk_calls": calls}
+
+
 def write_live(results_dir, p, desk, px, rate):
     ccy = p.s["currency"]
     sym = SYM.get(ccy, ccy + " ")
@@ -130,33 +229,17 @@ def write_live(results_dir, p, desk, px, rate):
                              "{:,.2f}".format(m["core"]), sym, "{:,.2f}".format(m["desk"])))
     L += ["", "![live](live.svg)", "", "## What it holds right now", "",
           "| symbol | value (%s) | bought for | P&L |" % ccy, "|---|---:|---:|---:|"]
-    cost = {}
-    for t in p.s.get("trades", []):
-        c = cost.setdefault(t["sym"], [0.0, 0.0])
-        if t["side"] == "buy":
-            c[0] += t["qty"]
-            c[1] += t["usd"]
-        elif c[0] > 0:
-            frac = min(1.0, t["qty"] / c[0])
-            c[1] *= 1 - frac
-            c[0] -= t["qty"]
-    rows = []
-    for s, q in p.positions().items():
-        val = q * px.get(s, 0.0) / rate
-        paid = cost.get(s, [0, 0])[1] / rate
-        rows.append((val, s, paid))
-    if desk is not None:
-        for t in desk.s["open"]:
-            val = t["qty"] * px.get(t["symbol"], t["entry_fill"]) / rate
-            rows.append((val, t["symbol"] + " (desk)", t["usd"] / rate))
-    for val, s, paid in sorted(rows, reverse=True):
-        L.append("| %s | %s%s | %s%s | %s |" % (s, sym, "{:,.2f}".format(val), sym,
-                                               "{:,.2f}".format(paid),
-                                               "%+.1f%%" % (100 * (val / paid - 1)) if paid
+    for r in holdings(p, desk, px, rate):
+        L.append("| %s | %s%s | %s%s | %s |" % (r["s"] + (" (desk)" if r["desk"] else ""), sym,
+                                               "{:,.2f}".format(r["v"]), sym,
+                                               "{:,.2f}".format(r["paid"]),
+                                               "%+.1f%%" % r["pnl"] if r["pnl"] is not None
                                                else "-"))
     cash = p.s["cash_usd"] / rate + ((desk.s["cash_usd"] or 0) / rate if desk is not None and
                                      desk.s.get("cash_usd") is not None else 0)
     L.append("| cash | %s%s | | |" % (sym, "{:,.2f}".format(cash)))
-    L += ["", "Full report: [REPORT.md](REPORT.md). Paper money, not financial advice."]
+    L += ["", "Watch it live (updates every minute in market hours): "
+          "https://raw.githack.com/zakarov1/day-trader-skill/main/trader-auto/watch/index.html",
+          "", "Full report: [REPORT.md](REPORT.md). Paper money, not financial advice."]
     with open(os.path.join(results_dir, "LIVE.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
