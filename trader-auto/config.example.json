@@ -1,0 +1,16 @@
+{
+  "broker": "paper",
+  "paper": {"start_amount": 750, "currency": "EUR"},
+  "desk": {"enabled": true, "start_amount": 250},
+  "alpaca": {"live": false},
+  "history_start": "2017-01-01",
+  "report_start": "2019-01-01",
+  "copy_since": "2023-01-01",
+  "copy_sources": ["congress_house", "congress_senate", "insiders", "funds_13f",
+                   "activists_13d", "superinvestors", "ark"],
+  "max_copy_symbols": 350,
+  "min_trade": 5,
+  "allocator": {"every": 5, "top_k": 4, "cap": 0.4, "min_score": 0.25},
+  "risk": {"max_weight": 0.2, "max_crypto": 0.3, "max_drawdown": 0.25,
+           "daily_loss_brake": 0.05}
+}
