@@ -2,6 +2,9 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-22 15:45 (flatten)
+
+
 ## 2026-12-21 13:16 (rules)
 
 **SCANNER**

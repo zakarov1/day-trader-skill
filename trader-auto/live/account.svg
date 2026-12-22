@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#000000"/>
+<text x="36" y="18" font-weight="bold" fill="#ffffff">Paper account value</text>
+<line x1="36" x2="750" y1="36.0" y2="36.0" stroke="#2a2a2a"/>
+<text x="2" y="40.0" fill="#aaaaaa">754</text>
+<line x1="36" x2="750" y1="83.0" y2="83.0" stroke="#2a2a2a"/>
+<text x="2" y="87.0" fill="#aaaaaa">752</text>
+<line x1="36" x2="750" y1="130.0" y2="130.0" stroke="#2a2a2a"/>
+<text x="2" y="134.0" fill="#aaaaaa">751</text>
+<line x1="36" x2="750" y1="177.0" y2="177.0" stroke="#2a2a2a"/>
+<text x="2" y="181.0" fill="#aaaaaa">750</text>
+<line x1="36" x2="750" y1="224.0" y2="224.0" stroke="#2a2a2a"/>
+<text x="2" y="228.0" fill="#aaaaaa">749</text>
+<polyline fill="none" stroke="#3d9bff" stroke-width="2" points="36.0,224.0 750.0,36.0"/>
+<rect x="36" y="242" width="10" height="10" fill="#3d9bff"/>
+<text x="50" y="251" fill="#dddddd">account (EUR)</text>
+</svg>
