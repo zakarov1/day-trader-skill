@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-23 09:55 (rules)
+
+**SCANNER**
+
+```
+MP 43.93 +7.5% vol 21.9x
+USAR 6.55 +17.5% vol 19.5x
+ANT 147.23 +6.8% vol 2.8x
+```
+**NEWS**
+
+```
+MP: SOFT - A 65-Year-Old Who Bought 1,000 MP Materials Shares at $20 Just Watched a Possible Chinese Rare-Earth Ban Send It Up 6%. Here’s How Much His Gain Has Grown (24/7 Wall St., 1h ago)
+USAR: SOFT - A 65-Year-Old Who Bought 1,000 MP Materials Shares at $20 Just Watched a Possible Chinese Rare-Earth Ban Send It Up 6%. Here’s How Much His Gain Has Grown (24/7 Wall St., 1h ago)
+ANT: SOFT - SpaceX upgraded, eBay downgraded: Wall Street's top analyst calls (The Fly, 0h ago)
+```
+**SKEPTIC**
+
+```
+MP: holding near the highs on SOFT news. BUY
+USAR: up 17% already, likely priced in. WAIT
+ANT: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "MP", "action": "BUY", "entry": 43.93, "stop": 42.61, "target": 46.83, "reason": "SOFT news, volume 21.9x", "source": "https://finance.yahoo.com/markets/stocks/articles/65-old-bought-1-000-140617858.html"}, {"symbol": "ANT", "action": "BUY", "entry": 147.23, "stop": 142.81, "target": 156.95, "reason": "SOFT news, volume 2.8x", "source": "https://finance.yahoo.com/markets/stocks/articles/broadcom-upgraded-ultragenyx-downgraded-wall-133157671.html"}]
+```
+Opened: MP, ANT
+
 ## 2026-12-22 15:45 (flatten)
 
 
