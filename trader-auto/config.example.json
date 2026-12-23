@@ -10,7 +10,8 @@
                    "activists_13d", "superinvestors", "ark"],
   "max_copy_symbols": 350,
   "min_trade": 5,
-  "allocator": {"every": 5, "top_k": 4, "cap": 0.4, "min_score": 0.25},
-  "risk": {"max_weight": 0.2, "max_crypto": 0.3, "max_drawdown": 0.25,
+  "allocator": {"every": 5, "top_k": 4, "cap": 0.4, "min_score": 0.25,
+                "target_gross": 0.95, "max_scale": 1.5},
+  "risk": {"max_weight": 0.25, "max_crypto": 0.3, "max_drawdown": 0.25,
            "daily_loss_brake": 0.05}
 }

@@ -125,14 +125,30 @@ def cmd_backtest(cfg, args):
     return 0
 
 
+def _desk_met_recently(cfg, now, minutes=20):
+    """True if the desk already met in this 30-minute slot (a late scheduled run and
+    the price job's kick can both arrive; the desk must not trade the slot twice)."""
+    rounds = engine.desk_book(cfg).s.get("rounds") or []
+    if not rounds:
+        return False
+    try:
+        last = dt.datetime.strptime(rounds[-1]["at"][:16], "%Y-%m-%d %H:%M")
+    except (KeyError, ValueError):
+        return False
+    return dt.timedelta(0) <= now - last < dt.timedelta(minutes=minutes)
+
+
 def cmd_tick(cfg, args):
     """Scheduler entry point. Safe to call every 30 minutes, any day."""
     is_open, mins_left = market_state()
     now = engine.ny_now()
     ran = []
     if cfg["desk"].get("enabled") and cfg["broker"] == "paper" and is_open:
-        cmd_desk(cfg, args, mins_left)
-        ran.append("desk")
+        if _desk_met_recently(cfg, now):
+            ran.append("desk skipped (met under 20 min ago)")
+        else:
+            cmd_desk(cfg, args, mins_left)
+            ran.append("desk")
     # the long-term rebalance: once a day, in the last 90 minutes of the session
     stamp = os.path.join(cfg["results_dir"], ".last-core-run")
     last = open(stamp).read().strip() if os.path.isfile(stamp) else ""
