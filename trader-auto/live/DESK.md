@@ -2,6 +2,36 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-23 10:35 (rules)
+
+**SCANNER**
+
+```
+MP 42.95 +5.2% vol 12.6x
+USAR 6.18 +10.8% vol 12.1x
+ALM 9.14 +9.5% vol 4.7x
+```
+**NEWS**
+
+```
+MP: SOFT - Rare earth stocks jump on prospects of US-China trade tension flare-up (Yahoo Finance, 0h ago)
+USAR: SOFT - Rare earth stocks jump on prospects of US-China trade tension flare-up (Yahoo Finance, 0h ago)
+ALM: NO CLEAR CATALYST
+```
+**SKEPTIC**
+
+```
+MP: fading, price in the lower half of today's range. WAIT
+USAR: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+Closed: MP stop -3.43
+
 ## 2026-12-23 09:55 (rules)
 
 **SCANNER**

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" font-family="Helvetica,Arial,sans-serif" font-size="12">
 <rect width="100%" height="100%" fill="#000000"/>
-<text x="70" y="24" font-size="16" font-weight="bold" fill="#ffffff">Live demo: €1,008.39 (+0.84%)</text>
+<text x="70" y="24" font-size="16" font-weight="bold" fill="#ffffff">Live demo: €1,006.14 (+0.61%)</text>
 <line x1="70" x2="800" y1="40.0" y2="40.0" stroke="#222222"/>
 <text x="6" y="44.0" fill="#aaaaaa">€1,009.34</text>
 <line x1="70" x2="800" y1="95.0" y2="95.0" stroke="#222222"/>
@@ -12,8 +12,8 @@
 <line x1="70" x2="800" y1="260.0" y2="260.0" stroke="#222222"/>
 <text x="6" y="264.0" fill="#aaaaaa">€997.96</text>
 <line x1="70" x2="800" y1="220.6" y2="220.6" stroke="#555555" stroke-dasharray="4 4"/>
-<polyline fill="none" stroke="#2ecc71" stroke-width="2.5" points="70.0,220.6 252.5,241.7 435.0,156.4 617.5,66.8 800.0,58.3"/>
-<circle cx="800.0" cy="58.3" r="4" fill="#2ecc71"/>
+<polyline fill="none" stroke="#2ecc71" stroke-width="2.5" points="70.0,220.6 216.0,241.7 362.0,156.4 508.0,66.8 654.0,58.3 800.0,101.8"/>
+<circle cx="800.0" cy="101.8" r="4" fill="#2ecc71"/>
 <text x="70" y="286" fill="#888888">2026-12-21 12:33</text>
-<text x="800" y="286" fill="#888888" text-anchor="end">2026-12-23 10:05</text>
+<text x="800" y="286" fill="#888888" text-anchor="end">2026-12-23 10:35</text>
 </svg>

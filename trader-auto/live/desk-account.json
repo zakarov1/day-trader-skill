@@ -1,20 +1,8 @@
 {
  "currency": "EUR",
  "start_amount": 250,
- "cash_usd": 53.16828412112227,
+ "cash_usd": 156.87577448321767,
  "open": [
-  {
-   "symbol": "MP",
-   "opened": "2026-12-23 09:55",
-   "entry_fill": 43.951964999999994,
-   "qty": 2.436312501407215,
-   "usd": 107.13428893538003,
-   "stop": 42.61,
-   "target": 46.83,
-   "reason": "SOFT news, volume 21.9x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/65-old-bought-1-000-140617858.html",
-   "opened_ts": 1798037714
-  },
   {
    "symbol": "ANT",
    "opened": "2026-12-23 09:55",
@@ -28,7 +16,25 @@
    "opened_ts": 1798037714
   }
  ],
- "closed": [],
+ "closed": [
+  {
+   "symbol": "MP",
+   "opened": "2026-12-23 09:55",
+   "entry_fill": 43.951964999999994,
+   "qty": 2.436312501407215,
+   "usd": 107.13428893538003,
+   "stop": 42.61,
+   "target": 46.83,
+   "reason": "SOFT news, volume 21.9x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/65-old-bought-1-000-140617858.html",
+   "opened_ts": 1798037714,
+   "closed": "2026-12-23 10:35",
+   "exit_fill": 42.588695,
+   "pnl_usd": -3.4267985732846284,
+   "r_multiple": -1.0158759729203057,
+   "exit_reason": "stop"
+  }
+ ],
  "rounds": [
   {
    "at": "2026-12-21 12:33",
@@ -140,6 +146,37 @@
    ],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-23 10:35",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "MP 42.95 +5.2% vol 12.6x\nUSAR 6.18 +10.8% vol 12.1x\nALM 9.14 +9.5% vol 4.7x"
+    ],
+    [
+     "NEWS",
+     "MP: SOFT - Rare earth stocks jump on prospects of US-China trade tension flare-up (Yahoo Finance, 0h ago)\nUSAR: SOFT - Rare earth stocks jump on prospects of US-China trade tension flare-up (Yahoo Finance, 0h ago)\nALM: NO CLEAR CATALYST"
+    ],
+    [
+     "SKEPTIC",
+     "MP: fading, price in the lower half of today's range. WAIT\nUSAR: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [
+    [
+     "MP",
+     "stop",
+     -3.43
+    ]
+   ],
+   "rejected": []
   }
  ],
  "history": [
@@ -162,6 +199,11 @@
    "at": "2026-12-23 09:55",
    "equity_usd": 267.22,
    "equity": 250.47
+  },
+  {
+   "at": "2026-12-23 10:35",
+   "equity_usd": 266.4,
+   "equity": 249.69
   }
  ]
 }
