@@ -525,6 +525,35 @@ class EndToEnd(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_target_gross_puts_idle_cash_to_work(self):
+        cfg = {"target_gross": 0.95, "max_scale": 1.5}
+        book = allocator.combine({"a": 0.5, "b": 0.5}, {"a": {"X": 0.6}, "b": {"Y": 1.0}}, cfg)
+        self.assertAlmostEqual(sum(book.values()), 0.95)
+        self.assertAlmostEqual(book["X"] / book["Y"], 0.6)
+        tiny = allocator.combine({"a": 1.0}, {"a": {"X": 0.2}}, cfg)
+        self.assertAlmostEqual(tiny["X"], 0.3)            # capped at 1.5x
+        same = allocator.combine({"a": 1.0}, {"a": {"X": 0.2}}, {})
+        self.assertAlmostEqual(same["X"], 0.2)            # off by default
+        rets = {"a": [0.01] * 20}
+        plain, _ = allocator.meta_backtest(rets, 20, {"min_score": -9, "short": 2, "long": 3})
+        scaled, _ = allocator.meta_backtest(rets, 20, dict(cfg, min_score=-9, short=2, long=3),
+                                            gross={"a": [0.5] * 20})
+        self.assertAlmostEqual(scaled[-1], plain[-1] * 1.5)
+
+    def test_desk_does_not_meet_twice_in_a_slot(self):
+        import auto
+        tmp = tempfile.mkdtemp()
+        try:
+            cfg = {"results_dir": tmp, "desk": {"start_amount": 250},
+                   "paper": {"currency": "EUR"}}
+            d = engine.desk_book(cfg)
+            d.s["rounds"] = [{"at": "2026-12-23 10:05"}]
+            d.save()
+            self.assertTrue(auto._desk_met_recently(cfg, dt.datetime(2026, 12, 23, 10, 12)))
+            self.assertFalse(auto._desk_met_recently(cfg, dt.datetime(2026, 12, 23, 10, 35)))
+        finally:
+            shutil.rmtree(tmp)
+
     def test_ny_clock(self):
         self.assertEqual(engine.ny_now(dt.datetime(2026, 7, 1, 14, 0)).hour, 10)
         self.assertEqual(engine.ny_now(dt.datetime(2026, 12, 1, 14, 0)).hour, 9)

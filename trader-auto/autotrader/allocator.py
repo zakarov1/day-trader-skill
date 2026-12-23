@@ -10,13 +10,27 @@ sources such as ARK's daily files) gets a small probation slice until it has
 
 The allocator only ever looks at returns up to the day it decides, so its
 own backtest is walk-forward and honest.
+
+Optional `target_gross` (e.g. 0.95): strategies often hold part of their slice
+in cash. When the combined book is invested less than this, every position is
+scaled up (at most `max_scale` times) so idle cash goes to work, and the
+backtest applies the same scaling day by day. The hard limits in risk.py still
+cap single positions and keep gross exposure at or below 100% (no leverage).
 """
 
 from .backtest import trailing_sharpe
 
 DEFAULTS = {"every": 5, "top_k": 4, "cap": 0.40, "min_score": 0.25, "short": 126,
             "long": 252, "probation": 0.05, "probation_days": 63, "realloc_cost": 0.0010,
-            "exclude": ["benchmark_spy"]}
+            "exclude": ["benchmark_spy"], "target_gross": None, "max_scale": 1.5}
+
+
+def scale_factor(gross, cfg):
+    """How much to scale a book that is `gross` invested (1.0 = no change)."""
+    tg = cfg.get("target_gross")
+    if not tg or gross <= 1e-9 or gross >= tg:
+        return 1.0
+    return min(cfg.get("max_scale", 1.5), tg / gross)
 
 
 def scores(returns, t, cfg):
@@ -50,14 +64,17 @@ def allocate(returns, t, cfg=None, forward_only=()):
     return alloc, sc
 
 
-def meta_backtest(returns, n_days, cfg=None, forward_only=()):
-    """Walk-forward meta portfolio. Returns (daily returns, allocation history)."""
+def meta_backtest(returns, n_days, cfg=None, forward_only=(), gross=None):
+    """Walk-forward meta portfolio. Returns (daily returns, allocation history).
+    gross: {strategy: [invested fraction per day]}, needed for target_gross."""
     cfg = dict(DEFAULTS, **(cfg or {}))
     out = [0.0] * n_days
     hist = []
     cur, pending = {}, None
     for t in range(n_days):
         r = sum(w * returns[n][t] for n, w in cur.items())
+        if cfg.get("target_gross") and gross and cur:
+            r *= scale_factor(sum(w * gross[n][t] for n, w in cur.items() if n in gross), cfg)
         if pending is not None:  # decided yesterday, money moves at today's close
             moved = sum(abs(pending.get(k, 0.0) - cur.get(k, 0.0))
                         for k in set(pending) | set(cur))
@@ -71,10 +88,12 @@ def meta_backtest(returns, n_days, cfg=None, forward_only=()):
     return out, hist
 
 
-def combine(alloc, targets):
+def combine(alloc, targets, cfg=None):
     """Strategy allocations x each strategy's target weights -> one book."""
+    cfg = dict(DEFAULTS, **(cfg or {}))
     book = {}
     for name, a in alloc.items():
         for sym, w in (targets.get(name) or {}).items():
             book[sym] = book.get(sym, 0.0) + a * w
-    return book
+    k = scale_factor(sum(book.values()), cfg)
+    return {s: w * k for s, w in book.items()}

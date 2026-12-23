@@ -137,10 +137,12 @@ def evaluate(cfg, offline=False, now_utc=None, sources=None):
     rep_i = next((i for i, d in enumerate(panel.dates) if d >= cfg["report_start"]), 0)
     returns = {k: v["run"]["returns"] for k, v in results.items()}
     fwd = [s.name for s in copies if getattr(s, "forward_only", False)]
-    meta_r, meta_hist = allocator.meta_backtest(returns, n, cfg["allocator"], fwd)
+    gross = {k: [sum(w.values()) for w in v["run"]["weights"]] for k, v in results.items()}
+    meta_r, meta_hist = allocator.meta_backtest(returns, n, cfg["allocator"], fwd, gross)
     alloc, scores = allocator.allocate(returns, n - 1, cfg["allocator"], fwd)
     targets = {k: v["run"]["target"] for k, v in results.items()}
-    book, notes = risk.limit_book(allocator.combine(alloc, targets), cfg["risk"])
+    book, notes = risk.limit_book(allocator.combine(alloc, targets, cfg["allocator"]),
+                                 cfg["risk"])
 
     table = []
     for k, v in results.items():

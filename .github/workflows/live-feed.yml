@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write      # to start the autotrade workflow every 30 minutes
 
 concurrency:
   group: live-feed
@@ -33,6 +34,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Price the account every minute until the close
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "trader-auto"
           git config user.email "trader-auto@users.noreply.github.com"
@@ -45,6 +48,17 @@ jobs:
             c=$(git commit-tree "$tree" -m "live feed $(date -u +%H:%MZ)")
             git push -q -f origin "$c:refs/heads/live-feed" || echo "push failed, retrying next minute"
           }
+          # GitHub drops many scheduled runs, so this job, which stays on all day,
+          # also starts the trading tick at :05 and :35. The tick itself refuses to
+          # run the desk twice in one slot if a late scheduled run also arrives.
+          kick() {
+            m=$(date -u +%M); slot="$(date -u +%H)$([ "$m" -lt 30 ] && echo a || echo b)"
+            mm=$((10#$m % 30))
+            if [ "$mm" -ge 5 ] && [ "$mm" -lt 12 ] && [ "$slot" != "${kicked:-}" ]; then
+              gh workflow run autotrade.yml --ref main -R "$GITHUB_REPOSITORY" && kicked=$slot \
+                && echo "started autotrade for slot $slot"
+            fi
+          }
           end=$((SECONDS + 390*60 - 600))
           waited=0
           while [ $SECONDS -lt $end ]; do
@@ -52,7 +66,7 @@ jobs:
             state=$(python3 trader-auto/auto.py feed --config "$cfg" --out "$out" | tail -1) || state="error"
             echo "$(date -u +%H:%M:%S) $state"
             case "$state" in
-              open*) push; waited=0 ;;
+              open*) push; kick; waited=0 ;;
               closed*)
                 # before the open: wait up to 75 minutes; after the close: one last push and stop
                 if [ $waited -lt 75 ] && [ "$(TZ=America/New_York date +%H%M)" -lt 0930 ]; then
