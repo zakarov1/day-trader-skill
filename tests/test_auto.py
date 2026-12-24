@@ -446,6 +446,44 @@ class Desk(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_trade_left_open_overnight_closes_at_todays_price(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            book = desk.DeskBook(os.path.join(tmp, "d.json"), 250, "EUR")
+            book.fund(1.1)
+            o = book.open_trade({"symbol": "ACME", "entry": 20, "stop": 19.5, "target": 21}, 100,
+                                "2026-12-20 10:00")
+            o["opened_ts"] = 0
+            now_utc = dt.datetime(2026, 12, 21, 16, 0)        # 11:00 New York
+            open_ts = desk._session_open_ts(now_utc)
+            # yesterday's bar hit the target; today's bar is at 19.9: it must close at 19.9
+            bars = {"timestamp": [open_ts - 86400, open_ts + 300],
+                    "indicators": {"quote": [{"open": [20, 19.9], "high": [22, 20.0],
+                                              "low": [20, 19.8], "close": [21.5, 19.9]}]}}
+            rec = desk.run_round(book, self.NOW, now_utc, 300, 1100.0, 1.1,
+                                 log=lambda *_: None, get=self.fake_get("x", bars),
+                                 use_llm=False)
+            c = rec["closed"][0]
+            self.assertEqual(c["exit_reason"], "carried overnight, closed at the open")
+            self.assertLess(c["exit_fill"], 19.9 + 1e-9)
+            self.assertEqual(book.s["open"], [])
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_desk_page_survives_a_reload(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            book = desk.DeskBook(os.path.join(tmp, "d.json"), 250, "EUR")
+            book.s["rounds"] = [{"at": "2026-12-23 10:35", "mode": "rules", "chat": [],
+                                 "opened": [], "closed": [("MP", "stop", -3.43)],
+                                 "rejected": []}]
+            book.save()
+            again = desk.DeskBook(os.path.join(tmp, "d.json"), 250, "EUR")   # tuples -> lists
+            report.write_desk(tmp, again)
+            self.assertIn("MP stop -3.43", open(os.path.join(tmp, "DESK.md")).read())
+        finally:
+            shutil.rmtree(tmp)
+
 
 class EndToEnd(unittest.TestCase):
     def test_offline_run_writes_the_report(self):

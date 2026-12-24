@@ -50,7 +50,7 @@ RUMOR_WORDS = re.compile(r"\b(rumou?r|reportedly|said to|sources say|speculat|un
                          r"could|may|considering|exploring)\b", re.I)
 
 RULES = {"risk_pct": 0.5, "max_pos_pct": 10.0, "max_new_per_round": 3, "max_stop_pct": 5.0,
-         "min_rr": 2.0, "max_chase_pct": 1.0, "flatten_min": 20, "no_new_min": 30,
+         "min_rr": 2.0, "max_chase_pct": 1.0, "flatten_min": 30, "no_new_min": 45,
          "min_price": 5.0, "min_vol_ratio": 2.0, "min_change_pct": 2.0}
 
 PROMPTS = {
@@ -375,6 +375,16 @@ def telegram(text):
         pass
 
 
+def _session_open_ts(now_utc):
+    """Unix time of today's 9:30 New York open (now_utc is a naive UTC datetime)."""
+    import datetime as dt
+    from .engine import ny_now
+    ny = ny_now(now_utc)
+    off = now_utc - ny
+    open_utc = dt.datetime.combine(ny.date(), dt.time(9, 30)) + off
+    return int((open_utc - dt.datetime(1970, 1, 1)).total_seconds())
+
+
 def run_round(book, now_ny, now_utc, mins_left, account_equity_usd, fx, log=print,
               get=None, use_llm=None, rules=RULES):
     """Manage open trades, then hold one desk meeting. Returns the round record."""
@@ -392,6 +402,14 @@ def run_round(book, now_ny, now_utc, mins_left, account_equity_usd, fx, log=prin
             log("desk: no bars for %s: %s" % (t["symbol"], exc))
             continue
         last = next((b["c"] for b in reversed(bars) if b["c"]), None)
+        if t.get("opened", when)[:10] < when[:10]:
+            # a day trade still open from an earlier session (its flatten was missed):
+            # close it at today's price, never at a past one
+            today = [b for b in bars if b["c"] and b["t"] >= _session_open_ts(now_utc)]
+            if today:
+                rec["closed"].append(book.close_trade(t, today[-1]["c"], when,
+                                                      "carried overnight, closed at the open"))
+            continue
         hit = bracket_exit(t, bars)
         if hit:
             rec["closed"].append(book.close_trade(t, hit[0], when, hit[1]))
