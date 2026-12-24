@@ -592,6 +592,39 @@ class EndToEnd(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_top_up_to_3000_is_not_profit(self):
+        from autotrader import live
+        tmp = tempfile.mkdtemp()
+        try:
+            cfg = engine.load_config(None)
+            cfg["results_dir"] = tmp
+            p = brokers.PaperBroker(os.path.join(tmp, "paper-account.json"), 750, "EUR")
+            p.fund(1.0, "2026-12-21 12:33")
+            p.execute([{"sym": "SPY", "side": "buy", "qty": 1, "usd": 500}], {"SPY": 500},
+                      "2026-12-21 12:33")
+            p.save()
+            d = engine.desk_book(cfg)
+            d.fund(1.0)
+            d.save()
+            px = {"SPY": 500, data.FX_EURUSD: 1.0}
+            before = live.feed(cfg, d, None, now=1766400000, prices=px)
+            cfg["paper"]["start_amount"], cfg["desk"]["start_amount"] = 2250, 750
+            got = engine.top_up(cfg, 1.0, "2026-12-24 09:35", 1766500000)
+            self.assertEqual(got, [("long-term", 1500.0), ("desk", 500.0)])
+            self.assertEqual(engine.top_up(cfg, 1.0, "2026-12-24 10:05", 1766501800), [])
+            d = engine.desk_book(cfg)
+            after = live.feed(cfg, d, before, now=1766500060, prices=px)
+            self.assertEqual(after["start"], 3000)
+            self.assertAlmostEqual(after["total"] - after["start"],
+                                   before["total"] - before["start"], places=2)
+            self.assertEqual(after["deposits"], [[1766500000, 2000.0]])
+            m = live.mark(cfg, d, "2026-12-24 10:06", prices=px)
+            self.assertAlmostEqual(m["total"], after["total"], places=2)
+            md = open(os.path.join(tmp, "LIVE.md"), encoding="utf-8").read()
+            self.assertIn("not profit", md)
+        finally:
+            shutil.rmtree(tmp)
+
     def test_ny_clock(self):
         self.assertEqual(engine.ny_now(dt.datetime(2026, 7, 1, 14, 0)).hour, 10)
         self.assertEqual(engine.ny_now(dt.datetime(2026, 12, 1, 14, 0)).hour, 9)

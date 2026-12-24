@@ -279,6 +279,13 @@ class DeskBook:
             self.s["cash_usd"] = self.s["start_amount"] * (1.0 if self.s["currency"] == "USD"
                                                             else fx)
 
+    def deposit(self, amount, fx, when, ts=None):
+        """Add money to the sleeve; start_amount rises with it (not profit)."""
+        if self.s["cash_usd"] is not None:
+            self.s["cash_usd"] += amount * (1.0 if self.s["currency"] == "USD" else fx)
+        self.s["start_amount"] += amount
+        self.s.setdefault("deposits", []).append({"at": when, "ts": ts, "amount": amount})
+
     def held(self):
         return {t["symbol"] for t in self.s["open"]}
 

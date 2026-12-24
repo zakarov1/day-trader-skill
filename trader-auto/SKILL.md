@@ -12,7 +12,7 @@ description: >-
   lead; Claude or rules-only). It backtests everything walk-forward after
   costs, gives capital to whatever is working, enforces hard risk limits in
   code and writes a results page. US stocks, ETFs and crypto. Starts with a
-  EUR 1,000 built-in paper account; Alpaca paper is optional. Use when the
+  EUR 3,000 built-in paper account; Alpaca paper is optional. Use when the
   user says "trade automatically", "autopilot", "run the strategies",
   "copy other traders", "how is my demo account doing", "backtest all
   strategies", "start the paper account", or "show me the results".
@@ -58,7 +58,7 @@ The `anthropic` package and an API key are optional, for the Claude desk.
    30% in crypto, a 25% drawdown kill switch that sells everything and halts,
    and a 5% daily-loss brake that stops new buying.
 5. **The broker:** the built-in paper account (default; any currency, EUR
-   1,000 split 750 long-term + 250 desk), or Alpaca paper with
+   3,000 split 2,250 long-term + 750 desk; raising the amounts later deposits the difference, never counted as profit), or Alpaca paper with
    `"broker": "alpaca"` and `ALPACA_API_KEY`/`ALPACA_SECRET_KEY`. Live money
    needs `"alpaca": {"live": true}` **and**
    `TRADER_AUTO_LIVE=I-UNDERSTAND-THIS-IS-REAL-MONEY`. Never set those for the

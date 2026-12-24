@@ -155,6 +155,15 @@ def cmd_tick(cfg, args):
             failed.append(name)
             return None
 
+    if is_open:
+        def _top_up():
+            import time
+            fx = live.quotes([engine.FX_EURUSD]).get(engine.FX_EURUSD)
+            if not fx:
+                raise net.NetError("no EUR/USD rate for the deposit")
+            return engine.top_up(cfg, fx, now.strftime("%Y-%m-%d %H:%M"), int(time.time()))
+        for acct, amt in step("deposit", _top_up) or []:
+            ran.append("deposited %.2f into %s" % (amt, acct))
     if cfg["desk"].get("enabled") and cfg["broker"] == "paper" and is_open:
         if _desk_met_recently(cfg, now):
             ran.append("desk skipped (met under 20 min ago)")

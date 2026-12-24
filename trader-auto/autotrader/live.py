@@ -67,11 +67,40 @@ def mark(cfg, desk, when, get=None, prices=None):
     return m
 
 
-def svg_live(marks, start, ccy, w=820, h=300):
+def deposits(p, desk=None):
+    """[(unix ts, 'YYYY-MM-DD HH:MM', amount)] of money added after the start."""
+    out = []
+    for book in (p, desk):
+        if book is None:
+            continue
+        for d in book.s.get("deposits", []):
+            out.append((d.get("ts") or _ny_epoch(d["at"]), d["at"], d["amount"]))
+    return sorted(out)
+
+
+def _merged(deps):
+    """[[ts, amount]] with deposits made in the same run added together."""
+    out = []
+    for t, _, a in deps:
+        if out and abs(out[-1][0] - t) < 120:
+            out[-1][1] = round(out[-1][1] + a, 2)
+        else:
+            out.append([t, a])
+    return out
+
+
+def invested_at(start_now, deps, ts=None, at=None):
+    """Money put in as of a moment (by unix ts, or by NY 'at' string)."""
+    later = sum(a for t, s, a in deps if (t > ts if ts is not None else s > at))
+    return start_now - later
+
+
+def svg_live(marks, start, ccy, w=820, h=300, deps=()):
     vals = [m["total"] for m in marks]
     if not vals:
         return None
-    lo, hi = min(vals + [start]), max(vals + [start])
+    inv = [invested_at(start, deps, at=m["at"]) for m in marks]
+    lo, hi = min(vals + inv), max(vals + inv)
     span = max(hi - lo, start * 0.002)
     lo, hi = lo - span * 0.1, hi + span * 0.1
     pad_l, pad_t, pad_b = 70, 40, 40
@@ -97,9 +126,12 @@ def svg_live(marks, start, ccy, w=820, h=300):
                    % (pad_l, w - 20, y, y))
         out.append('<text x="6" y="%.1f" fill="#aaaaaa">%s%s</text>' % (y + 4, sym,
                                                                         "{:,.2f}".format(v)))
-    _, ys = xy(0, start)
-    out.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#555555" '
-               'stroke-dasharray="4 4"/>' % (pad_l, w - 20, ys, ys))
+    # money put in (a step up on each deposit), dashed: the gap to the line is profit
+    ipts = " ".join("%.1f,%.1f" % xy(i, v) for i, v in enumerate(inv))
+    if len(inv) == 1:
+        ipts = "%d,%.1f %d,%.1f" % (pad_l, xy(0, inv[0])[1], w - 20, xy(0, inv[0])[1])
+    out.append('<polyline fill="none" stroke="#555555" stroke-dasharray="4 4" '
+               'points="%s"/>' % ipts)
     pts = " ".join("%.1f,%.1f" % xy(i, v) for i, v in enumerate(vals))
     out.append('<polyline fill="none" stroke="%s" stroke-width="2.5" points="%s"/>' % (color, pts))
     x, y = xy(len(vals) - 1, last)
@@ -206,6 +238,7 @@ def feed(cfg, desk, prev=None, now=None, market_open=True, get=None, prices=None
             "cash": round(p.s["cash_usd"] / rate + ((desk.s.get("cash_usd") or 0) / rate
                                                    if desk is not None else 0), 2),
             "halted": bool(p.s.get("halted")), "stale": sorted(stale),
+            "deposits": _merged(deposits(p, desk)),
             "points": pts, "holdings": holdings(p, desk, px, rate), "trades": trades[:40],
             "desk_calls": calls}
 
@@ -215,14 +248,20 @@ def write_live(results_dir, p, desk, px, rate):
     sym = SYM.get(ccy, ccy + " ")
     marks = p.s.get("marks", [])
     start = p.s["start_amount"] + (desk.s["start_amount"] if desk is not None else 0)
-    svg = svg_live(marks, start, ccy)
+    deps = deposits(p, desk)
+    svg = svg_live(marks, start, ccy, deps=deps)
     if svg:
         with open(os.path.join(results_dir, "live.svg"), "w", encoding="utf-8") as fh:
             fh.write(svg)
     m = marks[-1] if marks else None
     L = ["# Live demo account", ""]
+    if deps:
+        L.append("Money added: %s. Added money is not profit: the start amount rose with it."
+                 % ", ".join("%s%s on %s" % (sym, "{:,.0f}".format(a), at[:10])
+                             for _, at, a in deps))
+        L.append("")
     if m:
-        L.append("**%s%s** at %s New York time (started at %s%s: **%+.2f%%**). Long-term "
+        L.append("**%s%s** at %s New York time (money put in %s%s: **%+.2f%%**). Long-term "
                  "strategies %s%s, day-trading desk %s%s. Updated every 30 minutes in market "
                  "hours." % (sym, "{:,.2f}".format(m["total"]), m["at"], sym,
                              "{:,.2f}".format(start), 100 * (m["total"] / start - 1), sym,

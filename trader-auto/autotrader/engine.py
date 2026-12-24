@@ -234,6 +234,32 @@ def desk_book(cfg):
                     cfg["desk"]["start_amount"], cfg["paper"]["currency"])
 
 
+def top_up(cfg, fx, when, ts=None):
+    """If the config now asks for more money than the paper accounts started with,
+    deposit the difference (raising the start amounts, so it is not profit).
+    Returns [(account, amount)] deposited. Never takes money out."""
+    done = []
+    if cfg["broker"] != "paper":
+        return done
+    path = os.path.join(cfg["results_dir"], "paper-account.json")
+    if os.path.isfile(path):
+        p = PaperBroker(path)
+        add = round(float(cfg["paper"]["start_amount"]) - p.s["start_amount"], 2)
+        if add > 0:
+            p.deposit(add, fx, when, ts)
+            p.save()
+            done.append(("long-term", add))
+    if cfg["desk"].get("enabled") and os.path.isfile(os.path.join(cfg["results_dir"],
+                                                                  "desk-account.json")):
+        d = desk_book(cfg)
+        add = round(float(cfg["desk"]["start_amount"]) - d.s["start_amount"], 2)
+        if add > 0:
+            d.deposit(add, fx, when, ts)
+            d.save()
+            done.append(("desk", add))
+    return done
+
+
 def run(cfg, offline=False, dry_run=False, now_utc=None):
     ev = evaluate(cfg, offline=offline, now_utc=now_utc)
     acct = trade(cfg, ev, dry_run=dry_run)
