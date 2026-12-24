@@ -40,7 +40,9 @@ python3 "${CLAUDE_SKILL_DIR}/timemachine.py" chart --from           # ASCII fan 
 ```
 
 Other flags: `--replays N`, `--seed N` (default 19), `--window N` (default 2
-bars), `--offline FILE` (a saved Yahoo chart JSON, `.json` or `.json.gz`),
+bars), `--block N` (default 12: bars drawn in a row from one past session;
+1 = the reel's bar-by-bar draws, 78 = whole sessions), `--slippage BPS`
+(default 2, on every market fill), `--offline FILE` (a saved Yahoo chart JSON, `.json` or `.json.gz`),
 `--now "2026-10-19 10:15"` (New York time) to pin the clock.
 
 ## What it reads and writes
@@ -57,17 +59,22 @@ bars), `--offline FILE` (a saved Yahoo chart JSON, `.json` or `.json.gz`),
    five-minute bars, 9:30 to 4:00 New York time. Half days, gaps and today
    are left out. Every bar becomes four ratios to the bar before it:
    open, high, low and close over the previous close.
-2. **One replay.** Start at the entry price. For each bar left in the day,
-   pick a past bar from the same time of day (plus or minus 2 bars) at
-   random, and scale it to the current price. Bar by bar, it checks the stop
+2. **One replay.** Start at the entry price. Walk the rest of the day in
+   one-hour blocks (`--block 12`): for each block, pick one past session at
+   random and copy its bars from the same time of day (shifted by up to 2
+   bars), scaled to the current price. A block keeps that day's momentum and
+   volatility; drawing every bar from a different day (`--block 1`, the
+   reel) throws them away and makes the odds look tamer than they are. Bar by bar, it checks the stop
    first, then the target. A bar that touches both counts as the stop.
 3. **10,000 replays** give four odds. Target first. Stop first. Neither,
    which means the trade was still open at `--until` (default 4:00 PM, the
    close, or 1:00 PM on an NYSE early-close day). Green, which means target
    first or above the entry at `--until`.
-   R is +1 at a 1R target, -1 at the stop, and otherwise the distance from
-   the entry at `--until` divided by the risk. A gap through the stop still
-   counts as -1R here. A real fill can be worse.
+   R is the exit fill minus the entry fill, divided by the plan's risk.
+   Market fills (the entry, the stop, the exit at `--until`) lose
+   `--slippage` basis points (default 2). A bar that opens through the stop
+   fills at its open, so a gap costs more than -1R. The take-profit is a
+   limit and does not slip.
 4. **The history.** The plan's own rule (the same opening range, stop rule
    and target R) runs again on every one of those past sessions. That is
    what really happened, not a simulation.
@@ -120,17 +127,21 @@ The 10:10 bar closes above it: entry 364.18 at 10:15 AM (bar 8), stop 358.32
 
 ```
 10,000 replays of the rest of the session, 10:15 AM to 4:00 PM (69 five-minute bars), seed 19.
-  target first   29.4 %
-  stop first     25.5 %
-  neither        45.1 %   still open at 4:00 PM
-  green          51.7 %   target first, or above the entry at 4:00 PM
-  Price at 4:00 PM: median 364.36, 90 % of replays between 355.54 and 373.54.
-  Average R: +0.034
+  target first   27.5 %
+  stop first     22.6 %
+  neither        49.9 %   still open at 4:00 PM
+  green          51.9 %   target first, or above the entry at 4:00 PM
+  Price at 4:00 PM: median 364.44, 90 % of replays between 355.64 and 372.90.
+  Average R: +0.030 (after 2 bps on each market fill and stops filled past a gap)
 History: the same rule on each of those 59 real sessions fired 33 times:
 13 target, 15 stop, 5 neither. Average R -0.062.
-Close to a coin flip: target first 29.4 % vs stop first 25.5 %.
-45.1 % of the replays hit neither by 4:00 PM; the price at 4:00 PM decides those.
+Close to a coin flip: target first 27.5 % vs stop first 22.6 %.
+49.9 % of the replays hit neither by 4:00 PM; the price at 4:00 PM decides those.
 ```
+
+The reel itself was made with bar-by-bar draws and no slippage
+(`--block 1 --slippage 0`): target first 29.4 %, stop first 25.5 %, neither
+45.1 %, average R +0.034. Same verdict.
 
 At 1R the target has to come first in half of the replays that hit one
 side. It did in 53.6 %. The replays came out close to a coin flip, and the

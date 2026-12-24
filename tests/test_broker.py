@@ -305,3 +305,100 @@ class Flow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Gate(Flow):
+    """ticket.py gate: the PreToolUse hook between Claude and Alpaca's order tools."""
+
+    def gate(self, tool_input, tool="mcp__alpaca__place_stock_order", now=NOW):
+        event = json.dumps({"tool_name": tool, "tool_input": tool_input, "cwd": self.d})
+        real = ticket.sys.stdin
+        ticket.sys.stdin = io.StringIO(event)
+        try:
+            return run(self.args("gate", now=now))
+        finally:
+            ticket.sys.stdin = real
+
+    def approve(self):
+        self.assertEqual(self.run_risk(), 0)
+        code, _, _ = run(self.args("approve", "--index", "1", "--reply", "yes"))
+        self.assertEqual(code, 0)
+
+    def test_blocks_before_the_risk_check(self):
+        code, _, err = self.gate(TSLA_CALL)
+        self.assertEqual(code, 2)
+        self.assertIn("BLOCKED", err)
+        self.assertIn("has not checked", err)
+
+    def test_blocks_a_pass_without_a_yes(self):
+        self.assertEqual(self.run_risk(), 0)
+        code, _, err = self.gate(TSLA_CALL)
+        self.assertEqual(code, 2)
+        self.assertIn("no yes from the user", err)
+
+    def test_allows_the_exact_approved_call_once(self):
+        self.approve()
+        code, text, _ = self.gate(TSLA_CALL)
+        self.assertEqual(code, 0, text)
+        self.assertIn("allowed", text)
+        self.assertTrue(self.state_doc()["orders"][-1]["gate_passed_at"])
+        code, _, err = self.gate(TSLA_CALL)
+        self.assertEqual(code, 2)
+        self.assertIn("already used", err)
+        # the result still records against the same yes
+        code, _, _ = run(self.args("result", "--index", "1", "--status", "placed", "--portfolio", self.pf))
+        self.assertEqual(code, 0)
+
+    def test_numbers_may_come_as_numbers(self):
+        self.approve()
+        call = dict(TSLA_CALL, qty=8, take_profit_limit_price=370.04)
+        code, text, _ = self.gate(call)
+        self.assertEqual(code, 0, text)
+
+    def test_blocks_a_changed_order(self):
+        self.approve()
+        for change in ({"qty": "9"}, {"stop_loss_stop_price": "350"}, {"symbol": "AAPL"}, {"type": "limit"}):
+            code, _, err = self.gate(dict(TSLA_CALL, **change))
+            self.assertEqual(code, 2, change)
+            self.assertIn("match no order", err)
+        code, _, _ = self.gate({k: v for k, v in TSLA_CALL.items() if k != "stop_loss_stop_price"})
+        self.assertEqual(code, 2)
+
+    def test_blocks_other_order_tools(self):
+        self.approve()
+        for tool in ("mcp__alpaca__place_option_order", "mcp__alpaca__place_crypto_order",
+                     "mcp__alpaca__replace_order_by_id", "mcp__alpaca__close_all_positions"):
+            code, _, err = self.gate(TSLA_CALL, tool=tool)
+            self.assertEqual(code, 2, tool)
+            self.assertIn("not a stock order", err)
+
+    def test_yesterdays_yes_does_not_count(self):
+        self.approve()
+        code, _, err = self.gate(TSLA_CALL, now="2026-10-20 10:15")
+        self.assertEqual(code, 2)
+
+    def test_fails_closed_on_bad_input(self):
+        real = ticket.sys.stdin
+        ticket.sys.stdin = io.StringIO("not json")
+        try:
+            code, _, err = run(self.args("gate"))
+        finally:
+            ticket.sys.stdin = real
+        self.assertEqual(code, 2)
+        self.assertIn("could not check", err)
+
+
+class HookFile(unittest.TestCase):
+    def test_plugin_hook_runs_the_gate_on_alpaca_order_tools(self):
+        import re
+        with open(os.path.join(ROOT, "hooks", "hooks.json")) as fh:
+            doc = json.load(fh)
+        [entry] = doc["hooks"]["PreToolUse"]
+        self.assertIn("trader-broker/ticket.py\" gate", entry["hooks"][0]["command"])
+        pat = re.compile(entry["matcher"])
+        for t in ("mcp__alpaca__place_stock_order", "mcp__alpaca__place_option_order",
+                  "mcp__plugin_x_alpaca__place_crypto_order", "mcp__alpaca__replace_order_by_id",
+                  "mcp__alpaca__close_all_positions"):
+            self.assertTrue(pat.fullmatch(t), t)
+        for t in ("mcp__alpaca__get_account_info", "mcp__alpaca__get_orders", "mcp__alpaca__cancel_order_by_id"):
+            self.assertFalse(pat.fullmatch(t), t)
