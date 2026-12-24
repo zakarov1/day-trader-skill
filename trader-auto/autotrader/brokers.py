@@ -70,6 +70,17 @@ class PaperBroker:
         self.s["fx_at_start"] = rate
         self.s["created"] = when
 
+    def deposit(self, amount, fx_usd_per_ccy, when, ts=None):
+        """Add money (account currency). Raises start_amount by the same amount so it
+        is never counted as profit, and the drawdown peak with it."""
+        if self.started:
+            rate = 1.0 if self.s["currency"] == "USD" else fx_usd_per_ccy
+            self.s["cash_usd"] += amount * rate
+        if self.s.get("peak"):
+            self.s["peak"] += amount
+        self.s["start_amount"] += amount
+        self.s.setdefault("deposits", []).append({"at": when, "ts": ts, "amount": amount})
+
     def positions(self):
         return {k: v for k, v in self.s["positions"].items() if v > 1e-12}
 

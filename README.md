@@ -93,7 +93,7 @@ judged before anyone risks a cent.
 - **An allocator** that backtests every strategy walk-forward after costs and
   gives capital to the ones that are working; **risk limits in code** (20% per
   asset, 30% crypto, a 25% drawdown kill switch).
-- **A built-in paper account** (EUR 1,000 by default) or Alpaca paper, run every
+- **A built-in paper account** (EUR 3,000 in the example config; raise it later and the difference is deposited, not counted as profit) or Alpaca paper, run every
   30 minutes by `.github/workflows/autotrade.yml`, with a results page at
   `trader-auto/live/REPORT.md`.
 
