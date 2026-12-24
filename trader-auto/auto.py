@@ -139,34 +139,46 @@ def _desk_met_recently(cfg, now, minutes=20):
 
 
 def cmd_tick(cfg, args):
-    """Scheduler entry point. Safe to call every 30 minutes, any day."""
+    """Scheduler entry point. Safe to call every 30 minutes, any day. Each step runs on
+    its own: a failure in the desk must not stop the rebalance or the live mark. Exits 1
+    if any step failed (after the others ran), so the failure is still reported."""
+    import traceback
     is_open, mins_left = market_state()
     now = engine.ny_now()
-    ran = []
+    ran, failed = [], []
+
+    def step(name, fn):
+        try:
+            return fn()
+        except Exception:   # noqa: BLE001 - log it, keep the other steps going
+            traceback.print_exc()
+            failed.append(name)
+            return None
+
     if cfg["desk"].get("enabled") and cfg["broker"] == "paper" and is_open:
         if _desk_met_recently(cfg, now):
             ran.append("desk skipped (met under 20 min ago)")
-        else:
-            cmd_desk(cfg, args, mins_left)
+        elif step("desk", lambda: cmd_desk(cfg, args, mins_left)) is not None:
             ran.append("desk")
     # the long-term rebalance: once a day, in the last 90 minutes of the session
     stamp = os.path.join(cfg["results_dir"], ".last-core-run")
     last = open(stamp).read().strip() if os.path.isfile(stamp) else ""
     first_ever = not os.path.isfile(os.path.join(cfg["results_dir"], "latest.json"))
     if last != now.date().isoformat() and is_open and (mins_left <= 90 or first_ever or args.force):
-        cmd_run(cfg, args)
-        os.makedirs(cfg["results_dir"], exist_ok=True)
-        with open(stamp, "w") as fh:
-            fh.write(now.date().isoformat())
-        ran.append("core")
+        if step("core", lambda: cmd_run(cfg, args)) is not None:
+            os.makedirs(cfg["results_dir"], exist_ok=True)
+            with open(stamp, "w") as fh:
+                fh.write(now.date().isoformat())
+            ran.append("core")
     if is_open and cfg["broker"] == "paper":
         book = engine.desk_book(cfg) if cfg["desk"].get("enabled") else None
-        m = live.mark(cfg, book, engine.ny_now().strftime("%Y-%m-%d %H:%M"))
+        m = step("mark", lambda: live.mark(cfg, book, engine.ny_now().strftime("%Y-%m-%d %H:%M")))
         if m:
             ran.append("live mark %.2f" % m["total"])
-    print("tick %s NY: market %s, ran %s" % (now.strftime("%Y-%m-%d %H:%M"),
-                                             "open" if is_open else "closed", ran or "nothing"))
-    return 0
+    print("tick %s NY: market %s, %.0f min left, ran %s%s" % (
+        now.strftime("%Y-%m-%d %H:%M"), "open" if is_open else "closed", mins_left,
+        ran or "nothing", ", FAILED %s" % failed if failed else ""))
+    return 1 if failed else 0
 
 
 def cmd_mark(cfg, args):

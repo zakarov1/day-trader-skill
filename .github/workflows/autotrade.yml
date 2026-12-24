@@ -61,6 +61,7 @@ jobs:
           path: trader-auto/.cache
           key: autotrade-${{ github.run_id }}
       - name: Commit the results
+        if: ${{ !cancelled() }}   # also after a failed step: the steps that worked are saved
         run: |
           git config user.name "trader-auto"
           git config user.email "trader-auto@users.noreply.github.com"

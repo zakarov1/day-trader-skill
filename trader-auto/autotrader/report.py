@@ -125,7 +125,7 @@ def write_desk(results_dir, desk):
         if r.get("opened"):
             L.append("Opened: %s" % ", ".join(r["opened"]))
         if r.get("closed"):
-            L.append("Closed: %s" % ", ".join("%s %s %+.2f" % c for c in r["closed"]))
+            L.append("Closed: %s" % ", ".join("%s %s %+.2f" % tuple(c) for c in r["closed"]))
         if r.get("rejected"):
             L.append("Blocked by the code rules: %s" % "; ".join(
                 "%s (%s)" % (x["symbol"], x["why"]) for x in r["rejected"]))
