@@ -14,7 +14,8 @@ on:
         type: boolean
         default: false
   push:
-    branches: [autotrader-live]
+    branches: [main]
+    paths: [".github/workflows/autotrade.yml"]   # a change to this file runs one tick at once
 
 permissions:
   contents: write
