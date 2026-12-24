@@ -1,0 +1,51 @@
+name: risk-compare
+on:
+  push:
+    branches: [risk-40]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils
+      - uses: actions/cache/restore@v4
+        with:
+          path: trader-auto/.cache
+          key: autotrade-none
+          restore-keys: autotrade-
+      - name: Backtest candidate risk settings
+        env:
+          SEC_USER_AGENT: trader-auto ${{ github.repository_owner }}@users.noreply.github.com
+        run: |
+          cd trader-auto && python3 - <<'PY'
+          import json, math, sys
+          sys.path.insert(0, ".")
+          from autotrader import engine, allocator, backtest
+          base = engine.load_config("config.example.json")
+          ev = engine.evaluate(base)
+          res = ev["results"]; n = len(ev["panel"]); i0 = ev["rep_i"]; dates = ev["panel"].dates
+          returns = {k: v["run"]["returns"] for k, v in res.items()}
+          gross = {k: [sum(w.values()) for w in v["run"]["weights"]] for k, v in res.items()}
+          fwd = [k for k, v in res.items() if getattr(v["strategy"], "forward_only", False)]
+          cands = {
+            "current": {},
+            "B top3 cap50": {"top_k": 3, "cap": 0.5, "target_gross": 1.0, "max_scale": 2.0},
+            "C top2 cap60": {"top_k": 2, "cap": 0.6, "target_gross": 1.0, "max_scale": 2.0},
+            "D top3 cap50 minscore0": {"top_k": 3, "cap": 0.5, "target_gross": 1.0, "max_scale": 2.0, "min_score": 0.0},
+            "E lev1.3 (borrowing)": {"target_gross": 1.3, "max_scale": 2.0},
+          }
+          for name, extra in cands.items():
+              cfg = dict(base["allocator"], **extra)
+              r, _ = allocator.meta_backtest(returns, n, cfg, fwd, gross)
+              m = backtest.metrics(r[i0:], dates[i0:])
+              x = r[i0:]; mu = sum(x) / len(x)
+              vol = math.sqrt(sum((v - mu) ** 2 for v in x) / len(x) * 252)
+              print("RES %-26s CAGR %+.1f%%  vol %.1f%%  Sharpe %.2f  maxDD %.1f%%  last12m %+.1f%%" % (
+                  name, 100 * m["cagr"], 100 * vol, m["sharpe"], 100 * m["max_dd"], 100 * m["last_1y"]))
+          PY
