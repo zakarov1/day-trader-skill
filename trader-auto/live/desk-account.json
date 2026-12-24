@@ -1,21 +1,8 @@
 {
  "currency": "EUR",
- "start_amount": 250,
- "cash_usd": 156.87577448321767,
- "open": [
-  {
-   "symbol": "ANT",
-   "opened": "2026-12-23 09:55",
-   "entry_fill": 147.30361499999998,
-   "qty": 0.7269388588386807,
-   "usd": 107.13428893538003,
-   "stop": 142.81,
-   "target": 156.95,
-   "reason": "SOFT news, volume 2.8x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/broadcom-upgraded-ultragenyx-downgraded-wall-133157671.html",
-   "opened_ts": 1798037714
-  }
- ],
+ "start_amount": 750.0,
+ "cash_usd": 807.1887309945274,
+ "open": [],
  "closed": [
   {
    "symbol": "MP",
@@ -33,6 +20,23 @@
    "pnl_usd": -3.4267985732846284,
    "r_multiple": -1.0158759729203057,
    "exit_reason": "stop"
+  },
+  {
+   "symbol": "ANT",
+   "opened": "2026-12-23 09:55",
+   "entry_fill": 147.30361499999998,
+   "qty": 0.7269388588386807,
+   "usd": 107.13428893538003,
+   "stop": 142.81,
+   "target": 156.95,
+   "reason": "SOFT news, volume 2.8x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/broadcom-upgraded-ultragenyx-downgraded-wall-133157671.html",
+   "opened_ts": 1798037714,
+   "closed": "2026-12-24 12:30",
+   "exit_fill": 157.85603005981446,
+   "pnl_usd": 7.560017575929734,
+   "r_multiple": 2.348313119796541,
+   "exit_reason": "carried overnight, closed at the open"
   }
  ],
  "rounds": [
@@ -177,6 +181,20 @@
     ]
    ],
    "rejected": []
+  },
+  {
+   "at": "2026-12-24 12:30",
+   "mode": "flatten",
+   "chat": [],
+   "opened": [],
+   "closed": [
+    [
+     "ANT",
+     "carried overnight, closed at the open",
+     7.56
+    ]
+   ],
+   "rejected": []
   }
  ],
  "history": [
@@ -204,6 +222,13 @@
    "at": "2026-12-23 10:35",
    "equity_usd": 266.4,
    "equity": 249.69
+  }
+ ],
+ "deposits": [
+  {
+   "at": "2026-12-24 12:30",
+   "ts": 1798133423,
+   "amount": 500.0
   }
  ]
 }

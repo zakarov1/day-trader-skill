@@ -2,6 +2,10 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-24 12:30 (flatten)
+
+Closed: ANT carried overnight, closed at the open +7.56
+
 ## 2026-12-23 10:35 (rules)
 
 **SCANNER**
