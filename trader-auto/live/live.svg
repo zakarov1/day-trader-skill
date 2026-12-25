@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" font-family="Helvetica,Arial,sans-serif" font-size="12">
 <rect width="100%" height="100%" fill="#000000"/>
-<text x="70" y="24" font-size="16" font-weight="bold" fill="#ffffff">Live demo: €3,012.86 (+0.43%)</text>
+<text x="70" y="24" font-size="16" font-weight="bold" fill="#ffffff">Live demo: €3,012.91 (+0.43%)</text>
 <line x1="70" x2="800" y1="40.0" y2="40.0" stroke="#222222"/>
-<text x="6" y="44.0" fill="#aaaaaa">€3,214.26</text>
+<text x="6" y="44.0" fill="#aaaaaa">€3,214.31</text>
 <line x1="70" x2="800" y1="95.0" y2="95.0" stroke="#222222"/>
-<text x="6" y="99.0" fill="#aaaaaa">€2,610.07</text>
+<text x="6" y="99.0" fill="#aaaaaa">€2,610.11</text>
 <line x1="70" x2="800" y1="150.0" y2="150.0" stroke="#222222"/>
-<text x="6" y="154.0" fill="#aaaaaa">€2,005.88</text>
+<text x="6" y="154.0" fill="#aaaaaa">€2,005.91</text>
 <line x1="70" x2="800" y1="205.0" y2="205.0" stroke="#222222"/>
-<text x="6" y="209.0" fill="#aaaaaa">€1,401.70</text>
+<text x="6" y="209.0" fill="#aaaaaa">€1,401.71</text>
 <line x1="70" x2="800" y1="260.0" y2="260.0" stroke="#222222"/>
 <text x="6" y="264.0" fill="#aaaaaa">€797.51</text>
-<polyline fill="none" stroke="#555555" stroke-dasharray="4 4" points="70.0,241.6 174.3,241.6 278.6,241.6 382.9,241.6 487.1,241.6 591.4,241.6 695.7,241.6 800.0,59.5"/>
-<polyline fill="none" stroke="#2ecc71" stroke-width="2.5" points="70.0,241.6 174.3,241.7 278.6,241.3 382.9,240.8 487.1,240.8 591.4,241.0 695.7,241.1 800.0,58.3"/>
+<polyline fill="none" stroke="#555555" stroke-dasharray="4 4" points="70.0,241.6 161.2,241.6 252.5,241.6 343.8,241.6 435.0,241.6 526.2,241.6 617.5,241.6 708.8,59.5 800.0,59.5"/>
+<polyline fill="none" stroke="#2ecc71" stroke-width="2.5" points="70.0,241.6 161.2,241.7 252.5,241.3 343.8,240.8 435.0,240.8 526.2,241.0 617.5,241.1 708.8,58.3 800.0,58.3"/>
 <circle cx="800.0" cy="58.3" r="4" fill="#2ecc71"/>
 <text x="70" y="286" fill="#888888">2026-12-21 12:33</text>
-<text x="800" y="286" fill="#888888" text-anchor="end">2026-12-24 12:32</text>
+<text x="800" y="286" fill="#888888" text-anchor="end">2026-12-25 09:45</text>
 </svg>

@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-25 09:45 (rules)
+
+**SCANNER**
+
+```
+MP 41.56 +3.7% vol 29.0x
+USAR 6.09 +4.7% vol 21.4x
+MSTR 65.90 +7.3% vol 20.3x
+```
+**NEWS**
+
+```
+MP: SOFT - USA Rare Earth Soars 6% on Chip Bill Pledge: Trump Says “I’m Going to Sign It” (TIKR, 16h ago)
+USAR: SOFT - USA Rare Earth Soars 6% on Chip Bill Pledge: Trump Says “I’m Going to Sign It” (TIKR, 16h ago)
+MSTR: SOFT - Strategy Soars 8% as Bitcoin Rebound Lifts Crypto Stocks (TIKR, 22h ago)
+```
+**SKEPTIC**
+
+```
+MP: holding near the highs on SOFT news. BUY
+USAR: holding near the highs on SOFT news. BUY
+MSTR: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "MP", "action": "BUY", "entry": 41.56, "stop": 40.31, "target": 44.3, "reason": "SOFT news, volume 29.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html"}, {"symbol": "USAR", "action": "BUY", "entry": 6.09, "stop": 5.91, "target": 6.5, "reason": "SOFT news, volume 21.4x", "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html"}, {"symbol": "MSTR", "action": "BUY", "entry": 65.9, "stop": 63.92, "target": 70.25, "reason": "SOFT news, volume 20.3x", "source": "https://finance.yahoo.com/markets/crypto/articles/strategy-soars-8-bitcoin-rebound-165114300.html"}]
+```
+Opened: MP, USAR, MSTR
+
 ## 2026-12-24 12:30 (flatten)
 
 Closed: ANT carried overnight, closed at the open +7.56

@@ -1,8 +1,45 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 807.1887309945274,
- "open": [],
+ "cash_usd": 0.0,
+ "open": [
+  {
+   "symbol": "MP",
+   "opened": "2026-12-25 09:45",
+   "entry_fill": 41.58078,
+   "qty": 7.758398924431399,
+   "usd": 322.761659658848,
+   "stop": 40.31,
+   "target": 44.3,
+   "reason": "SOFT news, volume 29.0x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html",
+   "opened_ts": 1798209906
+  },
+  {
+   "symbol": "USAR",
+   "opened": "2026-12-25 09:45",
+   "entry_fill": 6.093044999999999,
+   "qty": 52.94565834143989,
+   "usd": 322.761659658848,
+   "stop": 5.91,
+   "target": 6.5,
+   "reason": "SOFT news, volume 21.4x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html",
+   "opened_ts": 1798209906
+  },
+  {
+   "symbol": "MSTR",
+   "opened": "2026-12-25 09:45",
+   "entry_fill": 65.93295,
+   "qty": 2.450740926516909,
+   "usd": 161.66541167683147,
+   "stop": 63.92,
+   "target": 70.25,
+   "reason": "SOFT news, volume 20.3x",
+   "source": "https://finance.yahoo.com/markets/crypto/articles/strategy-soars-8-bitcoin-rebound-165114300.html",
+   "opened_ts": 1798209906
+  }
+ ],
  "closed": [
   {
    "symbol": "MP",
@@ -195,6 +232,35 @@
     ]
    ],
    "rejected": []
+  },
+  {
+   "at": "2026-12-25 09:45",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "MP 41.56 +3.7% vol 29.0x\nUSAR 6.09 +4.7% vol 21.4x\nMSTR 65.90 +7.3% vol 20.3x"
+    ],
+    [
+     "NEWS",
+     "MP: SOFT - USA Rare Earth Soars 6% on Chip Bill Pledge: Trump Says \u201cI\u2019m Going to Sign It\u201d (TIKR, 16h ago)\nUSAR: SOFT - USA Rare Earth Soars 6% on Chip Bill Pledge: Trump Says \u201cI\u2019m Going to Sign It\u201d (TIKR, 16h ago)\nMSTR: SOFT - Strategy Soars 8% as Bitcoin Rebound Lifts Crypto Stocks (TIKR, 22h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "MP: holding near the highs on SOFT news. BUY\nUSAR: holding near the highs on SOFT news. BUY\nMSTR: holding near the highs on SOFT news. BUY"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"MP\", \"action\": \"BUY\", \"entry\": 41.56, \"stop\": 40.31, \"target\": 44.3, \"reason\": \"SOFT news, volume 29.0x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html\"}, {\"symbol\": \"USAR\", \"action\": \"BUY\", \"entry\": 6.09, \"stop\": 5.91, \"target\": 6.5, \"reason\": \"SOFT news, volume 21.4x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html\"}, {\"symbol\": \"MSTR\", \"action\": \"BUY\", \"entry\": 65.9, \"stop\": 63.92, \"target\": 70.25, \"reason\": \"SOFT news, volume 20.3x\", \"source\": \"https://finance.yahoo.com/markets/crypto/articles/strategy-soars-8-bitcoin-rebound-165114300.html\"}]"
+    ]
+   ],
+   "opened": [
+    "MP",
+    "USAR",
+    "MSTR"
+   ],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -222,6 +288,11 @@
    "at": "2026-12-23 10:35",
    "equity_usd": 266.4,
    "equity": 249.69
+  },
+  {
+   "at": "2026-12-25 09:45",
+   "equity_usd": 806.65,
+   "equity": 753.0
   }
  ],
  "deposits": [
