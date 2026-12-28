@@ -2,6 +2,31 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-28 09:36 (rules)
+
+**SCANNER**
+
+```
+USAR 6.25 +2.6% vol 11.1x
+```
+**NEWS**
+
+```
+USAR: SOFT - MP Materials Climbs 4% and USA Rare Earth Jumps 8% After Trump Says He’ll Let the China Chip Export Bill Become Law Without His Signature (24/7 Wall St., 0h ago)
+```
+**SKEPTIC**
+
+```
+USAR: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+Closed: MP carried overnight, closed at the open -4.25, USAR carried overnight, closed at the open +8.08, MSTR carried overnight, closed at the open -7.30
+
 ## 2026-12-25 09:45 (rules)
 
 **SCANNER**

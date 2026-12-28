@@ -1,45 +1,8 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 0.0,
- "open": [
-  {
-   "symbol": "MP",
-   "opened": "2026-12-25 09:45",
-   "entry_fill": 41.58078,
-   "qty": 7.758398924431399,
-   "usd": 322.761659658848,
-   "stop": 40.31,
-   "target": 44.3,
-   "reason": "SOFT news, volume 29.0x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html",
-   "opened_ts": 1798209906
-  },
-  {
-   "symbol": "USAR",
-   "opened": "2026-12-25 09:45",
-   "entry_fill": 6.093044999999999,
-   "qty": 52.94565834143989,
-   "usd": 322.761659658848,
-   "stop": 5.91,
-   "target": 6.5,
-   "reason": "SOFT news, volume 21.4x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html",
-   "opened_ts": 1798209906
-  },
-  {
-   "symbol": "MSTR",
-   "opened": "2026-12-25 09:45",
-   "entry_fill": 65.93295,
-   "qty": 2.450740926516909,
-   "usd": 161.66541167683147,
-   "stop": 63.92,
-   "target": 70.25,
-   "reason": "SOFT news, volume 20.3x",
-   "source": "https://finance.yahoo.com/markets/crypto/articles/strategy-soars-8-bitcoin-rebound-165114300.html",
-   "opened_ts": 1798209906
-  }
- ],
+ "cash_usd": 803.7214012078199,
+ "open": [],
  "closed": [
   {
    "symbol": "MP",
@@ -73,6 +36,57 @@
    "exit_fill": 157.85603005981446,
    "pnl_usd": 7.560017575929734,
    "r_multiple": 2.348313119796541,
+   "exit_reason": "carried overnight, closed at the open"
+  },
+  {
+   "symbol": "MP",
+   "opened": "2026-12-25 09:45",
+   "entry_fill": 41.58078,
+   "qty": 7.758398924431399,
+   "usd": 322.761659658848,
+   "stop": 40.31,
+   "target": 44.3,
+   "reason": "SOFT news, volume 29.0x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html",
+   "opened_ts": 1798209906,
+   "closed": "2026-12-28 09:36",
+   "exit_fill": 41.07445372009278,
+   "pnl_usd": -4.248998094054684,
+   "r_multiple": -0.3984374005785601,
+   "exit_reason": "carried overnight, closed at the open"
+  },
+  {
+   "symbol": "USAR",
+   "opened": "2026-12-25 09:45",
+   "entry_fill": 6.093044999999999,
+   "qty": 52.94565834143989,
+   "usd": 322.761659658848,
+   "stop": 5.91,
+   "target": 6.5,
+   "reason": "SOFT news, volume 21.4x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html",
+   "opened_ts": 1798209906,
+   "closed": "2026-12-28 09:36",
+   "exit_fill": 6.251872614383698,
+   "pnl_usd": 8.082347020798181,
+   "r_multiple": 0.8676970929754975,
+   "exit_reason": "carried overnight, closed at the open"
+  },
+  {
+   "symbol": "MSTR",
+   "opened": "2026-12-25 09:45",
+   "entry_fill": 65.93295,
+   "qty": 2.450740926516909,
+   "usd": 161.66541167683147,
+   "stop": 63.92,
+   "target": 70.25,
+   "reason": "SOFT news, volume 20.3x",
+   "source": "https://finance.yahoo.com/markets/crypto/articles/strategy-soars-8-bitcoin-rebound-165114300.html",
+   "opened_ts": 1798209906,
+   "closed": "2026-12-28 09:36",
+   "exit_fill": 63.01847423744202,
+   "pnl_usd": -7.300678713450992,
+   "r_multiple": -1.4478629685575792,
    "exit_reason": "carried overnight, closed at the open"
   }
  ],
@@ -261,6 +275,47 @@
    ],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-28 09:36",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "USAR 6.25 +2.6% vol 11.1x"
+    ],
+    [
+     "NEWS",
+     "USAR: SOFT - MP Materials Climbs 4% and USA Rare Earth Jumps 8% After Trump Says He\u2019ll Let the China Chip Export Bill Become Law Without His Signature (24/7 Wall St., 0h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "USAR: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [
+    [
+     "MP",
+     "carried overnight, closed at the open",
+     -4.25
+    ],
+    [
+     "USAR",
+     "carried overnight, closed at the open",
+     8.08
+    ],
+    [
+     "MSTR",
+     "carried overnight, closed at the open",
+     -7.3
+    ]
+   ],
+   "rejected": []
   }
  ],
  "history": [
@@ -293,6 +348,11 @@
    "at": "2026-12-25 09:45",
    "equity_usd": 806.65,
    "equity": 753.0
+  },
+  {
+   "at": "2026-12-28 09:36",
+   "equity_usd": 803.72,
+   "equity": 752.69
   }
  ],
  "deposits": [
