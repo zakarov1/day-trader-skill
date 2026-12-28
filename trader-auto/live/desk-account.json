@@ -1,7 +1,7 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 502.4369784657387,
+ "cash_usd": 178.013160412231,
  "open": [
   {
    "symbol": "MP",
@@ -14,6 +14,18 @@
    "reason": "SOFT news, volume 2.6x",
    "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html",
    "opened_ts": 1798479366
+  },
+  {
+   "symbol": "USAR",
+   "opened": "2026-12-28 15:05",
+   "entry_fill": 6.9584775,
+   "qty": 46.59950486934549,
+   "usd": 324.4238180535077,
+   "stop": 6.75,
+   "target": 7.41,
+   "reason": "SOFT news, volume 2.8x",
+   "source": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html",
+   "opened_ts": 1798488343
   }
  ],
  "closed": [
@@ -634,6 +646,33 @@
     ]
    ],
    "rejected": []
+  },
+  {
+   "at": "2026-12-28 15:05",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "USAR 6.96 +14.1% vol 2.8x"
+    ],
+    [
+     "NEWS",
+     "USAR: SOFT - Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning. (Yahoo Finance, 1h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "USAR: holding near the highs on SOFT news. BUY"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"USAR\", \"action\": \"BUY\", \"entry\": 6.96, \"stop\": 6.75, \"target\": 7.41, \"reason\": \"SOFT news, volume 2.8x\", \"source\": \"https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html\"}]"
+    ]
+   ],
+   "opened": [
+    "USAR"
+   ],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -721,6 +760,11 @@
    "at": "2026-12-28 14:36",
    "equity_usd": 825.77,
    "equity": 773.34
+  },
+  {
+   "at": "2026-12-28 15:05",
+   "equity_usd": 823.11,
+   "equity": 770.84
   }
  ],
  "deposits": [

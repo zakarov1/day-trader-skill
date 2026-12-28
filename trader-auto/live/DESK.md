@@ -2,6 +2,31 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-28 15:05 (rules)
+
+**SCANNER**
+
+```
+USAR 6.96 +14.1% vol 2.8x
+```
+**NEWS**
+
+```
+USAR: SOFT - Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning. (Yahoo Finance, 1h ago)
+```
+**SKEPTIC**
+
+```
+USAR: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "USAR", "action": "BUY", "entry": 6.96, "stop": 6.75, "target": 7.41, "reason": "SOFT news, volume 2.8x", "source": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html"}]
+```
+Opened: USAR
+
 ## 2026-12-28 14:36 (rules)
 
 **SCANNER**
