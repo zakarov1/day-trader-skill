@@ -1,7 +1,7 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 482.0818516003159,
+ "cash_usd": 160.45838397029223,
  "open": [
   {
    "symbol": "USAR",
@@ -14,6 +14,18 @@
    "reason": "SOFT news, volume 5.3x",
    "source": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-trump-150850933.html",
    "opened_ts": 1798473978
+  },
+  {
+   "symbol": "MP",
+   "opened": "2026-12-28 12:36",
+   "entry_fill": 42.551265,
+   "qty": 7.554714434370133,
+   "usd": 321.62346763002364,
+   "stop": 41.25,
+   "target": 45.34,
+   "reason": "SOFT news, volume 2.6x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html",
+   "opened_ts": 1798479366
   }
  ],
  "closed": [
@@ -456,6 +468,38 @@
    "opened": [],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-28 12:36",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "USAR 6.88 +12.9% vol 3.6x\nMP 42.53 +2.3% vol 2.6x"
+    ],
+    [
+     "NEWS",
+     "USAR: SOFT - USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12% (24/7 Wall St., 0h ago)\nMP: SOFT - USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12% (24/7 Wall St., 0h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "USAR: holding near the highs on SOFT news. BUY\nMP: holding near the highs on SOFT news. BUY"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"USAR\", \"action\": \"BUY\", \"entry\": 6.88, \"stop\": 6.67, \"target\": 7.33, \"reason\": \"SOFT news, volume 3.6x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html\"}, {\"symbol\": \"MP\", \"action\": \"BUY\", \"entry\": 42.53, \"stop\": 41.25, \"target\": 45.34, \"reason\": \"SOFT news, volume 2.6x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html\"}]"
+    ]
+   ],
+   "opened": [
+    "MP"
+   ],
+   "closed": [],
+   "rejected": [
+    {
+     "symbol": "USAR",
+     "why": "already held"
+    }
+   ]
   }
  ],
  "history": [
@@ -518,6 +562,11 @@
    "at": "2026-12-28 12:05",
    "equity_usd": 798.57,
    "equity": 747.86
+  },
+  {
+   "at": "2026-12-28 12:36",
+   "equity_usd": 813.94,
+   "equity": 762.26
   }
  ],
  "deposits": [
