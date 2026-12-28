@@ -2,6 +2,31 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-28 11:06 (rules)
+
+**SCANNER**
+
+```
+USAR 6.66 +9.2% vol 5.3x
+```
+**NEWS**
+
+```
+USAR: SOFT - Rare earth stocks jump as Trump says he will let China chip bill become law (Investing.com, 1h ago)
+```
+**SKEPTIC**
+
+```
+USAR: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "USAR", "action": "BUY", "entry": 6.66, "stop": 6.46, "target": 7.09, "reason": "SOFT news, volume 5.3x", "source": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-trump-150850933.html"}]
+```
+Opened: USAR
+
 ## 2026-12-28 10:35 (rules)
 
 **SCANNER**

@@ -1,8 +1,21 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 803.7214012078199,
- "open": [],
+ "cash_usd": 482.0818516003159,
+ "open": [
+  {
+   "symbol": "USAR",
+   "opened": "2026-12-28 11:06",
+   "entry_fill": 6.6583274999999995,
+   "qty": 48.28220447743075,
+   "usd": 321.639549607504,
+   "stop": 6.46,
+   "target": 7.09,
+   "reason": "SOFT news, volume 5.3x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-trump-150850933.html",
+   "opened_ts": 1798473978
+  }
+ ],
  "closed": [
   {
    "symbol": "MP",
@@ -366,6 +379,33 @@
    "opened": [],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-28 11:06",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "USAR 6.66 +9.2% vol 5.3x"
+    ],
+    [
+     "NEWS",
+     "USAR: SOFT - Rare earth stocks jump as Trump says he will let China chip bill become law (Investing.com, 1h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "USAR: holding near the highs on SOFT news. BUY"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"USAR\", \"action\": \"BUY\", \"entry\": 6.66, \"stop\": 6.46, \"target\": 7.09, \"reason\": \"SOFT news, volume 5.3x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-trump-150850933.html\"}]"
+    ]
+   ],
+   "opened": [
+    "USAR"
+   ],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -413,6 +453,11 @@
    "at": "2026-12-28 10:35",
    "equity_usd": 803.72,
    "equity": 752.69
+  },
+  {
+   "at": "2026-12-28 11:06",
+   "equity_usd": 803.4,
+   "equity": 752.38
   }
  ],
  "deposits": [
