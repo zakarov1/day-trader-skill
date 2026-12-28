@@ -1,33 +1,8 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 178.013160412231,
- "open": [
-  {
-   "symbol": "MP",
-   "opened": "2026-12-28 12:36",
-   "entry_fill": 42.551265,
-   "qty": 7.554714434370133,
-   "usd": 321.62346763002364,
-   "stop": 41.25,
-   "target": 45.34,
-   "reason": "SOFT news, volume 2.6x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html",
-   "opened_ts": 1798479366
-  },
-  {
-   "symbol": "USAR",
-   "opened": "2026-12-28 15:05",
-   "entry_fill": 6.9584775,
-   "qty": 46.59950486934549,
-   "usd": 324.4238180535077,
-   "stop": 6.75,
-   "target": 7.41,
-   "reason": "SOFT news, volume 2.8x",
-   "source": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html",
-   "opened_ts": 1798488343
-  }
- ],
+ "cash_usd": 816.0390912823599,
+ "open": [],
  "closed": [
   {
    "symbol": "MP",
@@ -130,6 +105,40 @@
    "pnl_usd": 20.339044887942464,
    "r_multiple": 2.1586895412890366,
    "exit_reason": "target"
+  },
+  {
+   "symbol": "MP",
+   "opened": "2026-12-28 12:36",
+   "entry_fill": 42.551265,
+   "qty": 7.554714434370133,
+   "usd": 321.62346763002364,
+   "stop": 41.25,
+   "target": 45.34,
+   "reason": "SOFT news, volume 2.6x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html",
+   "opened_ts": 1798479366,
+   "closed": "2026-12-28 15:36",
+   "exit_fill": 42.04896469497681,
+   "pnl_usd": -4.114381058827917,
+   "r_multiple": -0.38600923334078024,
+   "exit_reason": "end-of-day flatten"
+  },
+  {
+   "symbol": "USAR",
+   "opened": "2026-12-28 15:05",
+   "entry_fill": 6.9584775,
+   "qty": 46.59950486934549,
+   "usd": 324.4238180535077,
+   "stop": 6.75,
+   "target": 7.41,
+   "reason": "SOFT news, volume 2.8x",
+   "source": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html",
+   "opened_ts": 1798488343,
+   "closed": "2026-12-28 15:36",
+   "exit_fill": 6.881557728767396,
+   "pnl_usd": -3.906973754574551,
+   "r_multiple": -0.36895958188583533,
+   "exit_reason": "end-of-day flatten"
   }
  ],
  "rounds": [
@@ -672,6 +681,25 @@
     "USAR"
    ],
    "closed": [],
+   "rejected": []
+  },
+  {
+   "at": "2026-12-28 15:36",
+   "mode": "flatten",
+   "chat": [],
+   "opened": [],
+   "closed": [
+    [
+     "MP",
+     "end-of-day flatten",
+     -4.11
+    ],
+    [
+     "USAR",
+     "end-of-day flatten",
+     -3.91
+    ]
+   ],
    "rejected": []
   }
  ],
