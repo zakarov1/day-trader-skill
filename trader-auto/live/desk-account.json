@@ -564,6 +564,40 @@
      "why": "already held"
     }
    ]
+  },
+  {
+   "at": "2026-12-28 14:05",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "USAR 6.92 +13.5% vol 2.9x\nMP 42.69 +2.7% vol 2.0x"
+    ],
+    [
+     "NEWS",
+     "USAR: SOFT - USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12% (24/7 Wall St., 2h ago)\nMP: SOFT - USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12% (24/7 Wall St., 2h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "USAR: holding near the highs on SOFT news. BUY\nMP: holding near the highs on SOFT news. BUY"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"USAR\", \"action\": \"BUY\", \"entry\": 6.92, \"stop\": 6.71, \"target\": 7.38, \"reason\": \"SOFT news, volume 2.9x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html\"}, {\"symbol\": \"MP\", \"action\": \"BUY\", \"entry\": 42.69, \"stop\": 41.41, \"target\": 45.51, \"reason\": \"SOFT news, volume 2.0x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html\"}]"
+    ]
+   ],
+   "opened": [],
+   "closed": [],
+   "rejected": [
+    {
+     "symbol": "USAR",
+     "why": "already held"
+    },
+    {
+     "symbol": "MP",
+     "why": "already held"
+    }
+   ]
   }
  ],
  "history": [
@@ -641,6 +675,11 @@
    "at": "2026-12-28 13:36",
    "equity_usd": 813.41,
    "equity": 761.76
+  },
+  {
+   "at": "2026-12-28 14:05",
+   "equity_usd": 817.08,
+   "equity": 765.2
   }
  ],
  "deposits": [

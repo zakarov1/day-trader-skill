@@ -2,6 +2,34 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-28 14:05 (rules)
+
+**SCANNER**
+
+```
+USAR 6.92 +13.5% vol 2.9x
+MP 42.69 +2.7% vol 2.0x
+```
+**NEWS**
+
+```
+USAR: SOFT - USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12% (24/7 Wall St., 2h ago)
+MP: SOFT - USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12% (24/7 Wall St., 2h ago)
+```
+**SKEPTIC**
+
+```
+USAR: holding near the highs on SOFT news. BUY
+MP: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "USAR", "action": "BUY", "entry": 6.92, "stop": 6.71, "target": 7.38, "reason": "SOFT news, volume 2.9x", "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html"}, {"symbol": "MP", "action": "BUY", "entry": 42.69, "stop": 41.41, "target": 45.51, "reason": "SOFT news, volume 2.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html"}]
+```
+Blocked by the code rules: USAR (already held); MP (already held)
+
 ## 2026-12-28 13:36 (rules)
 
 **SCANNER**
