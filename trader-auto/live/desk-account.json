@@ -1,20 +1,8 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 160.45838397029223,
+ "cash_usd": 502.4369784657387,
  "open": [
-  {
-   "symbol": "USAR",
-   "opened": "2026-12-28 11:06",
-   "entry_fill": 6.6583274999999995,
-   "qty": 48.28220447743075,
-   "usd": 321.639549607504,
-   "stop": 6.46,
-   "target": 7.09,
-   "reason": "SOFT news, volume 5.3x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-trump-150850933.html",
-   "opened_ts": 1798473978
-  },
   {
    "symbol": "MP",
    "opened": "2026-12-28 12:36",
@@ -113,6 +101,23 @@
    "pnl_usd": -7.300678713450992,
    "r_multiple": -1.4478629685575792,
    "exit_reason": "carried overnight, closed at the open"
+  },
+  {
+   "symbol": "USAR",
+   "opened": "2026-12-28 11:06",
+   "entry_fill": 6.6583274999999995,
+   "qty": 48.28220447743075,
+   "usd": 321.639549607504,
+   "stop": 6.46,
+   "target": 7.09,
+   "reason": "SOFT news, volume 5.3x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-trump-150850933.html",
+   "opened_ts": 1798473978,
+   "closed": "2026-12-28 14:36",
+   "exit_fill": 7.086455,
+   "pnl_usd": 20.339044887942464,
+   "r_multiple": 2.1586895412890366,
+   "exit_reason": "target"
   }
  ],
  "rounds": [
@@ -598,6 +603,37 @@
      "why": "already held"
     }
    ]
+  },
+  {
+   "at": "2026-12-28 14:36",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "USAR 7.01 +15.1% vol 2.9x"
+    ],
+    [
+     "NEWS",
+     "USAR: SOFT - Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning. (Yahoo Finance, 0h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "USAR: up 15% already, likely priced in. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [
+    [
+     "USAR",
+     "target",
+     20.34
+    ]
+   ],
+   "rejected": []
   }
  ],
  "history": [
@@ -680,6 +716,11 @@
    "at": "2026-12-28 14:05",
    "equity_usd": 817.08,
    "equity": 765.2
+  },
+  {
+   "at": "2026-12-28 14:36",
+   "equity_usd": 825.77,
+   "equity": 773.34
   }
  ],
  "deposits": [

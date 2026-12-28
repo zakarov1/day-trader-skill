@@ -2,6 +2,31 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-28 14:36 (rules)
+
+**SCANNER**
+
+```
+USAR 7.01 +15.1% vol 2.9x
+```
+**NEWS**
+
+```
+USAR: SOFT - Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning. (Yahoo Finance, 0h ago)
+```
+**SKEPTIC**
+
+```
+USAR: up 15% already, likely priced in. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+Closed: USAR target +20.34
+
 ## 2026-12-28 14:05 (rules)
 
 **SCANNER**
