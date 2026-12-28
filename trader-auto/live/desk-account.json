@@ -431,6 +431,31 @@
    "opened": [],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-28 12:05",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "USAR 6.55 +7.5% vol 3.8x"
+    ],
+    [
+     "NEWS",
+     "USAR: SOFT - USA Rare Earth Stock Jumps 20% in a Week and Is Still 80% Below Its June High (24/7 Wall St., 1h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "USAR: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -488,6 +513,11 @@
    "at": "2026-12-28 11:36",
    "equity_usd": 800.5,
    "equity": 749.67
+  },
+  {
+   "at": "2026-12-28 12:05",
+   "equity_usd": 798.57,
+   "equity": 747.86
   }
  ],
  "deposits": [
