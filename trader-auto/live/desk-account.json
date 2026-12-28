@@ -341,6 +341,31 @@
    "opened": [],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-28 10:35",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "USAR 6.59 +8.1% vol 6.8x"
+    ],
+    [
+     "NEWS",
+     "USAR: SOFT - Rare earth stocks jump as Trump says he will let China chip bill become law (Investing.com, 0h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "USAR: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -381,6 +406,11 @@
   },
   {
    "at": "2026-12-28 10:05",
+   "equity_usd": 803.72,
+   "equity": 752.69
+  },
+  {
+   "at": "2026-12-28 10:35",
    "equity_usd": 803.72,
    "equity": 752.69
   }
