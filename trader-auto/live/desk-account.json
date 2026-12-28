@@ -316,6 +316,31 @@
     ]
    ],
    "rejected": []
+  },
+  {
+   "at": "2026-12-28 10:05",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "USAR 6.58 +8.0% vol 10.3x"
+    ],
+    [
+     "NEWS",
+     "USAR: SOFT - MP Materials Climbs 4% and USA Rare Earth Jumps 8% After Trump Says He\u2019ll Let the China Chip Export Bill Become Law Without His Signature (24/7 Wall St., 1h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "USAR: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -351,6 +376,11 @@
   },
   {
    "at": "2026-12-28 09:36",
+   "equity_usd": 803.72,
+   "equity": 752.69
+  },
+  {
+   "at": "2026-12-28 10:05",
    "equity_usd": 803.72,
    "equity": 752.69
   }
