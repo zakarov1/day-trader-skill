@@ -2,6 +2,30 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-28 11:36 (rules)
+
+**SCANNER**
+
+```
+USAR 6.59 +8.2% vol 4.4x
+```
+**NEWS**
+
+```
+USAR: SOFT - Rare earth stocks jump as Trump says he will let China chip bill become law (Investing.com, 2h ago)
+```
+**SKEPTIC**
+
+```
+USAR: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-28 11:06 (rules)
 
 **SCANNER**
