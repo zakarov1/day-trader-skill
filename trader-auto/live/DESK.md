@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 11:06 (rules)
+
+**SCANNER**
+
+```
+IONQ 32.94 +11.4% vol 6.1x
+USAR 7.37 +7.0% vol 4.5x
+RGTI 10.85 +6.1% vol 3.2x
+```
+**NEWS**
+
+```
+IONQ: SOFT - D-Wave Soars 7% as IonQ’s S&P MidCap Inclusion Lifts Quantum Stocks: “A Big Moment” (TIKR, 0h ago)
+USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 3h ago)
+RGTI: SOFT - Rigetti Soars 9% as Customer Accepts “India’s Largest Operational Quantum Computer” (TIKR, 1h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: fading, price in the lower half of today's range. WAIT
+USAR: fading, price in the lower half of today's range. WAIT
+RGTI: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+Closed: RGTI stop -4.53
+
 ## 2026-12-29 10:36 (rules)
 
 **SCANNER**
@@ -473,35 +504,4 @@ TRADES:
 []
 ```
 Closed: MP stop -3.43
-
-## 2026-12-23 09:55 (rules)
-
-**SCANNER**
-
-```
-MP 43.93 +7.5% vol 21.9x
-USAR 6.55 +17.5% vol 19.5x
-ANT 147.23 +6.8% vol 2.8x
-```
-**NEWS**
-
-```
-MP: SOFT - A 65-Year-Old Who Bought 1,000 MP Materials Shares at $20 Just Watched a Possible Chinese Rare-Earth Ban Send It Up 6%. Here’s How Much His Gain Has Grown (24/7 Wall St., 1h ago)
-USAR: SOFT - A 65-Year-Old Who Bought 1,000 MP Materials Shares at $20 Just Watched a Possible Chinese Rare-Earth Ban Send It Up 6%. Here’s How Much His Gain Has Grown (24/7 Wall St., 1h ago)
-ANT: SOFT - SpaceX upgraded, eBay downgraded: Wall Street's top analyst calls (The Fly, 0h ago)
-```
-**SKEPTIC**
-
-```
-MP: holding near the highs on SOFT news. BUY
-USAR: up 17% already, likely priced in. WAIT
-ANT: holding near the highs on SOFT news. BUY
-```
-**DESK LEAD**
-
-```
-TRADES:
-[{"symbol": "MP", "action": "BUY", "entry": 43.93, "stop": 42.61, "target": 46.83, "reason": "SOFT news, volume 21.9x", "source": "https://finance.yahoo.com/markets/stocks/articles/65-old-bought-1-000-140617858.html"}, {"symbol": "ANT", "action": "BUY", "entry": 147.23, "stop": 142.81, "target": 156.95, "reason": "SOFT news, volume 2.8x", "source": "https://finance.yahoo.com/markets/stocks/articles/broadcom-upgraded-ultragenyx-downgraded-wall-133157671.html"}]
-```
-Opened: MP, ANT
 

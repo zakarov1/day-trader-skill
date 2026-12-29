@@ -1,7 +1,7 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 0.0,
+ "cash_usd": 139.32743399273258,
  "open": [
   {
    "symbol": "USAR",
@@ -24,18 +24,6 @@
    "stop": 32.73,
    "target": 35.97,
    "reason": "SOFT news, volume 7.6x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/rigetti-soars-9-customer-accepts-151229728.html",
-   "opened_ts": 1798558567
-  },
-  {
-   "symbol": "RGTI",
-   "opened": "2026-12-29 10:36",
-   "entry_fill": 11.16558,
-   "qty": 12.877826961404255,
-   "usd": 143.8603373323823,
-   "stop": 10.83,
-   "target": 11.9,
-   "reason": "SOFT news, volume 4.0x",
    "source": "https://finance.yahoo.com/markets/stocks/articles/rigetti-soars-9-customer-accepts-151229728.html",
    "opened_ts": 1798558567
   }
@@ -226,6 +214,23 @@
    "exit_fill": 10.9945,
    "pnl_usd": -10.47336241632837,
    "r_multiple": -1.015684149740854,
+   "exit_reason": "stop"
+  },
+  {
+   "symbol": "RGTI",
+   "opened": "2026-12-29 10:36",
+   "entry_fill": 11.16558,
+   "qty": 12.877826961404255,
+   "usd": 143.8603373323823,
+   "stop": 10.83,
+   "target": 11.9,
+   "reason": "SOFT news, volume 4.0x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/rigetti-soars-9-customer-accepts-151229728.html",
+   "opened_ts": 1798558567,
+   "closed": "2026-12-29 11:06",
+   "exit_fill": 10.824585,
+   "pnl_usd": -4.532903339649721,
+   "r_multiple": -1.0161362417307327,
    "exit_reason": "stop"
   }
  ],
@@ -900,6 +905,37 @@
      "why": "already held"
     }
    ]
+  },
+  {
+   "at": "2026-12-29 11:06",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "IONQ 32.94 +11.4% vol 6.1x\nUSAR 7.37 +7.0% vol 4.5x\nRGTI 10.85 +6.1% vol 3.2x"
+    ],
+    [
+     "NEWS",
+     "IONQ: SOFT - D-Wave Soars 7% as IonQ\u2019s S&P MidCap Inclusion Lifts Quantum Stocks: \u201cA Big Moment\u201d (TIKR, 0h ago)\nUSAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 3h ago)\nRGTI: SOFT - Rigetti Soars 9% as Customer Accepts \u201cIndia\u2019s Largest Operational Quantum Computer\u201d (TIKR, 1h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "IONQ: fading, price in the lower half of today's range. WAIT\nUSAR: fading, price in the lower half of today's range. WAIT\nRGTI: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [
+    [
+     "RGTI",
+     "stop",
+     -4.53
+    ]
+   ],
+   "rejected": []
   }
  ],
  "history": [
@@ -1007,6 +1043,11 @@
    "at": "2026-12-29 10:36",
    "equity_usd": 796.94,
    "equity": 745.78
+  },
+  {
+   "at": "2026-12-29 11:06",
+   "equity_usd": 772.13,
+   "equity": 722.56
   }
  ],
  "deposits": [
