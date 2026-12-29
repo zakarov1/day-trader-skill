@@ -1081,6 +1081,31 @@
    "opened": [],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-29 14:06",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "IONQ 31.93 +8.0% vol 3.1x"
+    ],
+    [
+     "NEWS",
+     "IONQ: SOFT - S&P Adds IonQ Stock to MidCap 400, and Shares Jump 13% (GuruFocus.com, 0h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "IONQ: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -1216,6 +1241,11 @@
   },
   {
    "at": "2026-12-29 13:36",
+   "equity_usd": 764.96,
+   "equity": 715.85
+  },
+  {
+   "at": "2026-12-29 14:06",
    "equity_usd": 764.96,
    "equity": 715.85
   }

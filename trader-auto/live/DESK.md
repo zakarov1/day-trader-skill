@@ -2,6 +2,30 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 14:06 (rules)
+
+**SCANNER**
+
+```
+IONQ 31.93 +8.0% vol 3.1x
+```
+**NEWS**
+
+```
+IONQ: SOFT - S&P Adds IonQ Stock to MidCap 400, and Shares Jump 13% (GuruFocus.com, 0h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-29 13:36 (rules)
 
 **SCANNER**
@@ -511,28 +535,4 @@ TRADES:
 [{"symbol": "USAR", "action": "BUY", "entry": 6.66, "stop": 6.46, "target": 7.09, "reason": "SOFT news, volume 5.3x", "source": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-trump-150850933.html"}]
 ```
 Opened: USAR
-
-## 2026-12-28 10:35 (rules)
-
-**SCANNER**
-
-```
-USAR 6.59 +8.1% vol 6.8x
-```
-**NEWS**
-
-```
-USAR: SOFT - Rare earth stocks jump as Trump says he will let China chip bill become law (Investing.com, 0h ago)
-```
-**SKEPTIC**
-
-```
-USAR: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
 
