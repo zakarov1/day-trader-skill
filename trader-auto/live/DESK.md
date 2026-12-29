@@ -2,6 +2,33 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 14:35 (rules)
+
+**SCANNER**
+
+```
+IONQ 31.63 +7.0% vol 2.9x
+USAR 7.05 +2.3% vol 2.5x
+```
+**NEWS**
+
+```
+IONQ: SOFT - Top Midday Gainers (MT Newswires, 0h ago)
+USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 6h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: fading, price in the lower half of today's range. WAIT
+USAR: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-29 14:06 (rules)
 
 **SCANNER**
@@ -510,29 +537,4 @@ USAR: fading, price in the lower half of today's range. WAIT
 TRADES:
 []
 ```
-
-## 2026-12-28 11:06 (rules)
-
-**SCANNER**
-
-```
-USAR 6.66 +9.2% vol 5.3x
-```
-**NEWS**
-
-```
-USAR: SOFT - Rare earth stocks jump as Trump says he will let China chip bill become law (Investing.com, 1h ago)
-```
-**SKEPTIC**
-
-```
-USAR: holding near the highs on SOFT news. BUY
-```
-**DESK LEAD**
-
-```
-TRADES:
-[{"symbol": "USAR", "action": "BUY", "entry": 6.66, "stop": 6.46, "target": 7.09, "reason": "SOFT news, volume 5.3x", "source": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-trump-150850933.html"}]
-```
-Opened: USAR
 
