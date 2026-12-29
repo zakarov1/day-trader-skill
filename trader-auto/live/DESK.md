@@ -2,6 +2,33 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 13:05 (rules)
+
+**SCANNER**
+
+```
+IONQ 31.97 +8.1% vol 3.6x
+USAR 7.09 +2.8% vol 3.0x
+```
+**NEWS**
+
+```
+IONQ: SOFT - Why IonQ Stock Jumped Today (Motley Fool, 2h ago)
+USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 5h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: fading, price in the lower half of today's range. WAIT
+USAR: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-29 12:36 (rules)
 
 **SCANNER**
@@ -505,29 +532,4 @@ USAR: fading, price in the lower half of today's range. WAIT
 TRADES:
 []
 ```
-
-## 2026-12-28 09:36 (rules)
-
-**SCANNER**
-
-```
-USAR 6.25 +2.6% vol 11.1x
-```
-**NEWS**
-
-```
-USAR: SOFT - MP Materials Climbs 4% and USA Rare Earth Jumps 8% After Trump Says He’ll Let the China Chip Export Bill Become Law Without His Signature (24/7 Wall St., 0h ago)
-```
-**SKEPTIC**
-
-```
-USAR: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-Closed: MP carried overnight, closed at the open -4.25, USAR carried overnight, closed at the open +8.08, MSTR carried overnight, closed at the open -7.30
 

@@ -1031,6 +1031,31 @@
    "opened": [],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-29 13:05",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "IONQ 31.97 +8.1% vol 3.6x\nUSAR 7.09 +2.8% vol 3.0x"
+    ],
+    [
+     "NEWS",
+     "IONQ: SOFT - Why IonQ Stock Jumped Today (Motley Fool, 2h ago)\nUSAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 5h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "IONQ: fading, price in the lower half of today's range. WAIT\nUSAR: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -1156,6 +1181,11 @@
   },
   {
    "at": "2026-12-29 12:36",
+   "equity_usd": 764.96,
+   "equity": 715.85
+  },
+  {
+   "at": "2026-12-29 13:05",
    "equity_usd": 764.96,
    "equity": 715.85
   }
