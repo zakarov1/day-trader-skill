@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 11:36 (rules)
+
+**SCANNER**
+
+```
+IONQ 32.55 +10.1% vol 5.1x
+USAR 7.22 +4.6% vol 4.0x
+RGTI 10.58 +3.4% vol 2.7x
+```
+**NEWS**
+
+```
+IONQ: SOFT - Rigetti Climbs 7% as India’s C-DAC Accepts Its 108-Qubit Quantum Computer, but the Stock Is Still Down 50% This Year (24/7 Wall St., 1h ago)
+USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 3h ago)
+RGTI: SOFT - Rigetti Climbs 7% as India’s C-DAC Accepts Its 108-Qubit Quantum Computer, but the Stock Is Still Down 50% This Year (24/7 Wall St., 1h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: fading, price in the lower half of today's range. WAIT
+USAR: fading, price in the lower half of today's range. WAIT
+RGTI: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+Closed: USAR stop -10.14, IONQ stop -10.27
+
 ## 2026-12-29 11:06 (rules)
 
 **SCANNER**
@@ -474,34 +505,4 @@ Opened: MP, USAR, MSTR
 ## 2026-12-24 12:30 (flatten)
 
 Closed: ANT carried overnight, closed at the open +7.56
-
-## 2026-12-23 10:35 (rules)
-
-**SCANNER**
-
-```
-MP 42.95 +5.2% vol 12.6x
-USAR 6.18 +10.8% vol 12.1x
-ALM 9.14 +9.5% vol 4.7x
-```
-**NEWS**
-
-```
-MP: SOFT - Rare earth stocks jump on prospects of US-China trade tension flare-up (Yahoo Finance, 0h ago)
-USAR: SOFT - Rare earth stocks jump on prospects of US-China trade tension flare-up (Yahoo Finance, 0h ago)
-ALM: NO CLEAR CATALYST
-```
-**SKEPTIC**
-
-```
-MP: fading, price in the lower half of today's range. WAIT
-USAR: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-Closed: MP stop -3.43
 
