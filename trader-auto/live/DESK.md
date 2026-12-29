@@ -2,6 +2,36 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 12:06 (rules)
+
+**SCANNER**
+
+```
+IONQ 32.61 +10.3% vol 4.5x
+USAR 7.26 +5.3% vol 3.6x
+RGTI 10.55 +3.2% vol 2.4x
+```
+**NEWS**
+
+```
+IONQ: SOFT - Why IonQ Stock Jumped Today (Motley Fool, 1h ago)
+USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 4h ago)
+RGTI: SOFT - IonQ Just Got an Invitation From the S&P and Shares Jumped 12%. Is It Too Late to Start Investing in Quantum Computing? (24/7 Wall St., 1h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: fading, price in the lower half of today's range. WAIT
+USAR: fading, price in the lower half of today's range. WAIT
+RGTI: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-29 11:36 (rules)
 
 **SCANNER**
@@ -501,8 +531,4 @@ TRADES:
 [{"symbol": "MP", "action": "BUY", "entry": 41.56, "stop": 40.31, "target": 44.3, "reason": "SOFT news, volume 29.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html"}, {"symbol": "USAR", "action": "BUY", "entry": 6.09, "stop": 5.91, "target": 6.5, "reason": "SOFT news, volume 21.4x", "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html"}, {"symbol": "MSTR", "action": "BUY", "entry": 65.9, "stop": 63.92, "target": 70.25, "reason": "SOFT news, volume 20.3x", "source": "https://finance.yahoo.com/markets/crypto/articles/strategy-soars-8-bitcoin-rebound-165114300.html"}]
 ```
 Opened: MP, USAR, MSTR
-
-## 2026-12-24 12:30 (flatten)
-
-Closed: ANT carried overnight, closed at the open +7.56
 

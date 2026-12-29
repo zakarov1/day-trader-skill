@@ -981,6 +981,31 @@
     ]
    ],
    "rejected": []
+  },
+  {
+   "at": "2026-12-29 12:06",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "IONQ 32.61 +10.3% vol 4.5x\nUSAR 7.26 +5.3% vol 3.6x\nRGTI 10.55 +3.2% vol 2.4x"
+    ],
+    [
+     "NEWS",
+     "IONQ: SOFT - Why IonQ Stock Jumped Today (Motley Fool, 1h ago)\nUSAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 4h ago)\nRGTI: SOFT - IonQ Just Got an Invitation From the S&P and Shares Jumped 12%. Is It Too Late to Start Investing in Quantum Computing? (24/7 Wall St., 1h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "IONQ: fading, price in the lower half of today's range. WAIT\nUSAR: fading, price in the lower half of today's range. WAIT\nRGTI: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -1096,6 +1121,11 @@
   },
   {
    "at": "2026-12-29 11:36",
+   "equity_usd": 764.96,
+   "equity": 715.85
+  },
+  {
+   "at": "2026-12-29 12:06",
    "equity_usd": 764.96,
    "equity": 715.85
   }
