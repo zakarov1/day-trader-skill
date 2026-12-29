@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 09:35 (rules)
+
+**SCANNER**
+
+```
+IONQ 33.98 +15.0% vol 9.5x
+USAR 7.49 +8.6% vol 5.5x
+IREN 15.04 +7.7% vol 3.0x
+```
+**NEWS**
+
+```
+IONQ: SOFT - Sector Update: Tech Stocks Lower Pre-Bell Tuesday (MT Newswires, 0h ago)
+USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 1h ago)
+IREN: HARD - This Beaten-Down NeoCloud Stock Could Triple by 2027. Microsoft and Nvidia Are Pouring Billions Into Its AI Future. (Barchart, 16h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: holding near the highs on SOFT news. BUY
+USAR: holding near the highs on SOFT news. BUY
+IREN: holding near the highs on HARD news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "IONQ", "action": "BUY", "entry": 33.98, "stop": 32.96, "target": 36.22, "reason": "SOFT news, volume 9.5x", "source": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html"}, {"symbol": "USAR", "action": "BUY", "entry": 7.49, "stop": 7.27, "target": 7.99, "reason": "SOFT news, volume 5.5x", "source": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-plummeted-50-2026-132707194.html"}, {"symbol": "IREN", "action": "BUY", "entry": 15.04, "stop": 14.59, "target": 16.03, "reason": "HARD news, volume 3.0x", "source": "https://finance.yahoo.com/technology/ai/articles/beaten-down-neocloud-stock-could-220826764.html"}]
+```
+Opened: IONQ, USAR, IREN
+
 ## 2026-12-28 15:36 (flatten)
 
 Closed: MP end-of-day flatten -4.11, USAR end-of-day flatten -3.91
@@ -429,33 +460,6 @@ ONDS: HARD - ONDS Stock On Track To Hit Over 1 Month High: Army’s DZYNE Contra
 
 ```
 ASTS: fading, price in the lower half of today's range. WAIT
-ONDS: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-
-## 2026-12-21 12:46 (rules)
-
-**SCANNER**
-
-```
-ASTS 32.46 +15.4% vol 5.8x
-ONDS 5.22 +11.5% vol 2.3x
-```
-**NEWS**
-
-```
-ASTS: HARD - AST SpaceMobile stock soars on deal with big 3 telecom giants (Yahoo Finance, 1h ago)
-ONDS: HARD - Ondas May Exceed Revenue Guidance After US Army Contract Selection, Oppenheimer Says (MT Newswires, 1h ago)
-```
-**SKEPTIC**
-
-```
-ASTS: up 15% already, likely priced in. WAIT
 ONDS: fading, price in the lower half of today's range. WAIT
 ```
 **DESK LEAD**

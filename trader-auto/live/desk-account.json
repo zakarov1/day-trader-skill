@@ -1,8 +1,45 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 816.0390912823599,
- "open": [],
+ "cash_usd": 0.0,
+ "open": [
+  {
+   "symbol": "IONQ",
+   "opened": "2026-12-29 09:35",
+   "entry_fill": 33.9919875,
+   "qty": 9.521564220224377,
+   "usd": 323.81880135499176,
+   "stop": 32.96,
+   "target": 36.22,
+   "reason": "SOFT news, volume 9.5x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html",
+   "opened_ts": 1798554956
+  },
+  {
+   "symbol": "USAR",
+   "opened": "2026-12-29 09:35",
+   "entry_fill": 7.493745,
+   "qty": 43.19027294821405,
+   "usd": 323.81880135499176,
+   "stop": 7.27,
+   "target": 7.99,
+   "reason": "SOFT news, volume 5.5x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-plummeted-50-2026-132707194.html",
+   "opened_ts": 1798554956
+  },
+  {
+   "symbol": "IREN",
+   "opened": "2026-12-29 09:35",
+   "entry_fill": 15.047519999999999,
+   "qty": 11.1857161730365,
+   "usd": 168.40148857237637,
+   "stop": 14.59,
+   "target": 16.03,
+   "reason": "HARD news, volume 3.0x",
+   "source": "https://finance.yahoo.com/technology/ai/articles/beaten-down-neocloud-stock-could-220826764.html",
+   "opened_ts": 1798554956
+  }
+ ],
  "closed": [
   {
    "symbol": "MP",
@@ -701,6 +738,35 @@
     ]
    ],
    "rejected": []
+  },
+  {
+   "at": "2026-12-29 09:35",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "IONQ 33.98 +15.0% vol 9.5x\nUSAR 7.49 +8.6% vol 5.5x\nIREN 15.04 +7.7% vol 3.0x"
+    ],
+    [
+     "NEWS",
+     "IONQ: SOFT - Sector Update: Tech Stocks Lower Pre-Bell Tuesday (MT Newswires, 0h ago)\nUSAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 1h ago)\nIREN: HARD - This Beaten-Down NeoCloud Stock Could Triple by 2027. Microsoft and Nvidia Are Pouring Billions Into Its AI Future. (Barchart, 16h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "IONQ: holding near the highs on SOFT news. BUY\nUSAR: holding near the highs on SOFT news. BUY\nIREN: holding near the highs on HARD news. BUY"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"IONQ\", \"action\": \"BUY\", \"entry\": 33.98, \"stop\": 32.96, \"target\": 36.22, \"reason\": \"SOFT news, volume 9.5x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html\"}, {\"symbol\": \"USAR\", \"action\": \"BUY\", \"entry\": 7.49, \"stop\": 7.27, \"target\": 7.99, \"reason\": \"SOFT news, volume 5.5x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/critical-metals-plummeted-50-2026-132707194.html\"}, {\"symbol\": \"IREN\", \"action\": \"BUY\", \"entry\": 15.04, \"stop\": 14.59, \"target\": 16.03, \"reason\": \"HARD news, volume 3.0x\", \"source\": \"https://finance.yahoo.com/technology/ai/articles/beaten-down-neocloud-stock-could-220826764.html\"}]"
+    ]
+   ],
+   "opened": [
+    "IONQ",
+    "USAR",
+    "IREN"
+   ],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -793,6 +859,11 @@
    "at": "2026-12-28 15:05",
    "equity_usd": 823.11,
    "equity": 770.84
+  },
+  {
+   "at": "2026-12-29 09:35",
+   "equity_usd": 815.29,
+   "equity": 762.95
   }
  ],
  "deposits": [
