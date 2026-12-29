@@ -2,6 +2,39 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 10:36 (rules)
+
+**SCANNER**
+
+```
+IONQ 33.74 +14.1% vol 7.6x
+USAR 7.67 +11.2% vol 5.4x
+RGTI 11.16 +9.1% vol 4.0x
+```
+**NEWS**
+
+```
+IONQ: SOFT - Rigetti Soars 9% as Customer Accepts “India’s Largest Operational Quantum Computer” (TIKR, 0h ago)
+USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 2h ago)
+RGTI: SOFT - Rigetti Soars 9% as Customer Accepts “India’s Largest Operational Quantum Computer” (TIKR, 0h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: holding near the highs on SOFT news. BUY
+USAR: holding near the highs on SOFT news. BUY
+RGTI: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "IONQ", "action": "BUY", "entry": 33.74, "stop": 32.73, "target": 35.97, "reason": "SOFT news, volume 7.6x", "source": "https://finance.yahoo.com/markets/stocks/articles/rigetti-soars-9-customer-accepts-151229728.html"}, {"symbol": "USAR", "action": "BUY", "entry": 7.67, "stop": 7.44, "target": 8.18, "reason": "SOFT news, volume 5.4x", "source": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-plummeted-50-2026-132707194.html"}, {"symbol": "RGTI", "action": "BUY", "entry": 11.16, "stop": 10.83, "target": 11.9, "reason": "SOFT news, volume 4.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/rigetti-soars-9-customer-accepts-151229728.html"}]
+```
+Opened: IONQ, RGTI
+Closed: RGTI stop -10.47
+Blocked by the code rules: USAR (already held)
+
 ## 2026-12-29 10:05 (rules)
 
 **SCANNER**
@@ -471,7 +504,4 @@ TRADES:
 [{"symbol": "MP", "action": "BUY", "entry": 43.93, "stop": 42.61, "target": 46.83, "reason": "SOFT news, volume 21.9x", "source": "https://finance.yahoo.com/markets/stocks/articles/65-old-bought-1-000-140617858.html"}, {"symbol": "ANT", "action": "BUY", "entry": 147.23, "stop": 142.81, "target": 156.95, "reason": "SOFT news, volume 2.8x", "source": "https://finance.yahoo.com/markets/stocks/articles/broadcom-upgraded-ultragenyx-downgraded-wall-133157671.html"}]
 ```
 Opened: MP, ANT
-
-## 2026-12-22 15:45 (flatten)
-
 

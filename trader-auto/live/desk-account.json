@@ -1,7 +1,7 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 152.77543645615884,
+ "cash_usd": 0.0,
  "open": [
   {
    "symbol": "USAR",
@@ -16,16 +16,28 @@
    "opened_ts": 1798554956
   },
   {
+   "symbol": "IONQ",
+   "opened": "2026-12-29 10:36",
+   "entry_fill": 33.75676995,
+   "qty": 9.540564062167384,
+   "usd": 322.2197361078758,
+   "stop": 32.73,
+   "target": 35.97,
+   "reason": "SOFT news, volume 7.6x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/rigetti-soars-9-customer-accepts-151229728.html",
+   "opened_ts": 1798558567
+  },
+  {
    "symbol": "RGTI",
-   "opened": "2026-12-29 10:05",
-   "entry_fill": 11.3506725,
-   "qty": 28.510743341482847,
-   "usd": 323.77799940042763,
-   "stop": 11.0,
-   "target": 12.09,
-   "reason": "SOFT news, volume 5.3x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html",
-   "opened_ts": 1798556757
+   "opened": "2026-12-29 10:36",
+   "entry_fill": 11.16558,
+   "qty": 12.877826961404255,
+   "usd": 143.8603373323823,
+   "stop": 10.83,
+   "target": 11.9,
+   "reason": "SOFT news, volume 4.0x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/rigetti-soars-9-customer-accepts-151229728.html",
+   "opened_ts": 1798558567
   }
  ],
  "closed": [
@@ -197,6 +209,23 @@
    "exit_fill": 14.582705,
    "pnl_usd": -5.3650484068386675,
    "r_multiple": -1.0159446581570186,
+   "exit_reason": "stop"
+  },
+  {
+   "symbol": "RGTI",
+   "opened": "2026-12-29 10:05",
+   "entry_fill": 11.3506725,
+   "qty": 28.510743341482847,
+   "usd": 323.77799940042763,
+   "stop": 11.0,
+   "target": 12.09,
+   "reason": "SOFT news, volume 5.3x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html",
+   "opened_ts": 1798556757,
+   "closed": "2026-12-29 10:36",
+   "exit_fill": 10.9945,
+   "pnl_usd": -10.47336241632837,
+   "r_multiple": -1.015684149740854,
    "exit_reason": "stop"
   }
  ],
@@ -832,6 +861,45 @@
      "why": "already held"
     }
    ]
+  },
+  {
+   "at": "2026-12-29 10:36",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "IONQ 33.74 +14.1% vol 7.6x\nUSAR 7.67 +11.2% vol 5.4x\nRGTI 11.16 +9.1% vol 4.0x"
+    ],
+    [
+     "NEWS",
+     "IONQ: SOFT - Rigetti Soars 9% as Customer Accepts \u201cIndia\u2019s Largest Operational Quantum Computer\u201d (TIKR, 0h ago)\nUSAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 2h ago)\nRGTI: SOFT - Rigetti Soars 9% as Customer Accepts \u201cIndia\u2019s Largest Operational Quantum Computer\u201d (TIKR, 0h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "IONQ: holding near the highs on SOFT news. BUY\nUSAR: holding near the highs on SOFT news. BUY\nRGTI: holding near the highs on SOFT news. BUY"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"IONQ\", \"action\": \"BUY\", \"entry\": 33.74, \"stop\": 32.73, \"target\": 35.97, \"reason\": \"SOFT news, volume 7.6x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/rigetti-soars-9-customer-accepts-151229728.html\"}, {\"symbol\": \"USAR\", \"action\": \"BUY\", \"entry\": 7.67, \"stop\": 7.44, \"target\": 8.18, \"reason\": \"SOFT news, volume 5.4x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/critical-metals-plummeted-50-2026-132707194.html\"}, {\"symbol\": \"RGTI\", \"action\": \"BUY\", \"entry\": 11.16, \"stop\": 10.83, \"target\": 11.9, \"reason\": \"SOFT news, volume 4.0x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/rigetti-soars-9-customer-accepts-151229728.html\"}]"
+    ]
+   ],
+   "opened": [
+    "IONQ",
+    "RGTI"
+   ],
+   "closed": [
+    [
+     "RGTI",
+     "stop",
+     -10.47
+    ]
+   ],
+   "rejected": [
+    {
+     "symbol": "USAR",
+     "why": "already held"
+    }
+   ]
   }
  ],
  "history": [
@@ -934,6 +1002,11 @@
    "at": "2026-12-29 10:05",
    "equity_usd": 814.79,
    "equity": 762.48
+  },
+  {
+   "at": "2026-12-29 10:36",
+   "equity_usd": 796.94,
+   "equity": 745.78
   }
  ],
  "deposits": [
