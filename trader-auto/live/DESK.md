@@ -2,6 +2,36 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 12:36 (rules)
+
+**SCANNER**
+
+```
+IONQ 32.52 +10.0% vol 4.0x
+USAR 7.08 +2.6% vol 3.3x
+RGTI 10.59 +3.5% vol 2.1x
+```
+**NEWS**
+
+```
+IONQ: SOFT - Why IonQ Stock Jumped Today (Motley Fool, 1h ago)
+USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 4h ago)
+RGTI: SOFT - IonQ Just Got an Invitation From the S&P and Shares Jumped 12%. Is It Too Late to Start Investing in Quantum Computing? (24/7 Wall St., 1h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: fading, price in the lower half of today's range. WAIT
+USAR: fading, price in the lower half of today's range. WAIT
+RGTI: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-29 12:06 (rules)
 
 **SCANNER**
@@ -500,35 +530,4 @@ TRADES:
 []
 ```
 Closed: MP carried overnight, closed at the open -4.25, USAR carried overnight, closed at the open +8.08, MSTR carried overnight, closed at the open -7.30
-
-## 2026-12-25 09:45 (rules)
-
-**SCANNER**
-
-```
-MP 41.56 +3.7% vol 29.0x
-USAR 6.09 +4.7% vol 21.4x
-MSTR 65.90 +7.3% vol 20.3x
-```
-**NEWS**
-
-```
-MP: SOFT - USA Rare Earth Soars 6% on Chip Bill Pledge: Trump Says “I’m Going to Sign It” (TIKR, 16h ago)
-USAR: SOFT - USA Rare Earth Soars 6% on Chip Bill Pledge: Trump Says “I’m Going to Sign It” (TIKR, 16h ago)
-MSTR: SOFT - Strategy Soars 8% as Bitcoin Rebound Lifts Crypto Stocks (TIKR, 22h ago)
-```
-**SKEPTIC**
-
-```
-MP: holding near the highs on SOFT news. BUY
-USAR: holding near the highs on SOFT news. BUY
-MSTR: holding near the highs on SOFT news. BUY
-```
-**DESK LEAD**
-
-```
-TRADES:
-[{"symbol": "MP", "action": "BUY", "entry": 41.56, "stop": 40.31, "target": 44.3, "reason": "SOFT news, volume 29.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html"}, {"symbol": "USAR", "action": "BUY", "entry": 6.09, "stop": 5.91, "target": 6.5, "reason": "SOFT news, volume 21.4x", "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-soars-6-231419053.html"}, {"symbol": "MSTR", "action": "BUY", "entry": 65.9, "stop": 63.92, "target": 70.25, "reason": "SOFT news, volume 20.3x", "source": "https://finance.yahoo.com/markets/crypto/articles/strategy-soars-8-bitcoin-rebound-165114300.html"}]
-```
-Opened: MP, USAR, MSTR
 
