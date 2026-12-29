@@ -1131,6 +1131,31 @@
    "opened": [],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-29 15:06",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "IONQ 31.85 +7.7% vol 2.7x\nUSAR 7.12 +3.3% vol 2.4x"
+    ],
+    [
+     "NEWS",
+     "IONQ: SOFT - Top Midday Gainers (MT Newswires, 1h ago)\nUSAR: SOFT - Critical Metals Jumps 17% as Trump Lets a China Chip Ban Become Law and Rare-Earth Fears Rise. The Stock Is Still Down 41% This Year (24/7 Wall St., 0h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "IONQ: fading, price in the lower half of today's range. WAIT\nUSAR: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -1276,6 +1301,11 @@
   },
   {
    "at": "2026-12-29 14:35",
+   "equity_usd": 764.96,
+   "equity": 715.85
+  },
+  {
+   "at": "2026-12-29 15:06",
    "equity_usd": 764.96,
    "equity": 715.85
   }

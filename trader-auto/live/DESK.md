@@ -2,6 +2,33 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 15:06 (rules)
+
+**SCANNER**
+
+```
+IONQ 31.85 +7.7% vol 2.7x
+USAR 7.12 +3.3% vol 2.4x
+```
+**NEWS**
+
+```
+IONQ: SOFT - Top Midday Gainers (MT Newswires, 1h ago)
+USAR: SOFT - Critical Metals Jumps 17% as Trump Lets a China Chip Ban Become Law and Rare-Earth Fears Rise. The Stock Is Still Down 41% This Year (24/7 Wall St., 0h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: fading, price in the lower half of today's range. WAIT
+USAR: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-29 14:35 (rules)
 
 **SCANNER**
@@ -501,30 +528,6 @@ USAR 6.55 +7.5% vol 3.8x
 
 ```
 USAR: SOFT - USA Rare Earth Stock Jumps 20% in a Week and Is Still 80% Below Its June High (24/7 Wall St., 1h ago)
-```
-**SKEPTIC**
-
-```
-USAR: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-
-## 2026-12-28 11:36 (rules)
-
-**SCANNER**
-
-```
-USAR 6.59 +8.2% vol 4.4x
-```
-**NEWS**
-
-```
-USAR: SOFT - Rare earth stocks jump as Trump says he will let China chip bill become law (Investing.com, 2h ago)
 ```
 **SKEPTIC**
 
