@@ -2,6 +2,9 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 15:35 (flatten)
+
+
 ## 2026-12-29 15:06 (rules)
 
 **SCANNER**
@@ -516,28 +519,4 @@ TRADES:
 ```
 Opened: MP
 Blocked by the code rules: USAR (already held)
-
-## 2026-12-28 12:05 (rules)
-
-**SCANNER**
-
-```
-USAR 6.55 +7.5% vol 3.8x
-```
-**NEWS**
-
-```
-USAR: SOFT - USA Rare Earth Stock Jumps 20% in a Week and Is Still 80% Below Its June High (24/7 Wall St., 1h ago)
-```
-**SKEPTIC**
-
-```
-USAR: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
 
