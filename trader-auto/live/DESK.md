@@ -2,6 +2,33 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 13:36 (rules)
+
+**SCANNER**
+
+```
+IONQ 31.72 +7.3% vol 3.3x
+USAR 7.12 +3.3% vol 2.8x
+```
+**NEWS**
+
+```
+IONQ: SOFT - Why IonQ Stock Jumped Today (Motley Fool, 2h ago)
+USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 5h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: fading, price in the lower half of today's range. WAIT
+USAR: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-29 13:05 (rules)
 
 **SCANNER**
@@ -496,30 +523,6 @@ USAR 6.59 +8.1% vol 6.8x
 
 ```
 USAR: SOFT - Rare earth stocks jump as Trump says he will let China chip bill become law (Investing.com, 0h ago)
-```
-**SKEPTIC**
-
-```
-USAR: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-
-## 2026-12-28 10:05 (rules)
-
-**SCANNER**
-
-```
-USAR 6.58 +8.0% vol 10.3x
-```
-**NEWS**
-
-```
-USAR: SOFT - MP Materials Climbs 4% and USA Rare Earth Jumps 8% After Trump Says He’ll Let the China Chip Export Bill Become Law Without His Signature (24/7 Wall St., 1h ago)
 ```
 **SKEPTIC**
 
