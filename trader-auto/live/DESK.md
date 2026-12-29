@@ -2,6 +2,39 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-29 10:05 (rules)
+
+**SCANNER**
+
+```
+IONQ 34.19 +15.6% vol 11.1x
+USAR 7.84 +13.7% vol 7.0x
+RGTI 11.35 +10.9% vol 5.3x
+```
+**NEWS**
+
+```
+IONQ: SOFT - Sector Update: Tech Stocks Lower Pre-Bell Tuesday (MT Newswires, 1h ago)
+USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 2h ago)
+RGTI: SOFT - Sector Update: Tech Stocks Lower Pre-Bell Tuesday (MT Newswires, 1h ago)
+```
+**SKEPTIC**
+
+```
+IONQ: up 16% already, likely priced in. WAIT
+USAR: holding near the highs on SOFT news. BUY
+RGTI: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "USAR", "action": "BUY", "entry": 7.84, "stop": 7.6, "target": 8.36, "reason": "SOFT news, volume 7.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-plummeted-50-2026-132707194.html"}, {"symbol": "RGTI", "action": "BUY", "entry": 11.35, "stop": 11.0, "target": 12.09, "reason": "SOFT news, volume 5.3x", "source": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html"}]
+```
+Opened: RGTI
+Closed: IONQ stop -10.30, IREN stop -5.37
+Blocked by the code rules: USAR (already held)
+
 ## 2026-12-29 09:35 (rules)
 
 **SCANNER**
@@ -441,31 +474,4 @@ Opened: MP, ANT
 
 ## 2026-12-22 15:45 (flatten)
 
-
-## 2026-12-21 13:16 (rules)
-
-**SCANNER**
-
-```
-ASTS 32.29 +14.8% vol 5.4x
-ONDS 5.20 +11.0% vol 2.1x
-```
-**NEWS**
-
-```
-ASTS: HARD - AST SpaceMobile stock soars on deal with big 3 telecom giants (Yahoo Finance, 2h ago)
-ONDS: HARD - ONDS Stock On Track To Hit Over 1 Month High: Army’s DZYNE Contract Selection A ‘Massive Win,’ Says Oppenheimer (Stocktwits, 0h ago)
-```
-**SKEPTIC**
-
-```
-ASTS: fading, price in the lower half of today's range. WAIT
-ONDS: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
 

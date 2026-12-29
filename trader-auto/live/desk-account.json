@@ -1,20 +1,8 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 0.0,
+ "cash_usd": 152.77543645615884,
  "open": [
-  {
-   "symbol": "IONQ",
-   "opened": "2026-12-29 09:35",
-   "entry_fill": 33.9919875,
-   "qty": 9.521564220224377,
-   "usd": 323.81880135499176,
-   "stop": 32.96,
-   "target": 36.22,
-   "reason": "SOFT news, volume 9.5x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html",
-   "opened_ts": 1798554956
-  },
   {
    "symbol": "USAR",
    "opened": "2026-12-29 09:35",
@@ -28,16 +16,16 @@
    "opened_ts": 1798554956
   },
   {
-   "symbol": "IREN",
-   "opened": "2026-12-29 09:35",
-   "entry_fill": 15.047519999999999,
-   "qty": 11.1857161730365,
-   "usd": 168.40148857237637,
-   "stop": 14.59,
-   "target": 16.03,
-   "reason": "HARD news, volume 3.0x",
-   "source": "https://finance.yahoo.com/technology/ai/articles/beaten-down-neocloud-stock-could-220826764.html",
-   "opened_ts": 1798554956
+   "symbol": "RGTI",
+   "opened": "2026-12-29 10:05",
+   "entry_fill": 11.3506725,
+   "qty": 28.510743341482847,
+   "usd": 323.77799940042763,
+   "stop": 11.0,
+   "target": 12.09,
+   "reason": "SOFT news, volume 5.3x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html",
+   "opened_ts": 1798556757
   }
  ],
  "closed": [
@@ -176,6 +164,40 @@
    "pnl_usd": -3.906973754574551,
    "r_multiple": -0.36895958188583533,
    "exit_reason": "end-of-day flatten"
+  },
+  {
+   "symbol": "IONQ",
+   "opened": "2026-12-29 09:35",
+   "entry_fill": 33.9919875,
+   "qty": 9.521564220224377,
+   "usd": 323.81880135499176,
+   "stop": 32.96,
+   "target": 36.22,
+   "reason": "SOFT news, volume 9.5x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html",
+   "opened_ts": 1798554956,
+   "closed": "2026-12-29 10:05",
+   "exit_fill": 32.94351908493042,
+   "pnl_usd": -10.301805663942957,
+   "r_multiple": -1.0159700723793446,
+   "exit_reason": "stop"
+  },
+  {
+   "symbol": "IREN",
+   "opened": "2026-12-29 09:35",
+   "entry_fill": 15.047519999999999,
+   "qty": 11.1857161730365,
+   "usd": 168.40148857237637,
+   "stop": 14.59,
+   "target": 16.03,
+   "reason": "HARD news, volume 3.0x",
+   "source": "https://finance.yahoo.com/technology/ai/articles/beaten-down-neocloud-stock-could-220826764.html",
+   "opened_ts": 1798554956,
+   "closed": "2026-12-29 10:05",
+   "exit_fill": 14.582705,
+   "pnl_usd": -5.3650484068386675,
+   "r_multiple": -1.0159446581570186,
+   "exit_reason": "stop"
   }
  ],
  "rounds": [
@@ -767,6 +789,49 @@
    ],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-29 10:05",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "IONQ 34.19 +15.6% vol 11.1x\nUSAR 7.84 +13.7% vol 7.0x\nRGTI 11.35 +10.9% vol 5.3x"
+    ],
+    [
+     "NEWS",
+     "IONQ: SOFT - Sector Update: Tech Stocks Lower Pre-Bell Tuesday (MT Newswires, 1h ago)\nUSAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 2h ago)\nRGTI: SOFT - Sector Update: Tech Stocks Lower Pre-Bell Tuesday (MT Newswires, 1h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "IONQ: up 16% already, likely priced in. WAIT\nUSAR: holding near the highs on SOFT news. BUY\nRGTI: holding near the highs on SOFT news. BUY"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"USAR\", \"action\": \"BUY\", \"entry\": 7.84, \"stop\": 7.6, \"target\": 8.36, \"reason\": \"SOFT news, volume 7.0x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/critical-metals-plummeted-50-2026-132707194.html\"}, {\"symbol\": \"RGTI\", \"action\": \"BUY\", \"entry\": 11.35, \"stop\": 11.0, \"target\": 12.09, \"reason\": \"SOFT news, volume 5.3x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html\"}]"
+    ]
+   ],
+   "opened": [
+    "RGTI"
+   ],
+   "closed": [
+    [
+     "IONQ",
+     "stop",
+     -10.3
+    ],
+    [
+     "IREN",
+     "stop",
+     -5.37
+    ]
+   ],
+   "rejected": [
+    {
+     "symbol": "USAR",
+     "why": "already held"
+    }
+   ]
   }
  ],
  "history": [
@@ -864,6 +929,11 @@
    "at": "2026-12-29 09:35",
    "equity_usd": 815.29,
    "equity": 762.95
+  },
+  {
+   "at": "2026-12-29 10:05",
+   "equity_usd": 814.79,
+   "equity": 762.48
   }
  ],
  "deposits": [
