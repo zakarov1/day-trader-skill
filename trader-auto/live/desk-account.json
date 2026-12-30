@@ -1255,6 +1255,44 @@
    ],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-30 10:36",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "S 40.31 +10.2% vol 5.5x\nBB 14.33 +10.7% vol 4.7x\nIONQ 33.05 +3.1% vol 4.4x"
+    ],
+    [
+     "NEWS",
+     "S: HARD - 4 cybersecurity stocks to buy in the sector\u2019s new golden age (Investing.com, 3h ago)\nBB: SOFT - S&P/TSX Composite Index Higher in Mid-Morning Trade as Information Technology Shares Climb (MT Newswires, 0h ago)\nIONQ: HARD - \u2018An Important Operational Milestone,\u2019 Says Rigetti CEO Subodh Kulkarni. The Quantum Stock Has Lost 53% This Year Despite Delivering India\u2019s Largest Quantum Computer (24/7 Wall St., 0h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "S: holding near the highs on HARD news. BUY\nBB: holding near the highs on SOFT news. BUY\nIONQ: holding near the highs on HARD news. BUY"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"S\", \"action\": \"BUY\", \"entry\": 40.31, \"stop\": 39.1, \"target\": 42.97, \"reason\": \"HARD news, volume 5.5x\", \"source\": \"https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html\"}, {\"symbol\": \"BB\", \"action\": \"BUY\", \"entry\": 14.33, \"stop\": 13.9, \"target\": 15.28, \"reason\": \"SOFT news, volume 4.7x\", \"source\": \"https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html\"}, {\"symbol\": \"IONQ\", \"action\": \"BUY\", \"entry\": 33.05, \"stop\": 32.06, \"target\": 35.23, \"reason\": \"HARD news, volume 4.4x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html\"}]"
+    ]
+   ],
+   "opened": [],
+   "closed": [],
+   "rejected": [
+    {
+     "symbol": "S",
+     "why": "already held"
+    },
+    {
+     "symbol": "BB",
+     "why": "already held"
+    },
+    {
+     "symbol": "IONQ",
+     "why": "already held"
+    }
+   ]
   }
  ],
  "history": [
@@ -1417,6 +1455,11 @@
    "at": "2026-12-30 10:06",
    "equity_usd": 764.22,
    "equity": 719.59
+  },
+  {
+   "at": "2026-12-30 10:36",
+   "equity_usd": 776.84,
+   "equity": 731.47
   }
  ],
  "deposits": [
