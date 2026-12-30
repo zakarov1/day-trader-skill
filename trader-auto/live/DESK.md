@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-30 14:36 (rules)
+
+**SCANNER**
+
+```
+S 39.52 +8.0% vol 3.2x
+IONQ 33.90 +5.8% vol 2.2x
+BB 14.29 +10.4% vol 2.0x
+```
+**NEWS**
+
+```
+S: HARD - 4 cybersecurity stocks to buy in the sector’s new golden age (Investing.com, 7h ago)
+IONQ: HARD - ‘An Important Operational Milestone,’ Says Rigetti CEO Subodh Kulkarni. The Quantum Stock Has Lost 53% This Year Despite Delivering India’s Largest Quantum Computer (24/7 Wall St., 4h ago)
+BB: SOFT - Cybersecurity Stocks Gaining Attention As Quantum Risk Pulls Security Spending Forward (Simply Wall St., 2h ago)
+```
+**SKEPTIC**
+
+```
+S: holding near the highs on HARD news. BUY
+IONQ: holding near the highs on HARD news. BUY
+BB: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "S", "action": "BUY", "entry": 39.52, "stop": 38.33, "target": 42.13, "reason": "HARD news, volume 3.2x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.9, "stop": 32.88, "target": 36.14, "reason": "HARD news, volume 2.2x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.29, "stop": 13.87, "target": 15.24, "reason": "SOFT news, volume 2.0x", "source": "https://finance.yahoo.com/technology/articles/cybersecurity-stocks-gaining-attention-quantum-180744918.html"}]
+```
+Blocked by the code rules: S (already held); IONQ (already held); BB (already held)
+
 ## 2026-12-30 14:06 (rules)
 
 **SCANNER**
@@ -530,37 +561,4 @@ TRADES:
 []
 ```
 Closed: RGTI stop -4.53
-
-## 2026-12-29 10:36 (rules)
-
-**SCANNER**
-
-```
-IONQ 33.74 +14.1% vol 7.6x
-USAR 7.67 +11.2% vol 5.4x
-RGTI 11.16 +9.1% vol 4.0x
-```
-**NEWS**
-
-```
-IONQ: SOFT - Rigetti Soars 9% as Customer Accepts “India’s Largest Operational Quantum Computer” (TIKR, 0h ago)
-USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 2h ago)
-RGTI: SOFT - Rigetti Soars 9% as Customer Accepts “India’s Largest Operational Quantum Computer” (TIKR, 0h ago)
-```
-**SKEPTIC**
-
-```
-IONQ: holding near the highs on SOFT news. BUY
-USAR: holding near the highs on SOFT news. BUY
-RGTI: holding near the highs on SOFT news. BUY
-```
-**DESK LEAD**
-
-```
-TRADES:
-[{"symbol": "IONQ", "action": "BUY", "entry": 33.74, "stop": 32.73, "target": 35.97, "reason": "SOFT news, volume 7.6x", "source": "https://finance.yahoo.com/markets/stocks/articles/rigetti-soars-9-customer-accepts-151229728.html"}, {"symbol": "USAR", "action": "BUY", "entry": 7.67, "stop": 7.44, "target": 8.18, "reason": "SOFT news, volume 5.4x", "source": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-plummeted-50-2026-132707194.html"}, {"symbol": "RGTI", "action": "BUY", "entry": 11.16, "stop": 10.83, "target": 11.9, "reason": "SOFT news, volume 4.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/rigetti-soars-9-customer-accepts-151229728.html"}]
-```
-Opened: IONQ, RGTI
-Closed: RGTI stop -10.47
-Blocked by the code rules: USAR (already held)
 
