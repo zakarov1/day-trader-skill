@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-30 14:06 (rules)
+
+**SCANNER**
+
+```
+S 40.20 +9.9% vol 3.2x
+IONQ 34.29 +7.0% vol 2.3x
+BB 14.51 +12.0% vol 2.1x
+```
+**NEWS**
+
+```
+S: HARD - 4 cybersecurity stocks to buy in the sector’s new golden age (Investing.com, 6h ago)
+IONQ: HARD - ‘An Important Operational Milestone,’ Says Rigetti CEO Subodh Kulkarni. The Quantum Stock Has Lost 53% This Year Despite Delivering India’s Largest Quantum Computer (24/7 Wall St., 4h ago)
+BB: SOFT - Cybersecurity Stocks Gaining Attention As Quantum Risk Pulls Security Spending Forward (Simply Wall St., 1h ago)
+```
+**SKEPTIC**
+
+```
+S: holding near the highs on HARD news. BUY
+IONQ: holding near the highs on HARD news. BUY
+BB: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "S", "action": "BUY", "entry": 40.2, "stop": 38.99, "target": 42.85, "reason": "HARD news, volume 3.2x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 34.29, "stop": 33.26, "target": 36.55, "reason": "HARD news, volume 2.3x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.51, "stop": 14.07, "target": 15.47, "reason": "SOFT news, volume 2.1x", "source": "https://finance.yahoo.com/technology/articles/cybersecurity-stocks-gaining-attention-quantum-180744918.html"}]
+```
+Blocked by the code rules: S (already held); IONQ (already held); BB (already held)
+
 ## 2026-12-30 13:35 (rules)
 
 **SCANNER**
@@ -531,38 +562,5 @@ TRADES:
 ```
 Opened: IONQ, RGTI
 Closed: RGTI stop -10.47
-Blocked by the code rules: USAR (already held)
-
-## 2026-12-29 10:05 (rules)
-
-**SCANNER**
-
-```
-IONQ 34.19 +15.6% vol 11.1x
-USAR 7.84 +13.7% vol 7.0x
-RGTI 11.35 +10.9% vol 5.3x
-```
-**NEWS**
-
-```
-IONQ: SOFT - Sector Update: Tech Stocks Lower Pre-Bell Tuesday (MT Newswires, 1h ago)
-USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 2h ago)
-RGTI: SOFT - Sector Update: Tech Stocks Lower Pre-Bell Tuesday (MT Newswires, 1h ago)
-```
-**SKEPTIC**
-
-```
-IONQ: up 16% already, likely priced in. WAIT
-USAR: holding near the highs on SOFT news. BUY
-RGTI: holding near the highs on SOFT news. BUY
-```
-**DESK LEAD**
-
-```
-TRADES:
-[{"symbol": "USAR", "action": "BUY", "entry": 7.84, "stop": 7.6, "target": 8.36, "reason": "SOFT news, volume 7.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-plummeted-50-2026-132707194.html"}, {"symbol": "RGTI", "action": "BUY", "entry": 11.35, "stop": 11.0, "target": 12.09, "reason": "SOFT news, volume 5.3x", "source": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html"}]
-```
-Opened: RGTI
-Closed: IONQ stop -10.30, IREN stop -5.37
 Blocked by the code rules: USAR (already held)
 
