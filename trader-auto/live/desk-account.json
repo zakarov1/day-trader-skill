@@ -1,8 +1,45 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 764.9572806988855,
- "open": [],
+ "cash_usd": 0.0,
+ "open": [
+  {
+   "symbol": "S",
+   "opened": "2026-12-30 10:06",
+   "entry_fill": 39.339659999999995,
+   "qty": 8.0284223707824,
+   "usd": 315.9934031045257,
+   "stop": 38.14,
+   "target": 41.92,
+   "reason": "HARD news, volume 6.6x",
+   "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html",
+   "opened_ts": 1798643174
+  },
+  {
+   "symbol": "BB",
+   "opened": "2026-12-30 10:06",
+   "entry_fill": 14.1020475,
+   "qty": 22.396421966595526,
+   "usd": 315.9934031045257,
+   "stop": 13.67,
+   "target": 15.03,
+   "reason": "SOFT news, volume 5.9x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/blackberry-eyes-canada-stock-market-060607441.html",
+   "opened_ts": 1798643174
+  },
+  {
+   "symbol": "IONQ",
+   "opened": "2026-12-30 10:06",
+   "entry_fill": 33.226605,
+   "qty": 3.9999268433410253,
+   "usd": 132.97047448983403,
+   "stop": 32.21,
+   "target": 35.4,
+   "reason": "SOFT news, volume 5.7x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-29-231213956.html",
+   "opened_ts": 1798643174
+  }
+ ],
  "closed": [
   {
    "symbol": "MP",
@@ -1189,6 +1226,35 @@
    "opened": [],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-30 10:06",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "S 39.32 +7.5% vol 6.6x\nBB 14.10 +8.8% vol 5.9x\nIONQ 33.21 +3.6% vol 5.7x"
+    ],
+    [
+     "NEWS",
+     "S: HARD - 4 cybersecurity stocks to buy in the sector\u2019s new golden age (Investing.com, 2h ago)\nBB: SOFT - BlackBerry Eyes Canada\u2019s Stock Market Crown After 2026 Wall Street Rally \u2014 Retail Bets On Nvidia-Powered AI At CES (Stocktwits, 9h ago)\nIONQ: SOFT - Stock Market Today, Dec. 29: IonQ Jumps on S&P MidCap 400 Inclusion (Motley Fool, 16h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "S: holding near the highs on HARD news. BUY\nBB: holding near the highs on SOFT news. BUY\nIONQ: holding near the highs on SOFT news. BUY"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"S\", \"action\": \"BUY\", \"entry\": 39.32, \"stop\": 38.14, \"target\": 41.92, \"reason\": \"HARD news, volume 6.6x\", \"source\": \"https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html\"}, {\"symbol\": \"BB\", \"action\": \"BUY\", \"entry\": 14.1, \"stop\": 13.67, \"target\": 15.03, \"reason\": \"SOFT news, volume 5.9x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/blackberry-eyes-canada-stock-market-060607441.html\"}, {\"symbol\": \"IONQ\", \"action\": \"BUY\", \"entry\": 33.21, \"stop\": 32.21, \"target\": 35.4, \"reason\": \"SOFT news, volume 5.7x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-29-231213956.html\"}]"
+    ]
+   ],
+   "opened": [
+    "S",
+    "BB",
+    "IONQ"
+   ],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -1346,6 +1412,11 @@
    "at": "2026-12-30 09:36",
    "equity_usd": 764.96,
    "equity": 720.28
+  },
+  {
+   "at": "2026-12-30 10:06",
+   "equity_usd": 764.22,
+   "equity": 719.59
   }
  ],
  "deposits": [
