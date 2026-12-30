@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-30 11:28 (rules)
+
+**SCANNER**
+
+```
+S 41.06 +12.2% vol 4.7x
+BB 14.56 +12.5% vol 3.5x
+IONQ 33.62 +4.9% vol 3.3x
+```
+**NEWS**
+
+```
+S: HARD - 4 cybersecurity stocks to buy in the sector’s new golden age (Investing.com, 4h ago)
+BB: SOFT - S&P/TSX Composite Index Higher in Mid-Morning Trade as Information Technology Shares Climb (MT Newswires, 1h ago)
+IONQ: HARD - ‘An Important Operational Milestone,’ Says Rigetti CEO Subodh Kulkarni. The Quantum Stock Has Lost 53% This Year Despite Delivering India’s Largest Quantum Computer (24/7 Wall St., 1h ago)
+```
+**SKEPTIC**
+
+```
+S: holding near the highs on HARD news. BUY
+BB: holding near the highs on SOFT news. BUY
+IONQ: holding near the highs on HARD news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "S", "action": "BUY", "entry": 41.06, "stop": 39.83, "target": 43.77, "reason": "HARD news, volume 4.7x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.56, "stop": 14.13, "target": 15.53, "reason": "SOFT news, volume 3.5x", "source": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.62, "stop": 32.61, "target": 35.84, "reason": "HARD news, volume 3.3x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}]
+```
+Blocked by the code rules: S (already held); BB (already held); IONQ (already held)
+
 ## 2026-12-30 10:36 (rules)
 
 **SCANNER**
@@ -495,32 +526,4 @@ TRADES:
 []
 ```
 Closed: USAR target +20.34
-
-## 2026-12-28 14:05 (rules)
-
-**SCANNER**
-
-```
-USAR 6.92 +13.5% vol 2.9x
-MP 42.69 +2.7% vol 2.0x
-```
-**NEWS**
-
-```
-USAR: SOFT - USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12% (24/7 Wall St., 2h ago)
-MP: SOFT - USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12% (24/7 Wall St., 2h ago)
-```
-**SKEPTIC**
-
-```
-USAR: holding near the highs on SOFT news. BUY
-MP: holding near the highs on SOFT news. BUY
-```
-**DESK LEAD**
-
-```
-TRADES:
-[{"symbol": "USAR", "action": "BUY", "entry": 6.92, "stop": 6.71, "target": 7.38, "reason": "SOFT news, volume 2.9x", "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html"}, {"symbol": "MP", "action": "BUY", "entry": 42.69, "stop": 41.41, "target": 45.51, "reason": "SOFT news, volume 2.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html"}]
-```
-Blocked by the code rules: USAR (already held); MP (already held)
 
