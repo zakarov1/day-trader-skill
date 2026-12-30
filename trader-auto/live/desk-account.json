@@ -1164,6 +1164,31 @@
    "opened": [],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-30 09:36",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "NOTHING UNUSUAL"
+    ],
+    [
+     "NEWS",
+     "-"
+    ],
+    [
+     "SKEPTIC",
+     "-"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -1316,6 +1341,11 @@
    "at": "2026-12-29 15:06",
    "equity_usd": 764.96,
    "equity": 715.85
+  },
+  {
+   "at": "2026-12-30 09:36",
+   "equity_usd": 764.96,
+   "equity": 720.28
   }
  ],
  "deposits": [
