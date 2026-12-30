@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-30 13:05 (rules)
+
+**SCANNER**
+
+```
+S 40.62 +11.1% vol 3.6x
+IONQ 33.88 +5.7% vol 2.5x
+BB 14.47 +11.8% vol 2.4x
+```
+**NEWS**
+
+```
+S: HARD - 4 cybersecurity stocks to buy in the sector’s new golden age (Investing.com, 5h ago)
+IONQ: HARD - ‘An Important Operational Milestone,’ Says Rigetti CEO Subodh Kulkarni. The Quantum Stock Has Lost 53% This Year Despite Delivering India’s Largest Quantum Computer (24/7 Wall St., 3h ago)
+BB: SOFT - BlackBerry Soars 12% as Google’s Gemini Code Theft Lifts Cyber Stocks: Google Urges “Collective Defense” (TIKR, 0h ago)
+```
+**SKEPTIC**
+
+```
+S: holding near the highs on HARD news. BUY
+IONQ: holding near the highs on HARD news. BUY
+BB: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "S", "action": "BUY", "entry": 40.62, "stop": 39.4, "target": 43.3, "reason": "HARD news, volume 3.6x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.88, "stop": 32.86, "target": 36.11, "reason": "HARD news, volume 2.5x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.47, "stop": 14.04, "target": 15.43, "reason": "SOFT news, volume 2.4x", "source": "https://finance.yahoo.com/markets/stocks/articles/blackberry-soars-12-google-gemini-174730107.html"}]
+```
+Blocked by the code rules: S (already held); IONQ (already held); BB (already held)
+
 ## 2026-12-30 12:35 (rules)
 
 **SCANNER**
@@ -534,8 +565,4 @@ TRADES:
 [{"symbol": "IONQ", "action": "BUY", "entry": 33.98, "stop": 32.96, "target": 36.22, "reason": "SOFT news, volume 9.5x", "source": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-lower-pre-140338762.html"}, {"symbol": "USAR", "action": "BUY", "entry": 7.49, "stop": 7.27, "target": 7.99, "reason": "SOFT news, volume 5.5x", "source": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-plummeted-50-2026-132707194.html"}, {"symbol": "IREN", "action": "BUY", "entry": 15.04, "stop": 14.59, "target": 16.03, "reason": "HARD news, volume 3.0x", "source": "https://finance.yahoo.com/technology/ai/articles/beaten-down-neocloud-stock-could-220826764.html"}]
 ```
 Opened: IONQ, USAR, IREN
-
-## 2026-12-28 15:36 (flatten)
-
-Closed: MP end-of-day flatten -4.11, USAR end-of-day flatten -3.91
 
