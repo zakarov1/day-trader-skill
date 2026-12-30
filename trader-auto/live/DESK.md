@@ -2,6 +2,34 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-30 15:06 (rules)
+
+**SCANNER**
+
+```
+S 39.34 +7.6% vol 3.1x
+IONQ 34.20 +6.7% vol 2.1x
+```
+**NEWS**
+
+```
+S: HARD - 4 cybersecurity stocks to buy in the sector’s new golden age (Investing.com, 7h ago)
+IONQ: HARD - ‘An Important Operational Milestone,’ Says Rigetti CEO Subodh Kulkarni. The Quantum Stock Has Lost 53% This Year Despite Delivering India’s Largest Quantum Computer (24/7 Wall St., 5h ago)
+```
+**SKEPTIC**
+
+```
+S: fading, price in the lower half of today's range. WAIT
+IONQ: holding near the highs on HARD news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "IONQ", "action": "BUY", "entry": 34.2, "stop": 33.17, "target": 36.45, "reason": "HARD news, volume 2.1x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}]
+```
+Blocked by the code rules: IONQ (already held)
+
 ## 2026-12-30 14:36 (rules)
 
 **SCANNER**
@@ -530,35 +558,4 @@ TRADES:
 []
 ```
 Closed: USAR stop -10.14, IONQ stop -10.27
-
-## 2026-12-29 11:06 (rules)
-
-**SCANNER**
-
-```
-IONQ 32.94 +11.4% vol 6.1x
-USAR 7.37 +7.0% vol 4.5x
-RGTI 10.85 +6.1% vol 3.2x
-```
-**NEWS**
-
-```
-IONQ: SOFT - D-Wave Soars 7% as IonQ’s S&P MidCap Inclusion Lifts Quantum Stocks: “A Big Moment” (TIKR, 0h ago)
-USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 3h ago)
-RGTI: SOFT - Rigetti Soars 9% as Customer Accepts “India’s Largest Operational Quantum Computer” (TIKR, 1h ago)
-```
-**SKEPTIC**
-
-```
-IONQ: fading, price in the lower half of today's range. WAIT
-USAR: fading, price in the lower half of today's range. WAIT
-RGTI: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-Closed: RGTI stop -4.53
 
