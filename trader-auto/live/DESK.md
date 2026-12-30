@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-30 12:06 (rules)
+
+**SCANNER**
+
+```
+S 40.94 +11.9% vol 4.1x
+IONQ 33.89 +5.7% vol 3.0x
+BB 14.39 +11.1% vol 2.9x
+```
+**NEWS**
+
+```
+S: HARD - 4 cybersecurity stocks to buy in the sector’s new golden age (Investing.com, 4h ago)
+IONQ: HARD - ‘An Important Operational Milestone,’ Says Rigetti CEO Subodh Kulkarni. The Quantum Stock Has Lost 53% This Year Despite Delivering India’s Largest Quantum Computer (24/7 Wall St., 2h ago)
+BB: SOFT - S&P/TSX Composite Index Higher in Mid-Morning Trade as Information Technology Shares Climb (MT Newswires, 2h ago)
+```
+**SKEPTIC**
+
+```
+S: holding near the highs on HARD news. BUY
+IONQ: holding near the highs on HARD news. BUY
+BB: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "S", "action": "BUY", "entry": 40.94, "stop": 39.71, "target": 43.65, "reason": "HARD news, volume 4.1x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.89, "stop": 32.87, "target": 36.13, "reason": "HARD news, volume 3.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.39, "stop": 13.96, "target": 15.34, "reason": "SOFT news, volume 2.9x", "source": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html"}]
+```
+Blocked by the code rules: S (already held); IONQ (already held); BB (already held)
+
 ## 2026-12-30 11:28 (rules)
 
 **SCANNER**
@@ -501,29 +532,4 @@ TRADES:
 [{"symbol": "USAR", "action": "BUY", "entry": 6.96, "stop": 6.75, "target": 7.41, "reason": "SOFT news, volume 2.8x", "source": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html"}]
 ```
 Opened: USAR
-
-## 2026-12-28 14:36 (rules)
-
-**SCANNER**
-
-```
-USAR 7.01 +15.1% vol 2.9x
-```
-**NEWS**
-
-```
-USAR: SOFT - Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning. (Yahoo Finance, 0h ago)
-```
-**SKEPTIC**
-
-```
-USAR: up 15% already, likely priced in. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-Closed: USAR target +20.34
 
