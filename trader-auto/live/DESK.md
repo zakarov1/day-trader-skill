@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-30 12:35 (rules)
+
+**SCANNER**
+
+```
+S 40.96 +12.0% vol 3.7x
+IONQ 33.88 +5.7% vol 2.7x
+BB 14.52 +12.1% vol 2.6x
+```
+**NEWS**
+
+```
+S: HARD - 4 cybersecurity stocks to buy in the sector’s new golden age (Investing.com, 5h ago)
+IONQ: HARD - ‘An Important Operational Milestone,’ Says Rigetti CEO Subodh Kulkarni. The Quantum Stock Has Lost 53% This Year Despite Delivering India’s Largest Quantum Computer (24/7 Wall St., 2h ago)
+BB: SOFT - S&P/TSX Composite Index Higher in Mid-Morning Trade as Information Technology Shares Climb (MT Newswires, 2h ago)
+```
+**SKEPTIC**
+
+```
+S: holding near the highs on HARD news. BUY
+IONQ: holding near the highs on HARD news. BUY
+BB: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "S", "action": "BUY", "entry": 40.96, "stop": 39.73, "target": 43.66, "reason": "HARD news, volume 3.7x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.88, "stop": 32.86, "target": 36.11, "reason": "HARD news, volume 2.7x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.52, "stop": 14.08, "target": 15.47, "reason": "SOFT news, volume 2.6x", "source": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html"}]
+```
+Blocked by the code rules: S (already held); IONQ (already held); BB (already held)
+
 ## 2026-12-30 12:06 (rules)
 
 **SCANNER**
@@ -507,29 +538,4 @@ Opened: IONQ, USAR, IREN
 ## 2026-12-28 15:36 (flatten)
 
 Closed: MP end-of-day flatten -4.11, USAR end-of-day flatten -3.91
-
-## 2026-12-28 15:05 (rules)
-
-**SCANNER**
-
-```
-USAR 6.96 +14.1% vol 2.8x
-```
-**NEWS**
-
-```
-USAR: SOFT - Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning. (Yahoo Finance, 1h ago)
-```
-**SKEPTIC**
-
-```
-USAR: holding near the highs on SOFT news. BUY
-```
-**DESK LEAD**
-
-```
-TRADES:
-[{"symbol": "USAR", "action": "BUY", "entry": 6.96, "stop": 6.75, "target": 7.41, "reason": "SOFT news, volume 2.8x", "source": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html"}]
-```
-Opened: USAR
 
