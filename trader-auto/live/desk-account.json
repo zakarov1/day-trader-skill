@@ -1,45 +1,8 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 0.0,
- "open": [
-  {
-   "symbol": "S",
-   "opened": "2026-12-30 10:06",
-   "entry_fill": 39.339659999999995,
-   "qty": 8.0284223707824,
-   "usd": 315.9934031045257,
-   "stop": 38.14,
-   "target": 41.92,
-   "reason": "HARD news, volume 6.6x",
-   "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html",
-   "opened_ts": 1798643174
-  },
-  {
-   "symbol": "BB",
-   "opened": "2026-12-30 10:06",
-   "entry_fill": 14.1020475,
-   "qty": 22.396421966595526,
-   "usd": 315.9934031045257,
-   "stop": 13.67,
-   "target": 15.03,
-   "reason": "SOFT news, volume 5.9x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/blackberry-eyes-canada-stock-market-060607441.html",
-   "opened_ts": 1798643174
-  },
-  {
-   "symbol": "IONQ",
-   "opened": "2026-12-30 10:06",
-   "entry_fill": 33.226605,
-   "qty": 3.9999268433410253,
-   "usd": 132.97047448983403,
-   "stop": 32.21,
-   "target": 35.4,
-   "reason": "SOFT news, volume 5.7x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-29-231213956.html",
-   "opened_ts": 1798643174
-  }
- ],
+ "cash_usd": 775.3191421487838,
+ "open": [],
  "closed": [
   {
    "symbol": "MP",
@@ -278,6 +241,57 @@
    "pnl_usd": -10.26925894922664,
    "r_multiple": -1.015938331658421,
    "exit_reason": "stop"
+  },
+  {
+   "symbol": "S",
+   "opened": "2026-12-30 10:06",
+   "entry_fill": 39.339659999999995,
+   "qty": 8.0284223707824,
+   "usd": 315.9934031045257,
+   "stop": 38.14,
+   "target": 41.92,
+   "reason": "HARD news, volume 6.6x",
+   "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html",
+   "opened_ts": 1798643174,
+   "closed": "2026-12-30 15:35",
+   "exit_fill": 39.590195610046386,
+   "pnl_usd": 1.6944855887721815,
+   "r_multiple": 0.20883884604503986,
+   "exit_reason": "end-of-day flatten"
+  },
+  {
+   "symbol": "BB",
+   "opened": "2026-12-30 10:06",
+   "entry_fill": 14.1020475,
+   "qty": 22.396421966595526,
+   "usd": 315.9934031045257,
+   "stop": 13.67,
+   "target": 15.03,
+   "reason": "SOFT news, volume 5.9x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/blackberry-eyes-canada-stock-market-060607441.html",
+   "opened_ts": 1798643174,
+   "closed": "2026-12-30 15:35",
+   "exit_fill": 14.334929093360902,
+   "pnl_usd": 4.8971921711936375,
+   "r_multiple": 0.5390184953295709,
+   "exit_reason": "end-of-day flatten"
+  },
+  {
+   "symbol": "IONQ",
+   "opened": "2026-12-30 10:06",
+   "entry_fill": 33.226605,
+   "qty": 3.9999268433410253,
+   "usd": 132.97047448983403,
+   "stop": 32.21,
+   "target": 35.4,
+   "reason": "SOFT news, volume 5.7x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-29-231213956.html",
+   "opened_ts": 1798643174,
+   "closed": "2026-12-30 15:35",
+   "exit_fill": 34.20289122009277,
+   "pnl_usd": 3.7701836899325656,
+   "r_multiple": 0.9603397780777939,
+   "exit_reason": "end-of-day flatten"
   }
  ],
  "rounds": [
@@ -1589,6 +1603,30 @@
      "why": "already held"
     }
    ]
+  },
+  {
+   "at": "2026-12-30 15:35",
+   "mode": "flatten",
+   "chat": [],
+   "opened": [],
+   "closed": [
+    [
+     "S",
+     "end-of-day flatten",
+     1.69
+    ],
+    [
+     "BB",
+     "end-of-day flatten",
+     4.9
+    ],
+    [
+     "IONQ",
+     "end-of-day flatten",
+     3.77
+    ]
+   ],
+   "rejected": []
   }
  ],
  "history": [
