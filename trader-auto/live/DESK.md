@@ -2,6 +2,34 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-31 09:35 (rules)
+
+**SCANNER**
+
+```
+FCX 57.02 +14.0% vol 13.1x
+MSTR 66.56 +6.6% vol 4.1x
+```
+**NEWS**
+
+```
+FCX: SOFT - Top Premarket Gainers (MT Newswires, 3h ago)
+MSTR: HARD - Circle Internet vs. Strategy: Which Cryptoccurrency Business Has the Better Revenue Trend? (Motley Fool, 19h ago)
+```
+**SKEPTIC**
+
+```
+FCX: holding near the highs on SOFT news. BUY
+MSTR: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "FCX", "action": "BUY", "entry": 57.02, "stop": 55.39, "target": 60.6, "reason": "SOFT news, volume 13.1x", "source": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115422001.html"}]
+```
+Opened: FCX
+
 ## 2026-12-30 15:35 (flatten)
 
 Closed: S end-of-day flatten +1.69, BB end-of-day flatten +4.90, IONQ end-of-day flatten +3.77
@@ -480,36 +508,6 @@ TRADES:
 IONQ 32.52 +10.0% vol 4.0x
 USAR 7.08 +2.6% vol 3.3x
 RGTI 10.59 +3.5% vol 2.1x
-```
-**NEWS**
-
-```
-IONQ: SOFT - Why IonQ Stock Jumped Today (Motley Fool, 1h ago)
-USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 4h ago)
-RGTI: SOFT - IonQ Just Got an Invitation From the S&P and Shares Jumped 12%. Is It Too Late to Start Investing in Quantum Computing? (24/7 Wall St., 1h ago)
-```
-**SKEPTIC**
-
-```
-IONQ: fading, price in the lower half of today's range. WAIT
-USAR: fading, price in the lower half of today's range. WAIT
-RGTI: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-
-## 2026-12-29 12:06 (rules)
-
-**SCANNER**
-
-```
-IONQ 32.61 +10.3% vol 4.5x
-USAR 7.26 +5.3% vol 3.6x
-RGTI 10.55 +3.2% vol 2.4x
 ```
 **NEWS**
 

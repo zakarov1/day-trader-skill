@@ -1,8 +1,21 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 775.3191421487838,
- "open": [],
+ "cash_usd": 459.7323100688256,
+ "open": [
+  {
+   "symbol": "FCX",
+   "opened": "2026-12-31 09:35",
+   "entry_fill": 57.0475095,
+   "qty": 5.529234166899403,
+   "usd": 315.58683207995824,
+   "stop": 55.39,
+   "target": 60.6,
+   "reason": "SOFT news, volume 13.1x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115422001.html",
+   "opened_ts": 1798727748
+  }
+ ],
  "closed": [
   {
    "symbol": "MP",
@@ -1627,6 +1640,33 @@
     ]
    ],
    "rejected": []
+  },
+  {
+   "at": "2026-12-31 09:35",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "FCX 57.02 +14.0% vol 13.1x\nMSTR 66.56 +6.6% vol 4.1x"
+    ],
+    [
+     "NEWS",
+     "FCX: SOFT - Top Premarket Gainers (MT Newswires, 3h ago)\nMSTR: HARD - Circle Internet vs. Strategy: Which Cryptoccurrency Business Has the Better Revenue Trend? (Motley Fool, 19h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "FCX: holding near the highs on SOFT news. BUY\nMSTR: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"FCX\", \"action\": \"BUY\", \"entry\": 57.02, \"stop\": 55.39, \"target\": 60.6, \"reason\": \"SOFT news, volume 13.1x\", \"source\": \"https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115422001.html\"}]"
+    ]
+   ],
+   "opened": [
+    "FCX"
+   ],
+   "closed": [],
+   "rejected": []
   }
  ],
  "history": [
@@ -1834,6 +1874,11 @@
    "at": "2026-12-30 15:06",
    "equity_usd": 772.29,
    "equity": 727.18
+  },
+  {
+   "at": "2026-12-31 09:35",
+   "equity_usd": 775.0,
+   "equity": 732.69
   }
  ],
  "deposits": [
