@@ -1,19 +1,19 @@
 # trader-auto results
 
-Updated 2026-12-30 14:36 New York time. Broker: **paper**. Paper money, not financial advice. Live value every 30 minutes: [LIVE.md](LIVE.md).
+Updated 2026-12-31 14:35 New York time. Broker: **paper**. Paper money, not financial advice. Live value every 30 minutes: [LIVE.md](LIVE.md).
 
-**Total: €2,978.47 from €3,000.00 (-0.72%)**: long-term strategies €2,250.57 + day-trading desk €727.90.
+**Total: €2,958.55 from €3,000.00 (-1.38%)**: long-term strategies €2,236.25 + day-trading desk €722.30.
 
 ## The account (long-term strategies)
 
 | | |
 |---|---|
 | Started | €2,250.00 on 2026-12-21 |
-| Value now | **€2,250.57** |
-| Return | **+0.03%** |
-| S&P 500 (SPY) over the same days | -0.58% |
+| Value now | **€2,236.25** |
+| Return | **-0.61%** |
+| S&P 500 (SPY) over the same days | -1.44% |
 | Peak | €2,266.65 |
-| Days running | 6 |
+| Days running | 7 |
 
 Risk mode today: **normal**
 
@@ -23,70 +23,52 @@ Risk mode today: **normal**
 
 | symbol | value (USD) | weight |
 |---|---:|---:|
-| PG | 242.06 | 10.1% |
-| KO | 227.03 | 9.5% |
-| MA | 176.96 | 7.4% |
-| BRK-B | 176.94 | 7.4% |
-| COST | 176.93 | 7.4% |
-| JPM | 176.93 | 7.4% |
-| BAC | 176.93 | 7.4% |
-| V | 144.01 | 6.0% |
-| NVDA | 107.81 | 4.5% |
-| MSFT | 100.20 | 4.2% |
-| TSM | 68.18 | 2.9% |
-| PLD | 68.00 | 2.8% |
-| AAPL | 66.80 | 2.8% |
-| AVGO | 66.80 | 2.8% |
-| PFE | 60.81 | 2.5% |
-| LLY | 60.73 | 2.5% |
-| HD | 60.30 | 2.5% |
-| TSLA | 58.86 | 2.5% |
-| PANW | 56.64 | 2.4% |
-| OKTA | 50.10 | 2.1% |
-| TXN | 43.02 | 1.8% |
-| KLAR | 24.06 | 1.0% |
+| PG | 239.60 | 10.1% |
+| KO | 224.71 | 9.5% |
+| COST | 176.59 | 7.5% |
+| BAC | 175.81 | 7.4% |
+| BRK-B | 175.64 | 7.4% |
+| JPM | 175.32 | 7.4% |
+| MA | 174.09 | 7.4% |
+| V | 141.36 | 6.0% |
+| NVDA | 106.74 | 4.5% |
+| MSFT | 99.51 | 4.2% |
+| TSM | 67.53 | 2.9% |
+| PLD | 66.75 | 2.8% |
+| AAPL | 66.39 | 2.8% |
+| AVGO | 66.12 | 2.8% |
+| PFE | 60.11 | 2.5% |
+| LLY | 59.94 | 2.5% |
+| TSLA | 59.67 | 2.5% |
+| HD | 59.04 | 2.5% |
+| PANW | 55.69 | 2.4% |
+| OKTA | 48.36 | 2.0% |
+| TXN | 42.58 | 1.8% |
+| KLAR | 23.95 | 1.0% |
 | cash | 0.00 | 0.0% |
 
-## Trades this run (19)
+## Trades this run (0)
 
-| side | symbol | USD | price |
-|---|---|---:|---:|
-| sell | AAPL | 37.79 | 338.327752 |
-| sell | AMZN | 67.43 | 270.019923 |
-| sell | AVGO | 13.06 | 390.509648 |
-| sell | AXP | 18.25 | 301.60912 |
-| sell | GOOG | 76.63 | 276.415723 |
-| sell | INTC | 20.58 | 56.221875 |
-| sell | META | 39.32 | 700.0498 |
-| sell | MSFT | 41.42 | 457.940915 |
-| sell | MU | 30.65 | 694.81242 |
-| sell | OKTA | 14.70 | 255.45221 |
-| sell | PANW | 14.60 | 521.21926 |
-| sell | UBER | 16.17 | 58.020975 |
-| buy | BAC | 61.75 | 46.693335 |
-| buy | BRK-B | 59.19 | 591.4956 |
-| buy | COST | 59.97 | 1051.7256 |
-| buy | JPM | 61.40 | 308.023935 |
-| buy | KO | 64.94 | 94.361157 |
-| buy | MA | 33.06 | 676.507084 |
-| buy | PG | 50.08 | 174.20706 |
+None.
 
 ## Day-trading desk (six seats, from the DESK Guide)
 
-Sleeve started at €750.00, now **€727.90**. Rounds held: 44 (last: 2026-12-30 14:36, mode rules).
+Sleeve started at €750.00, now **€722.30**. Rounds held: 57 (last: 2026-12-31 14:35, mode rules).
 
-Closed trades **14**, win rate **21%**, average win $11.99, average loss $6.73, expectancy **$-2.72** a trade, worst losing streak 8, total P&L $-38.10.
+Closed trades **18**, win rate **33%**, average win $7.72, average loss $6.67, expectancy **$-1.87** a trade, worst losing streak 8, total P&L $-33.75.
 
 Real-money bar (50+ trades, positive expectancy, beats SPY): **not met**.
 
 | open | invested USD | entry | stop | target | why |
 |---|---:|---:|---:|---:|---|
-| S | 315.99 | 39.34 | 38.14 | 41.92 | HARD news, volume 6.6x |
-| BB | 315.99 | 14.10 | 13.67 | 15.03 | SOFT news, volume 5.9x |
-| IONQ | 132.97 | 33.23 | 32.21 | 35.40 | SOFT news, volume 5.7x |
+| FCX | 315.59 | 57.05 | 55.39 | 60.60 | SOFT news, volume 13.1x |
 
 | closed | P&L USD | R | exit | when |
 |---|---:|---:|---|---|
+| MSTR | -6.01 | -1.03 | stop | 2026-12-31 11:06 |
+| IONQ | +3.77 | +0.96 | end-of-day flatten | 2026-12-30 15:35 |
+| BB | +4.90 | +0.54 | end-of-day flatten | 2026-12-30 15:35 |
+| S | +1.69 | +0.21 | end-of-day flatten | 2026-12-30 15:35 |
 | IONQ | -10.27 | -1.02 | stop | 2026-12-29 11:36 |
 | USAR | -10.14 | -1.02 | stop | 2026-12-29 11:36 |
 | RGTI | -4.53 | -1.02 | stop | 2026-12-29 11:06 |
@@ -98,9 +80,6 @@ Real-money bar (50+ trades, positive expectancy, beats SPY): **not met**.
 | USAR | +20.34 | +2.16 | target | 2026-12-28 14:36 |
 | MSTR | -7.30 | -1.45 | carried overnight, closed at the open | 2026-12-28 09:36 |
 | USAR | +8.08 | +0.87 | carried overnight, closed at the open | 2026-12-28 09:36 |
-| MP | -4.25 | -0.40 | carried overnight, closed at the open | 2026-12-28 09:36 |
-| ANT | +7.56 | +2.35 | carried overnight, closed at the open | 2026-12-24 12:30 |
-| MP | -3.43 | -1.02 | stop | 2026-12-23 10:35 |
 
 Full meeting transcripts: [DESK.md](DESK.md).
 
@@ -110,39 +89,39 @@ Each strategy is scored on its own last 6 and 12 months (Sharpe ratio, after cos
 
 | strategy | share | score | holds |
 |---|---:|---:|---|
-| low_volatility | 47% | 0.97 | BRK-B 12%, KO 12%, PG 12%, COST 12%, V 12%, JPM 12% |
-| copy_congress | 30% | 0.62 | NVDA 11%, MSFT 11%, PG 7%, AVGO 7%, AAPL 7%, PLD 6% |
-| rsi2_reversion | 17% | 0.36 | cash |
+| low_volatility | 45% | 0.85 | BRK-B 12%, KO 12%, PG 12%, COST 12%, V 12%, JPM 12% |
+| copy_congress | 31% | 0.59 | NVDA 11%, MSFT 11%, PG 7%, AVGO 7%, AAPL 7%, PLD 6% |
+| rsi2_reversion | 19% | 0.36 | cash |
 | copy_ark | 5% | new | TSM 20%, KLAR 20% |
 
 ## Backtest since 2019-01-02 (walk-forward, after costs)
 
-The allocator itself, run day by day on past data only: CAGR **+16.8%**, Sharpe **0.93**, max drawdown **-24.3%**, last 12 months **+8.9%**.
+The allocator itself, run day by day on past data only: CAGR **+16.7%**, Sharpe **0.93**, max drawdown **-24.3%**, last 12 months **+8.5%**.
 
 ![backtest](backtest.svg)
 
 | strategy | type | CAGR | Sharpe | max DD | last 12m | score now | share |
 |---|---|---:|---:|---:|---:|---:|---:|
-| copy_13f_funds | copy | +26.5% | 1.28 | -21.0% | +3.2% | 0.32 | 0% |
-| copy_congress | copy | +19.6% | 1.06 | -21.9% | +21.4% | 0.62 | 30% |
-| donchian_breakout | rules | +8.6% | 1.01 | -14.7% | -3.8% | -1.20 | 0% |
-| low_volatility | rules | +15.4% | 1.00 | -26.6% | +9.1% | 0.97 | 47% |
-| benchmark_spy | rules | +16.2% | 0.87 | -33.7% | +7.8% | 0.27 | 0% |
-| stock_momentum | rules | +25.2% | 0.85 | -45.8% | +29.9% | -0.56 | 0% |
-| tsmom_12m | rules | +6.3% | 0.82 | -18.5% | +3.2% | -0.09 | 0% |
-| risk_parity | rules | +6.0% | 0.80 | -18.0% | -0.1% | -0.54 | 0% |
+| copy_13f_funds | copy | +26.1% | 1.26 | -21.0% | +2.3% | 0.16 | 0% |
+| copy_congress | copy | +19.5% | 1.06 | -21.9% | +21.3% | 0.59 | 31% |
+| donchian_breakout | rules | +8.5% | 1.00 | -14.7% | -3.4% | -1.16 | 0% |
+| low_volatility | rules | +15.3% | 1.00 | -26.6% | +8.4% | 0.85 | 45% |
+| benchmark_spy | rules | +16.1% | 0.87 | -33.7% | +7.2% | 0.21 | 0% |
+| stock_momentum | rules | +25.2% | 0.85 | -45.8% | +28.9% | -0.45 | 0% |
+| tsmom_12m | rules | +6.3% | 0.81 | -18.5% | +3.0% | -0.13 | 0% |
+| risk_parity | rules | +5.9% | 0.79 | -18.0% | -0.0% | -0.54 | 0% |
 | crypto_trend | rules | +18.9% | 0.70 | -47.9% | -33.2% | -1.46 | 0% |
-| sector_rotation | rules | +10.9% | 0.69 | -22.1% | +9.7% | -0.18 | 0% |
-| trend_sma | rules | +5.5% | 0.69 | -13.8% | -1.9% | -0.82 | 0% |
-| dual_momentum | rules | +8.0% | 0.52 | -33.7% | -0.6% | -0.40 | 0% |
-| rsi2_reversion | rules | +3.5% | 0.41 | -10.2% | +6.6% | 0.36 | 17% |
-| copy_pelosi | copy | +3.7% | 0.30 | -25.2% | -7.5% | -0.26 | 0% |
-| copy_activists | copy | +1.2% | 0.16 | -32.3% | +2.0% | 0.20 | 0% |
-| copy_insiders | copy | -3.0% | -0.01 | -30.9% | -22.9% | -1.42 | 0% |
-| copy_insider_clusters | copy | -23.1% | -1.07 | -50.2% | -38.0% | -2.25 | 0% |
-| copy_ark | copy | -53.7% | -12.92 | -0.6% | -0.6% | - | 5% |
+| sector_rotation | rules | +10.9% | 0.70 | -22.1% | +10.2% | -0.06 | 0% |
+| trend_sma | rules | +5.4% | 0.69 | -13.8% | -2.2% | -0.86 | 0% |
+| dual_momentum | rules | +8.0% | 0.52 | -33.7% | -0.7% | -0.42 | 0% |
+| rsi2_reversion | rules | +3.4% | 0.40 | -10.2% | +6.6% | 0.36 | 19% |
+| copy_pelosi | copy | +3.6% | 0.29 | -25.2% | -7.5% | -0.28 | 0% |
+| copy_activists | copy | +1.2% | 0.16 | -32.3% | +3.0% | 0.27 | 0% |
+| copy_insiders | copy | -1.9% | 0.04 | -31.5% | -21.6% | -1.53 | 0% |
+| copy_insider_clusters | copy | -22.3% | -1.05 | -48.9% | -34.4% | -2.22 | 0% |
+| copy_ark | copy | -56.3% | -19.41 | -1.0% | -1.0% | - | 5% |
 
-Copy-trading sources this run (events found): activists_13d 24, ark 2, congress_house 19141, congress_senate 3163, funds_13f 254, insiders 10000, superinvestors 0.
+Copy-trading sources this run (events found): activists_13d 24, ark 3, congress_house 19141, congress_senate 3163, funds_13f 254, insiders 10000, superinvestors 0.
 
 No price data for: PXD.
 

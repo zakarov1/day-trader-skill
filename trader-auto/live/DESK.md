@@ -2,6 +2,33 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-31 14:35 (rules)
+
+**SCANNER**
+
+```
+TGB 7.22 +24.7% vol 9.3x
+FCX 56.12 +12.2% vol 3.6x
+```
+**NEWS**
+
+```
+TGB: SOFT - Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners (TIKR, 3h ago)
+FCX: SOFT - Stock Market Midday, Dec. 31: Markets Slide as Headwinds Mount, Copper Stocks Gain (Motley Fool, 2h ago)
+```
+**SKEPTIC**
+
+```
+TGB: up 25% already, likely priced in. WAIT
+FCX: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-31 14:06 (rules)
 
 **SCANNER**
@@ -532,37 +559,6 @@ IONQ: holding near the highs on HARD news. BUY
 ```
 TRADES:
 [{"symbol": "S", "action": "BUY", "entry": 41.06, "stop": 39.83, "target": 43.77, "reason": "HARD news, volume 4.7x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.56, "stop": 14.13, "target": 15.53, "reason": "SOFT news, volume 3.5x", "source": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.62, "stop": 32.61, "target": 35.84, "reason": "HARD news, volume 3.3x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}]
-```
-Blocked by the code rules: S (already held); BB (already held); IONQ (already held)
-
-## 2026-12-30 10:36 (rules)
-
-**SCANNER**
-
-```
-S 40.31 +10.2% vol 5.5x
-BB 14.33 +10.7% vol 4.7x
-IONQ 33.05 +3.1% vol 4.4x
-```
-**NEWS**
-
-```
-S: HARD - 4 cybersecurity stocks to buy in the sector’s new golden age (Investing.com, 3h ago)
-BB: SOFT - S&P/TSX Composite Index Higher in Mid-Morning Trade as Information Technology Shares Climb (MT Newswires, 0h ago)
-IONQ: HARD - ‘An Important Operational Milestone,’ Says Rigetti CEO Subodh Kulkarni. The Quantum Stock Has Lost 53% This Year Despite Delivering India’s Largest Quantum Computer (24/7 Wall St., 0h ago)
-```
-**SKEPTIC**
-
-```
-S: holding near the highs on HARD news. BUY
-BB: holding near the highs on SOFT news. BUY
-IONQ: holding near the highs on HARD news. BUY
-```
-**DESK LEAD**
-
-```
-TRADES:
-[{"symbol": "S", "action": "BUY", "entry": 40.31, "stop": 39.1, "target": 42.97, "reason": "HARD news, volume 5.5x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.33, "stop": 13.9, "target": 15.28, "reason": "SOFT news, volume 4.7x", "source": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.05, "stop": 32.06, "target": 35.23, "reason": "HARD news, volume 4.4x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}]
 ```
 Blocked by the code rules: S (already held); BB (already held); IONQ (already held)
 
