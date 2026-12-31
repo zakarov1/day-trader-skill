@@ -2,6 +2,10 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-31 15:36 (flatten)
+
+Closed: FCX end-of-day flatten -2.14
+
 ## 2026-12-31 15:05 (rules)
 
 **SCANNER**
@@ -525,37 +529,6 @@ BB: holding near the highs on SOFT news. BUY
 ```
 TRADES:
 [{"symbol": "S", "action": "BUY", "entry": 40.96, "stop": 39.73, "target": 43.66, "reason": "HARD news, volume 3.7x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.88, "stop": 32.86, "target": 36.11, "reason": "HARD news, volume 2.7x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.52, "stop": 14.08, "target": 15.47, "reason": "SOFT news, volume 2.6x", "source": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html"}]
-```
-Blocked by the code rules: S (already held); IONQ (already held); BB (already held)
-
-## 2026-12-30 12:06 (rules)
-
-**SCANNER**
-
-```
-S 40.94 +11.9% vol 4.1x
-IONQ 33.89 +5.7% vol 3.0x
-BB 14.39 +11.1% vol 2.9x
-```
-**NEWS**
-
-```
-S: HARD - 4 cybersecurity stocks to buy in the sector’s new golden age (Investing.com, 4h ago)
-IONQ: HARD - ‘An Important Operational Milestone,’ Says Rigetti CEO Subodh Kulkarni. The Quantum Stock Has Lost 53% This Year Despite Delivering India’s Largest Quantum Computer (24/7 Wall St., 2h ago)
-BB: SOFT - S&P/TSX Composite Index Higher in Mid-Morning Trade as Information Technology Shares Climb (MT Newswires, 2h ago)
-```
-**SKEPTIC**
-
-```
-S: holding near the highs on HARD news. BUY
-IONQ: holding near the highs on HARD news. BUY
-BB: holding near the highs on SOFT news. BUY
-```
-**DESK LEAD**
-
-```
-TRADES:
-[{"symbol": "S", "action": "BUY", "entry": 40.94, "stop": 39.71, "target": 43.65, "reason": "HARD news, volume 4.1x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.89, "stop": 32.87, "target": 36.13, "reason": "HARD news, volume 3.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.39, "stop": 13.96, "target": 15.34, "reason": "SOFT news, volume 2.9x", "source": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html"}]
 ```
 Blocked by the code rules: S (already held); IONQ (already held); BB (already held)
 

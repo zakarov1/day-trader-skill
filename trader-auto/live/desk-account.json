@@ -1,21 +1,8 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 453.71912672407103,
- "open": [
-  {
-   "symbol": "FCX",
-   "opened": "2026-12-31 09:35",
-   "entry_fill": 57.0475095,
-   "qty": 5.529234166899403,
-   "usd": 315.58683207995824,
-   "stop": 55.39,
-   "target": 60.6,
-   "reason": "SOFT news, volume 13.1x",
-   "source": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115422001.html",
-   "opened_ts": 1798727748
-  }
- ],
+ "cash_usd": 767.1618356711203,
+ "open": [],
  "closed": [
   {
    "symbol": "MP",
@@ -322,6 +309,23 @@
    "pnl_usd": -6.013183344754566,
    "r_multiple": -1.0279381161181858,
    "exit_reason": "stop"
+  },
+  {
+   "symbol": "FCX",
+   "opened": "2026-12-31 09:35",
+   "entry_fill": 57.0475095,
+   "qty": 5.529234166899403,
+   "usd": 315.58683207995824,
+   "stop": 55.39,
+   "target": 60.6,
+   "reason": "SOFT news, volume 13.1x",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115422001.html",
+   "opened_ts": 1798727748,
+   "closed": "2026-12-31 15:36",
+   "exit_fill": 56.71662643241883,
+   "pnl_usd": -2.1441231329089305,
+   "r_multiple": -0.19962664924766338,
+   "exit_reason": "end-of-day flatten"
   }
  ],
  "rounds": [
@@ -1992,6 +1996,20 @@
      "why": "already held"
     }
    ]
+  },
+  {
+   "at": "2026-12-31 15:36",
+   "mode": "flatten",
+   "chat": [],
+   "opened": [],
+   "closed": [
+    [
+     "FCX",
+     "end-of-day flatten",
+     -2.14
+    ]
+   ],
+   "rejected": []
   }
  ],
  "history": [
