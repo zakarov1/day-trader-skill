@@ -2,6 +2,33 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-31 13:06 (rules)
+
+**SCANNER**
+
+```
+TGB 7.22 +24.7% vol 11.6x
+FCX 56.22 +12.4% vol 4.5x
+```
+**NEWS**
+
+```
+TGB: SOFT - Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners (TIKR, 2h ago)
+FCX: SOFT - Stock Market Midday, Dec. 31: Markets Slide as Headwinds Mount, Copper Stocks Gain (Motley Fool, 0h ago)
+```
+**SKEPTIC**
+
+```
+TGB: up 25% already, likely priced in. WAIT
+FCX: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-31 12:36 (rules)
 
 **SCANNER**
@@ -538,7 +565,4 @@ NOTHING UNUSUAL
 TRADES:
 []
 ```
-
-## 2026-12-29 15:35 (flatten)
-
 
