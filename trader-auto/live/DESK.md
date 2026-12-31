@@ -2,6 +2,34 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-31 11:35 (rules)
+
+**SCANNER**
+
+```
+TGB 7.17 +23.8% vol 16.5x
+FCX 56.53 +13.0% vol 6.3x
+```
+**NEWS**
+
+```
+TGB: SOFT - Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners (TIKR, 0h ago)
+FCX: SOFT - Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners (TIKR, 0h ago)
+```
+**SKEPTIC**
+
+```
+TGB: up 24% already, likely priced in. WAIT
+FCX: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "FCX", "action": "BUY", "entry": 56.53, "stop": 55.39, "target": 59.06, "reason": "SOFT news, volume 6.3x", "source": "https://finance.yahoo.com/markets/stocks/articles/trekor-metals-soars-14-freeport-161936042.html"}]
+```
+Blocked by the code rules: FCX (already held)
+
 ## 2026-12-31 11:06 (rules)
 
 **SCANNER**
@@ -506,30 +534,6 @@ USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It 
 ```
 IONQ: fading, price in the lower half of today's range. WAIT
 USAR: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-
-## 2026-12-29 14:06 (rules)
-
-**SCANNER**
-
-```
-IONQ 31.93 +8.0% vol 3.1x
-```
-**NEWS**
-
-```
-IONQ: SOFT - S&P Adds IonQ Stock to MidCap 400, and Shares Jump 13% (GuruFocus.com, 0h ago)
-```
-**SKEPTIC**
-
-```
-IONQ: fading, price in the lower half of today's range. WAIT
 ```
 **DESK LEAD**
 
