@@ -2,6 +2,33 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-31 12:05 (rules)
+
+**SCANNER**
+
+```
+TGB 7.24 +25.0% vol 14.3x
+FCX 56.45 +12.8% vol 5.6x
+```
+**NEWS**
+
+```
+TGB: SOFT - Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners (TIKR, 1h ago)
+FCX: SOFT - Copper prices jump after Trump imposes new tariff (Yahoo Finance, 0h ago)
+```
+**SKEPTIC**
+
+```
+TGB: up 25% already, likely priced in. WAIT
+FCX: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-31 11:35 (rules)
 
 **SCANNER**
@@ -501,33 +528,6 @@ USAR 7.12 +3.3% vol 2.4x
 ```
 IONQ: SOFT - Top Midday Gainers (MT Newswires, 1h ago)
 USAR: SOFT - Critical Metals Jumps 17% as Trump Lets a China Chip Ban Become Law and Rare-Earth Fears Rise. The Stock Is Still Down 41% This Year (24/7 Wall St., 0h ago)
-```
-**SKEPTIC**
-
-```
-IONQ: fading, price in the lower half of today's range. WAIT
-USAR: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-
-## 2026-12-29 14:35 (rules)
-
-**SCANNER**
-
-```
-IONQ 31.63 +7.0% vol 2.9x
-USAR 7.05 +2.3% vol 2.5x
-```
-**NEWS**
-
-```
-IONQ: SOFT - Top Midday Gainers (MT Newswires, 0h ago)
-USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 6h ago)
 ```
 **SKEPTIC**
 
