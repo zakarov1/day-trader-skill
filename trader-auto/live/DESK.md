@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-31 10:05 (rules)
+
+**SCANNER**
+
+```
+TGB 7.22 +24.7% vol 31.3x
+FCX 57.09 +14.1% vol 14.4x
+MSTR 67.00 +7.3% vol 4.0x
+```
+**NEWS**
+
+```
+TGB: NO CLEAR CATALYST
+FCX: SOFT - Copper Stocks Rally as Trump Imposes Tariffs on Refined Copper Imports (MT Newswires, 0h ago)
+MSTR: HARD - Circle Internet vs. Strategy: Which Cryptoccurrency Business Has the Better Revenue Trend? (Motley Fool, 19h ago)
+```
+**SKEPTIC**
+
+```
+FCX: holding near the highs on SOFT news. BUY
+MSTR: holding near the highs on HARD news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "FCX", "action": "BUY", "entry": 57.09, "stop": 55.39, "target": 60.83, "reason": "SOFT news, volume 14.4x", "source": "https://finance.yahoo.com/markets/commodities/articles/copper-stocks-rally-trump-imposes-144045395.html"}, {"symbol": "MSTR", "action": "BUY", "entry": 67.0, "stop": 65.85, "target": 69.51, "reason": "HARD news, volume 4.0x", "source": "https://finance.yahoo.com/markets/crypto/articles/circle-internet-vs-strategy-cryptoccurrency-194200772.html"}]
+```
+Opened: MSTR
+Blocked by the code rules: FCX (already held)
+
 ## 2026-12-31 09:35 (rules)
 
 **SCANNER**
@@ -492,36 +523,6 @@ USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It 
 ```
 IONQ: fading, price in the lower half of today's range. WAIT
 USAR: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-
-## 2026-12-29 12:36 (rules)
-
-**SCANNER**
-
-```
-IONQ 32.52 +10.0% vol 4.0x
-USAR 7.08 +2.6% vol 3.3x
-RGTI 10.59 +3.5% vol 2.1x
-```
-**NEWS**
-
-```
-IONQ: SOFT - Why IonQ Stock Jumped Today (Motley Fool, 1h ago)
-USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 4h ago)
-RGTI: SOFT - IonQ Just Got an Invitation From the S&P and Shares Jumped 12%. Is It Too Late to Start Investing in Quantum Computing? (24/7 Wall St., 1h ago)
-```
-**SKEPTIC**
-
-```
-IONQ: fading, price in the lower half of today's range. WAIT
-USAR: fading, price in the lower half of today's range. WAIT
-RGTI: fading, price in the lower half of today's range. WAIT
 ```
 **DESK LEAD**
 

@@ -1,7 +1,7 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 459.7323100688256,
+ "cash_usd": 144.16125733047124,
  "open": [
   {
    "symbol": "FCX",
@@ -14,6 +14,18 @@
    "reason": "SOFT news, volume 13.1x",
    "source": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115422001.html",
    "opened_ts": 1798727748
+  },
+  {
+   "symbol": "MSTR",
+   "opened": "2026-12-31 10:05",
+   "entry_fill": 67.0284975,
+   "qty": 4.70565921922963,
+   "usd": 315.57105273835435,
+   "stop": 65.85,
+   "target": 69.51,
+   "reason": "HARD news, volume 4.0x",
+   "source": "https://finance.yahoo.com/markets/crypto/articles/circle-internet-vs-strategy-cryptoccurrency-194200772.html",
+   "opened_ts": 1798729555
   }
  ],
  "closed": [
@@ -1667,6 +1679,38 @@
    ],
    "closed": [],
    "rejected": []
+  },
+  {
+   "at": "2026-12-31 10:05",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "TGB 7.22 +24.7% vol 31.3x\nFCX 57.09 +14.1% vol 14.4x\nMSTR 67.00 +7.3% vol 4.0x"
+    ],
+    [
+     "NEWS",
+     "TGB: NO CLEAR CATALYST\nFCX: SOFT - Copper Stocks Rally as Trump Imposes Tariffs on Refined Copper Imports (MT Newswires, 0h ago)\nMSTR: HARD - Circle Internet vs. Strategy: Which Cryptoccurrency Business Has the Better Revenue Trend? (Motley Fool, 19h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "FCX: holding near the highs on SOFT news. BUY\nMSTR: holding near the highs on HARD news. BUY"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[{\"symbol\": \"FCX\", \"action\": \"BUY\", \"entry\": 57.09, \"stop\": 55.39, \"target\": 60.83, \"reason\": \"SOFT news, volume 14.4x\", \"source\": \"https://finance.yahoo.com/markets/commodities/articles/copper-stocks-rally-trump-imposes-144045395.html\"}, {\"symbol\": \"MSTR\", \"action\": \"BUY\", \"entry\": 67.0, \"stop\": 65.85, \"target\": 69.51, \"reason\": \"HARD news, volume 4.0x\", \"source\": \"https://finance.yahoo.com/markets/crypto/articles/circle-internet-vs-strategy-cryptoccurrency-194200772.html\"}]"
+    ]
+   ],
+   "opened": [
+    "MSTR"
+   ],
+   "closed": [],
+   "rejected": [
+    {
+     "symbol": "FCX",
+     "why": "already held"
+    }
+   ]
   }
  ],
  "history": [
@@ -1879,6 +1923,11 @@
    "at": "2026-12-31 09:35",
    "equity_usd": 775.0,
    "equity": 732.69
+  },
+  {
+   "at": "2026-12-31 10:05",
+   "equity_usd": 775.08,
+   "equity": 732.76
   }
  ],
  "deposits": [
