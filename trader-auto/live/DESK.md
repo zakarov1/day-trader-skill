@@ -2,6 +2,33 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-31 14:06 (rules)
+
+**SCANNER**
+
+```
+TGB 7.18 +24.0% vol 9.9x
+FCX 56.44 +12.8% vol 3.9x
+```
+**NEWS**
+
+```
+TGB: SOFT - Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners (TIKR, 3h ago)
+FCX: SOFT - Stock Market Midday, Dec. 31: Markets Slide as Headwinds Mount, Copper Stocks Gain (Motley Fool, 2h ago)
+```
+**SKEPTIC**
+
+```
+TGB: up 24% already, likely priced in. WAIT
+FCX: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+
 ## 2026-12-31 13:36 (rules)
 
 **SCANNER**
@@ -538,35 +565,4 @@ TRADES:
 [{"symbol": "S", "action": "BUY", "entry": 40.31, "stop": 39.1, "target": 42.97, "reason": "HARD news, volume 5.5x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.33, "stop": 13.9, "target": 15.28, "reason": "SOFT news, volume 4.7x", "source": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.05, "stop": 32.06, "target": 35.23, "reason": "HARD news, volume 4.4x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}]
 ```
 Blocked by the code rules: S (already held); BB (already held); IONQ (already held)
-
-## 2026-12-30 10:06 (rules)
-
-**SCANNER**
-
-```
-S 39.32 +7.5% vol 6.6x
-BB 14.10 +8.8% vol 5.9x
-IONQ 33.21 +3.6% vol 5.7x
-```
-**NEWS**
-
-```
-S: HARD - 4 cybersecurity stocks to buy in the sector’s new golden age (Investing.com, 2h ago)
-BB: SOFT - BlackBerry Eyes Canada’s Stock Market Crown After 2026 Wall Street Rally — Retail Bets On Nvidia-Powered AI At CES (Stocktwits, 9h ago)
-IONQ: SOFT - Stock Market Today, Dec. 29: IonQ Jumps on S&P MidCap 400 Inclusion (Motley Fool, 16h ago)
-```
-**SKEPTIC**
-
-```
-S: holding near the highs on HARD news. BUY
-BB: holding near the highs on SOFT news. BUY
-IONQ: holding near the highs on SOFT news. BUY
-```
-**DESK LEAD**
-
-```
-TRADES:
-[{"symbol": "S", "action": "BUY", "entry": 39.32, "stop": 38.14, "target": 41.92, "reason": "HARD news, volume 6.6x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.1, "stop": 13.67, "target": 15.03, "reason": "SOFT news, volume 5.9x", "source": "https://finance.yahoo.com/markets/stocks/articles/blackberry-eyes-canada-stock-market-060607441.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.21, "stop": 32.21, "target": 35.4, "reason": "SOFT news, volume 5.7x", "source": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-29-231213956.html"}]
-```
-Opened: S, BB, IONQ
 
