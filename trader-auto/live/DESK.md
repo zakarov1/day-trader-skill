@@ -2,6 +2,36 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-31 10:36 (rules)
+
+**SCANNER**
+
+```
+TGB 7.21 +24.5% vol 24.1x
+FCX 56.87 +13.7% vol 9.6x
+MSTR 66.05 +5.8% vol 2.7x
+```
+**NEWS**
+
+```
+TGB: NO CLEAR CATALYST
+FCX: SOFT - Copper Stocks Rally as Trump Imposes Tariffs on Refined Copper Imports (MT Newswires, 1h ago)
+MSTR: HARD - Circle Internet vs. Strategy: Which Cryptoccurrency Business Has the Better Revenue Trend? (Motley Fool, 20h ago)
+```
+**SKEPTIC**
+
+```
+FCX: holding near the highs on SOFT news. BUY
+MSTR: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "FCX", "action": "BUY", "entry": 56.87, "stop": 55.39, "target": 60.13, "reason": "SOFT news, volume 9.6x", "source": "https://finance.yahoo.com/markets/commodities/articles/copper-stocks-rally-trump-imposes-144045395.html"}]
+```
+Blocked by the code rules: FCX (already held)
+
 ## 2026-12-31 10:05 (rules)
 
 **SCANNER**
@@ -484,33 +514,6 @@ TRADES:
 ```
 IONQ 31.72 +7.3% vol 3.3x
 USAR 7.12 +3.3% vol 2.8x
-```
-**NEWS**
-
-```
-IONQ: SOFT - Why IonQ Stock Jumped Today (Motley Fool, 2h ago)
-USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 5h ago)
-```
-**SKEPTIC**
-
-```
-IONQ: fading, price in the lower half of today's range. WAIT
-USAR: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-
-## 2026-12-29 13:05 (rules)
-
-**SCANNER**
-
-```
-IONQ 31.97 +8.1% vol 3.6x
-USAR 7.09 +2.8% vol 3.0x
 ```
 **NEWS**
 
