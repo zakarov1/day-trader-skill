@@ -2,6 +2,34 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-31 15:05 (rules)
+
+**SCANNER**
+
+```
+TGB 7.18 +23.9% vol 8.8x
+FCX 56.55 +13.0% vol 3.5x
+```
+**NEWS**
+
+```
+TGB: SOFT - Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners (TIKR, 4h ago)
+FCX: SOFT - Stock Market Midday, Dec. 31: Markets Slide as Headwinds Mount, Copper Stocks Gain (Motley Fool, 2h ago)
+```
+**SKEPTIC**
+
+```
+TGB: up 24% already, likely priced in. WAIT
+FCX: holding near the highs on SOFT news. BUY
+```
+**DESK LEAD**
+
+```
+TRADES:
+[{"symbol": "FCX", "action": "BUY", "entry": 56.55, "stop": 55.39, "target": 59.1, "reason": "SOFT news, volume 3.5x", "source": "https://finance.yahoo.com/markets/stocks/articles/stock-market-midday-dec-31-173925812.html"}]
+```
+Blocked by the code rules: FCX (already held)
+
 ## 2026-12-31 14:35 (rules)
 
 **SCANNER**
@@ -530,35 +558,4 @@ TRADES:
 [{"symbol": "S", "action": "BUY", "entry": 40.94, "stop": 39.71, "target": 43.65, "reason": "HARD news, volume 4.1x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.89, "stop": 32.87, "target": 36.13, "reason": "HARD news, volume 3.0x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.39, "stop": 13.96, "target": 15.34, "reason": "SOFT news, volume 2.9x", "source": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html"}]
 ```
 Blocked by the code rules: S (already held); IONQ (already held); BB (already held)
-
-## 2026-12-30 11:28 (rules)
-
-**SCANNER**
-
-```
-S 41.06 +12.2% vol 4.7x
-BB 14.56 +12.5% vol 3.5x
-IONQ 33.62 +4.9% vol 3.3x
-```
-**NEWS**
-
-```
-S: HARD - 4 cybersecurity stocks to buy in the sector’s new golden age (Investing.com, 4h ago)
-BB: SOFT - S&P/TSX Composite Index Higher in Mid-Morning Trade as Information Technology Shares Climb (MT Newswires, 1h ago)
-IONQ: HARD - ‘An Important Operational Milestone,’ Says Rigetti CEO Subodh Kulkarni. The Quantum Stock Has Lost 53% This Year Despite Delivering India’s Largest Quantum Computer (24/7 Wall St., 1h ago)
-```
-**SKEPTIC**
-
-```
-S: holding near the highs on HARD news. BUY
-BB: holding near the highs on SOFT news. BUY
-IONQ: holding near the highs on HARD news. BUY
-```
-**DESK LEAD**
-
-```
-TRADES:
-[{"symbol": "S", "action": "BUY", "entry": 41.06, "stop": 39.83, "target": 43.77, "reason": "HARD news, volume 4.7x", "source": "https://finance.yahoo.com/technology/articles/4-cybersecurity-stocks-buy-sector-125207861.html"}, {"symbol": "BB", "action": "BUY", "entry": 14.56, "stop": 14.13, "target": 15.53, "reason": "SOFT news, volume 3.5x", "source": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html"}, {"symbol": "IONQ", "action": "BUY", "entry": 33.62, "stop": 32.61, "target": 35.84, "reason": "HARD news, volume 3.3x", "source": "https://finance.yahoo.com/markets/stocks/articles/important-operational-milestone-says-rigetti-150431676.html"}]
-```
-Blocked by the code rules: S (already held); BB (already held); IONQ (already held)
 
