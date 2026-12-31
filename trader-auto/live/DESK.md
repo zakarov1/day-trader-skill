@@ -2,6 +2,37 @@
 
 Newest first. Paper money, not financial advice.
 
+## 2026-12-31 11:06 (rules)
+
+**SCANNER**
+
+```
+TGB 7.21 +24.5% vol 19.5x
+FCX 56.38 +12.7% vol 7.5x
+MSTR 65.25 +4.5% vol 2.2x
+```
+**NEWS**
+
+```
+TGB: SOFT - S&P/TSX Composite Index Flat in Choppy Mid-Morning Trade As Base Metal Shares Surge (MT Newswires, 0h ago)
+FCX: SOFT - Copper miners rally as Trump tariff surprise sends prices soaring (Proactive, 1h ago)
+MSTR: HARD - Circle Internet vs. Strategy: Which Cryptoccurrency Business Has the Better Revenue Trend? (Motley Fool, 20h ago)
+```
+**SKEPTIC**
+
+```
+TGB: up 25% already, likely priced in. WAIT
+FCX: fading, price in the lower half of today's range. WAIT
+MSTR: fading, price in the lower half of today's range. WAIT
+```
+**DESK LEAD**
+
+```
+TRADES:
+[]
+```
+Closed: MSTR stop -6.01
+
 ## 2026-12-31 10:36 (rules)
 
 **SCANNER**
@@ -499,33 +530,6 @@ IONQ: SOFT - S&P Adds IonQ Stock to MidCap 400, and Shares Jump 13% (GuruFocus.c
 
 ```
 IONQ: fading, price in the lower half of today's range. WAIT
-```
-**DESK LEAD**
-
-```
-TRADES:
-[]
-```
-
-## 2026-12-29 13:36 (rules)
-
-**SCANNER**
-
-```
-IONQ 31.72 +7.3% vol 3.3x
-USAR 7.12 +3.3% vol 2.8x
-```
-**NEWS**
-
-```
-IONQ: SOFT - Why IonQ Stock Jumped Today (Motley Fool, 2h ago)
-USAR: SOFT - Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price (24/7 Wall St., 5h ago)
-```
-**SKEPTIC**
-
-```
-IONQ: fading, price in the lower half of today's range. WAIT
-USAR: fading, price in the lower half of today's range. WAIT
 ```
 **DESK LEAD**
 

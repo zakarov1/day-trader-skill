@@ -1,7 +1,7 @@
 {
  "currency": "EUR",
  "start_amount": 750.0,
- "cash_usd": 144.16125733047124,
+ "cash_usd": 453.71912672407103,
  "open": [
   {
    "symbol": "FCX",
@@ -14,18 +14,6 @@
    "reason": "SOFT news, volume 13.1x",
    "source": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115422001.html",
    "opened_ts": 1798727748
-  },
-  {
-   "symbol": "MSTR",
-   "opened": "2026-12-31 10:05",
-   "entry_fill": 67.0284975,
-   "qty": 4.70565921922963,
-   "usd": 315.57105273835435,
-   "stop": 65.85,
-   "target": 69.51,
-   "reason": "HARD news, volume 4.0x",
-   "source": "https://finance.yahoo.com/markets/crypto/articles/circle-internet-vs-strategy-cryptoccurrency-194200772.html",
-   "opened_ts": 1798729555
   }
  ],
  "closed": [
@@ -317,6 +305,23 @@
    "pnl_usd": 3.7701836899325656,
    "r_multiple": 0.9603397780777939,
    "exit_reason": "end-of-day flatten"
+  },
+  {
+   "symbol": "MSTR",
+   "opened": "2026-12-31 10:05",
+   "entry_fill": 67.0284975,
+   "qty": 4.70565921922963,
+   "usd": 315.57105273835435,
+   "stop": 65.85,
+   "target": 69.51,
+   "reason": "HARD news, volume 4.0x",
+   "source": "https://finance.yahoo.com/markets/crypto/articles/circle-internet-vs-strategy-cryptoccurrency-194200772.html",
+   "opened_ts": 1798729555,
+   "closed": "2026-12-31 11:06",
+   "exit_fill": 65.817075,
+   "pnl_usd": -6.013183344754566,
+   "r_multiple": -1.0279381161181858,
+   "exit_reason": "stop"
   }
  ],
  "rounds": [
@@ -1741,6 +1746,37 @@
      "why": "already held"
     }
    ]
+  },
+  {
+   "at": "2026-12-31 11:06",
+   "mode": "rules",
+   "chat": [
+    [
+     "SCANNER",
+     "TGB 7.21 +24.5% vol 19.5x\nFCX 56.38 +12.7% vol 7.5x\nMSTR 65.25 +4.5% vol 2.2x"
+    ],
+    [
+     "NEWS",
+     "TGB: SOFT - S&P/TSX Composite Index Flat in Choppy Mid-Morning Trade As Base Metal Shares Surge (MT Newswires, 0h ago)\nFCX: SOFT - Copper miners rally as Trump tariff surprise sends prices soaring (Proactive, 1h ago)\nMSTR: HARD - Circle Internet vs. Strategy: Which Cryptoccurrency Business Has the Better Revenue Trend? (Motley Fool, 20h ago)"
+    ],
+    [
+     "SKEPTIC",
+     "TGB: up 25% already, likely priced in. WAIT\nFCX: fading, price in the lower half of today's range. WAIT\nMSTR: fading, price in the lower half of today's range. WAIT"
+    ],
+    [
+     "DESK LEAD",
+     "TRADES:\n[]"
+    ]
+   ],
+   "opened": [],
+   "closed": [
+    [
+     "MSTR",
+     "stop",
+     -6.01
+    ]
+   ],
+   "rejected": []
   }
  ],
  "history": [
@@ -1963,6 +1999,11 @@
    "at": "2026-12-31 10:36",
    "equity_usd": 769.39,
    "equity": 727.39
+  },
+  {
+   "at": "2026-12-31 11:06",
+   "equity_usd": 765.48,
+   "equity": 723.68
   }
  ],
  "deposits": [
