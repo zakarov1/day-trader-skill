@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" font-family="Helvetica,Arial,sans-serif" font-size="12">
 <rect width="100%" height="100%" fill="#000000"/>
-<text x="70" y="24" font-size="16" font-weight="bold" fill="#ffffff">Bitcoin demo: €2,994.07 (-0.20%)</text>
+<text x="70" y="24" font-size="16" font-weight="bold" fill="#ffffff">Bitcoin demo: €2,996.04 (-0.13%)</text>
 <line x1="70" x2="800" y1="40.0" y2="40.0" stroke="#222222"/>
 <text x="6" y="44.0" fill="#aaaaaa">€3,022</text>
 <line x1="70" x2="800" y1="95.0" y2="95.0" stroke="#222222"/>
@@ -11,10 +11,10 @@
 <text x="6" y="209.0" fill="#aaaaaa">€2,999</text>
 <line x1="70" x2="800" y1="260.0" y2="260.0" stroke="#222222"/>
 <text x="6" y="264.0" fill="#aaaaaa">€2,992</text>
-<polyline fill="none" stroke="#8a8a8a" stroke-dasharray="5 4" stroke-width="1.5" points="70.0,198.8 174.3,143.4 278.6,108.2 382.9,117.7 487.1,58.3 591.4,96.1 695.7,135.8 800.0,181.9"/>
+<polyline fill="none" stroke="#8a8a8a" stroke-dasharray="5 4" stroke-width="1.5" points="70.0,198.8 161.2,143.4 252.5,108.2 343.8,117.7 435.0,58.3 526.2,96.1 617.5,135.8 708.8,181.9 800.0,139.0"/>
 <text x="800" y="24" fill="#8a8a8a" text-anchor="end">dashed: just holding bitcoin</text>
-<polyline fill="none" stroke="#ff5c5c" stroke-width="2.5" points="70.0,198.8 174.3,198.8 278.6,198.8 382.9,198.8 487.1,198.8 591.4,213.2 695.7,226.4 800.0,241.7"/>
-<circle cx="800.0" cy="241.7" r="4" fill="#ff5c5c"/>
+<polyline fill="none" stroke="#ff5c5c" stroke-width="2.5" points="70.0,198.8 161.2,198.8 252.5,198.8 343.8,198.8 435.0,198.8 526.2,213.2 617.5,226.4 708.8,241.7 800.0,227.4"/>
+<circle cx="800.0" cy="227.4" r="4" fill="#ff5c5c"/>
 <text x="70" y="286" fill="#888888">01 Jan 15:37 UTC</text>
-<text x="800" y="286" fill="#888888" text-anchor="end">01 Jan 19:00 UTC</text>
+<text x="800" y="286" fill="#888888" text-anchor="end">01 Jan 19:30 UTC</text>
 </svg>
