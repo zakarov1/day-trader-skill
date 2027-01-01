@@ -1,0 +1,52 @@
+name: btc
+
+# The separate bitcoin demo (paper money): one round every 30 minutes, day and
+# night, weekends included. Each job loops for ~5h45m; the hourly schedule keeps one
+# job queued behind it, so a dropped schedule doesn't stop it. Results:
+# trader-auto/live/btc/BTC.md
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/btc.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: btc
+  cancel-in-progress: false
+
+jobs:
+  rounds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: A round every 30 minutes
+        run: |
+          git config user.name "trader-auto"
+          git config user.email "trader-auto@users.noreply.github.com"
+          cfg=trader-auto/config.json; [ -f "$cfg" ] || cfg=trader-auto/config.example.json
+          end=$((SECONDS + 345*60))
+          while :; do
+            git pull -q --rebase origin main || true
+            python3 trader-auto/auto.py btc --config "$cfg" || echo "round failed"
+            git add trader-auto/live/btc
+            if ! git diff --cached --quiet; then
+              git commit -q -m "bitcoin demo $(date -u +%Y-%m-%dT%H:%MZ)"
+              for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+            fi
+            # next round at the next :00 or :30
+            now=$(date -u +%s); next=$(( (now / 1800 + 1) * 1800 ))
+            [ $((SECONDS + next - now)) -ge $end ] && break
+            sleep $((next - now))
+          done

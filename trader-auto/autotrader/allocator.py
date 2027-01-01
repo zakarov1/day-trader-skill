@@ -22,7 +22,8 @@ from .backtest import trailing_sharpe
 
 DEFAULTS = {"every": 5, "top_k": 4, "cap": 0.40, "min_score": 0.25, "short": 126,
             "long": 252, "probation": 0.05, "probation_days": 63, "realloc_cost": 0.0010,
-            "exclude": ["benchmark_spy"], "target_gross": None, "max_scale": 1.5}
+            "exclude": ["benchmark_spy", "bitcoin_hold", "bitcoin_trend"], "fixed": {},
+            "target_gross": None, "max_scale": 1.5}
 
 
 def scale_factor(gross, cfg):
@@ -49,16 +50,22 @@ def allocate(returns, t, cfg=None, forward_only=()):
     cfg = dict(DEFAULTS, **(cfg or {}))
     sc = scores(returns, t, cfg)
     alloc = {}
+    # fixed sleeves (e.g. {"bitcoin_trend": 0.15}) always get their share, whatever
+    # their score; the rest is shared out as usual
+    for name, w in (cfg.get("fixed") or {}).items():
+        if name in returns and w > 0:
+            alloc[name] = float(w)
     for name in forward_only:
         r = returns.get(name, [])
         live_days = sum(1 for x in r[:t + 1] if x != 0.0)
-        if live_days < cfg["probation_days"] and name not in cfg["exclude"]:
+        if (live_days < cfg["probation_days"] and name not in cfg["exclude"]
+                and name not in alloc):
             alloc[name] = cfg["probation"]
     pool = sorted(((s, n) for n, s in sc.items()
                    if s is not None and s > cfg["min_score"] and n not in alloc
                    and n not in cfg["exclude"]), reverse=True)[:cfg["top_k"]]
     room = 1.0 - sum(alloc.values())
-    tot = sum(s for s, _ in pool)
+    tot = sum(s for s, _ in pool) or 1.0
     for s, n in pool:
         alloc[n] = min(cfg["cap"], room * s / tot)
     return alloc, sc

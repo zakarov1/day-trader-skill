@@ -9,6 +9,7 @@
                                         # market hours, the long-term rebalance once a day
     python3 auto.py mark                # price the account now, redraw LIVE.md
     python3 auto.py feed --out F        # live value now + holdings as JSON for the watch page
+    python3 auto.py btc                 # one round of the separate bitcoin demo (24/7)
     python3 auto.py status              # the latest results
     python3 auto.py resume              # turn the drawdown kill switch back off
 
@@ -221,6 +222,31 @@ def cmd_feed(cfg, args):
     return 0
 
 
+def cmd_btc(cfg, args):
+    """One round of the bitcoin demo + its report (live/btc/)."""
+    from autotrader import btc
+    out = os.path.join(cfg["results_dir"], "btc")
+    bcfg = cfg.get("bitcoin") or {}
+    acct = btc.BtcAccount(os.path.join(out, "account.json"),
+                          float(bcfg.get("start_amount", 3000)), cfg["paper"]["currency"])
+    now = _now_utc(args) or dt.datetime.utcnow()
+    fx = live.quotes([engine.FX_EURUSD]).get(engine.FX_EURUSD)
+    rec = btc.run_round(acct, now, fx=fx)
+    acct.save()
+    bt = None
+    try:
+        d, c, _ = btc.daily_closes(rng="max")
+        bt = btc.backtest(d, c)
+    except (net.NetError, ValueError) as exc:
+        print("btc backtest skipped: %s" % exc, file=sys.stderr)
+    btc.write_report(out, acct, bt)
+    print("btc %s: price %.0f, trend %.0f%%, news %s, target %.0f%%, %s, equity %.2f%s" % (
+        rec["at"], rec["price"], 100 * rec["trend"], rec["news"], 100 * rec["target"],
+        "traded" if rec["traded"] else "no trade", rec["equity"],
+        " (%s)" % rec["note"] if rec["note"] else ""))
+    return 0
+
+
 def cmd_status(cfg, args):
     p = os.path.join(cfg["results_dir"], "REPORT.md")
     if not os.path.isfile(p):
@@ -245,7 +271,7 @@ def cmd_resume(cfg, args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", choices=["backtest", "run", "desk", "tick", "mark", "feed",
-                                       "status", "resume"])
+                                       "btc", "status", "resume"])
     ap.add_argument("--config", default=os.path.join(HERE, "config.json"))
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -257,7 +283,7 @@ def main(argv=None):
     cfg = engine.load_config(args.config)
     try:
         return {"backtest": cmd_backtest, "run": cmd_run, "desk": cmd_desk, "tick": cmd_tick,
-                "mark": cmd_mark, "feed": cmd_feed, "status": cmd_status, "resume": cmd_resume}[args.cmd](cfg, args)
+                "mark": cmd_mark, "feed": cmd_feed, "btc": cmd_btc, "status": cmd_status, "resume": cmd_resume}[args.cmd](cfg, args)
     except net.NetError as exc:
         print("trader-auto: %s" % exc, file=sys.stderr)
         return 2
