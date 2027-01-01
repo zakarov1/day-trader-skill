@@ -122,7 +122,7 @@ def strat_eq(rets):
 
 def stats(rets, periods=365):
     if len(rets) < 2:
-        return {"cagr": 0.0, "vol": 0.0, "max_dd": 0.0, "total": 0.0}
+        return {"cagr": 0.0, "vol": 0.0, "max_dd": 0.0, "total": 0.0, "last_1y": 0.0}
     e, peak, mdd = 1.0, 1.0, 0.0
     for r in rets:
         e *= 1 + r
@@ -367,7 +367,7 @@ def write_report(out_dir, acct, bt=None):
     L += ["", "Latest headlines checked:", ""]
     for n in (s.get("news_seen") or [])[:6]:
         L.append("- %s (%s, %.0fh ago)" % (n["title"], n["publisher"], n["age_h"]))
-    if bt:
+    if bt and len(bt["strategy"]) > 30:
         a, b = stats(bt["strategy"]), stats(bt["hold"])
         L += ["", "## Backtest since %s (daily closes; trend + 25%% stop, fees included; "
               "the news rule is NOT in it)" % bt["dates"][0], "",
