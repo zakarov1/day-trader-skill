@@ -1,13 +1,13 @@
 {
- "at": "2027-01-01 17:30 UTC",
- "equity": 3000.0,
+ "at": "2027-01-01 18:00 UTC",
+ "equity": 2998.0,
  "start": 3000.0,
- "pnl": 0.0,
- "pnl_pct": 0.0,
- "hold_value": 3019.4,
- "btc_share": 0.0,
- "price": 49230.81,
- "trades": 0,
+ "pnl": -2.0,
+ "pnl_pct": -0.07,
+ "hold_value": 3014.19,
+ "btc_share": 0.333,
+ "price": 49145.79,
+ "trades": 1,
  "last_news": "none",
  "last_headline": null
 }
