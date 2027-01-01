@@ -2,7 +2,7 @@
   "broker": "paper",
   "paper": {"start_amount": 2250, "currency": "EUR"},
   "desk": {"enabled": true, "start_amount": 750},
-  "bitcoin": {"start_amount": 3000},
+  "bitcoin": {"start_amount": 3000, "manual_buy": 1000},
   "alpaca": {"live": false},
   "history_start": "2017-01-01",
   "report_start": "2019-01-01",

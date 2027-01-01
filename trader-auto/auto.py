@@ -231,7 +231,7 @@ def cmd_btc(cfg, args):
                           float(bcfg.get("start_amount", 3000)), cfg["paper"]["currency"])
     now = _now_utc(args) or dt.datetime.utcnow()
     fx = live.quotes([engine.FX_EURUSD]).get(engine.FX_EURUSD)
-    rec = btc.run_round(acct, now, fx=fx)
+    rec = btc.run_round(acct, now, fx=fx, manual_buy=float(bcfg.get("manual_buy", 0)))
     acct.save()
     bt = None
     try:
