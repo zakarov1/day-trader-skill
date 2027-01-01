@@ -65,6 +65,11 @@
    1798831800,
    2996.04,
    49049.08
+  ],
+  [
+   1798833601,
+   2995.74,
+   49034.73
   ]
  ],
  "rounds": [
@@ -184,79 +189,92 @@
    "equity": 2996.04,
    "note": "",
    "traded": false
+  },
+  {
+   "at": "2027-01-01 20:00 UTC",
+   "price": 49034.73,
+   "fx": 1.0551863,
+   "trend": 0.0,
+   "news": "none",
+   "headline": null,
+   "target": 0.0,
+   "held_after": 0.332,
+   "equity": 2995.74,
+   "note": "",
+   "traded": false
   }
  ],
  "news_seen": [
   {
    "title": "Strategy's Real Risk: Even 1.5x Bitcoin Swings Since 2024",
    "publisher": "Trefis",
-   "age_h": 27.0,
+   "age_h": 27.5,
    "link": "https://finance.yahoo.com/markets/crypto/articles/strategys-real-risk-even-1-163004836.html"
   },
   {
    "title": "BC-Most Active Stocks",
    "publisher": "Associated Press",
-   "age_h": 28.0,
+   "age_h": 28.5,
    "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153016253.html"
   },
   {
    "title": "The Zacks Analyst Blog Highlights IBIT, FBTC,BTC and MSBT",
    "publisher": "Zacks",
-   "age_h": 36.9,
+   "age_h": 37.4,
    "link": "https://finance.yahoo.com/markets/crypto/articles/zacks-analyst-blog-highlights-ibit-063700608.html"
   },
   {
    "title": "Bitcoin ETFs to Buy on the Dip as 2027 Price Forecasts Stretch to $150,000",
    "publisher": "Zacks",
-   "age_h": 52.9,
+   "age_h": 53.4,
    "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-etfs-buy-dip-2027-143600088.html"
   },
   {
    "title": "BlackRock Canada Announces Final December Cash Distributions for iShares ETFs",
    "publisher": "CanadianMarkets.news",
-   "age_h": 62.2,
+   "age_h": 62.7,
    "link": "https://finance.yahoo.com/markets/stocks/articles/blackrock-canada-announces-final-december-051506424.html"
   },
   {
    "title": "The World\u2019s Biggest Bitcoin ETF Has Given Up All Its Gains. Is It Time to Buy, or Is the Quantum Risk Too Great?",
    "publisher": "Motley Fool",
-   "age_h": 71.2,
+   "age_h": 71.7,
    "link": "https://finance.yahoo.com/markets/crypto/articles/world-biggest-bitcoin-etf-given-202002370.html"
   },
   {
    "title": "$100,000 In Bitcoin Fund GBTC Costs $1,250 A Year Extra. Leaving May Now Be Free Of Tax",
    "publisher": "Trefis",
-   "age_h": 79.4,
+   "age_h": 79.9,
    "link": "https://finance.yahoo.com/markets/crypto/articles/100-000-bitcoin-fund-gbtc-120541191.html"
   },
   {
    "title": "Crypto Market Today, Dec. 28: Bitcoin and Ethereum Slide as U.S. Strikes on Cuba Heighten Geopolitical Tensions Further",
    "publisher": "Motley Fool",
-   "age_h": 92.7,
+   "age_h": 93.2,
    "link": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-28-224638137.html"
   },
   {
    "title": "Short Sellers Target ASST, MSTR, IBIT \u2013 But Bitcoin\u2019s Rebound In December Has Complicated The Trade",
    "publisher": "Stocktwits",
-   "age_h": 110.8,
+   "age_h": 111.3,
    "link": "https://finance.yahoo.com/markets/stocks/articles/short-sellers-target-asst-mstr-044118341.html"
   },
   {
    "title": "Crypto Market Today, Dec. 27: Bitcoin Holds Near $50,000 as Crypto Markets Search for Direction Ahead of 2027",
    "publisher": "Motley Fool",
-   "age_h": 117.4,
+   "age_h": 117.9,
    "link": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-27-220744971.html"
   },
   {
    "title": "Crypto Market Today, Dec. 26: Crypto Markets Show Signs of Life as Bitcoin Holds Near $50,000 Heading Into 2027",
    "publisher": "Motley Fool",
-   "age_h": 141.2,
+   "age_h": 141.7,
    "link": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-26-221603448.html"
   },
   {
    "title": "How Reliable Is Bitcoin Options Max Pain for Predicting BTC\u2019s Price?",
    "publisher": "24/7 Wall St.",
-   "age_h": 147.4,
+   "age_h": 147.9,
    "link": "https://finance.yahoo.com/markets/options/articles/reliable-bitcoin-options-max-pain-160343751.html"
   }
  ],

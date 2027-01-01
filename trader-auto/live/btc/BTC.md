@@ -2,15 +2,15 @@
 
 Paper money, separate from the stock demo. Trades only bitcoin, every 30 minutes, day and night, weekends included. No borrowing: at most 100% in bitcoin.
 
-**€2,996.04** at 2027-01-01 19:30 UTC (started with €3,000.00 on 2027-01-01 15:37 UTC: **-0.13%**, -€3.96).
-Just holding bitcoin from the same moment: **€3,008.26** (+0.28%).
+**€2,995.74** at 2027-01-01 20:00 UTC (started with €3,000.00 on 2027-01-01 15:37 UTC: **-0.14%**, -€4.26).
+Just holding bitcoin from the same moment: **€3,007.38** (+0.25%).
 
-Now: 33% in bitcoin at $49,049. Trend says 0%, news: none.
+Now: 33% in bitcoin at $49,035. Trend says 0%, news: none.
 
 
 ## Manual buy (your choice, outside the rule)
 
-Bought 0.021428 BTC at $49,146 on 2027-01-01 18:00 UTC for €1,000.00 (fee €2.00). Worth €996.04 now: **-0.40%**. Held apart until the trend turns fully up or the 25% stop hits.
+Bought 0.021428 BTC at $49,146 on 2027-01-01 18:00 UTC for €1,000.00 (fee €2.00). Worth €995.74 now: **-0.43%**. Held apart until the trend turns fully up or the 25% stop hits.
 
 ![bitcoin demo](btc.svg)
 
@@ -26,12 +26,12 @@ Bought 0.021428 BTC at $49,146 on 2027-01-01 18:00 UTC for €1,000.00 (fee €2
 
 Latest headlines checked:
 
-- Strategy's Real Risk: Even 1.5x Bitcoin Swings Since 2024 (Trefis, 27h ago)
+- Strategy's Real Risk: Even 1.5x Bitcoin Swings Since 2024 (Trefis, 28h ago)
 - BC-Most Active Stocks (Associated Press, 28h ago)
 - The Zacks Analyst Blog Highlights IBIT, FBTC,BTC and MSBT (Zacks, 37h ago)
 - Bitcoin ETFs to Buy on the Dip as 2027 Price Forecasts Stretch to $150,000 (Zacks, 53h ago)
-- BlackRock Canada Announces Final December Cash Distributions for iShares ETFs (CanadianMarkets.news, 62h ago)
-- The World’s Biggest Bitcoin ETF Has Given Up All Its Gains. Is It Time to Buy, or Is the Quantum Risk Too Great? (Motley Fool, 71h ago)
+- BlackRock Canada Announces Final December Cash Distributions for iShares ETFs (CanadianMarkets.news, 63h ago)
+- The World’s Biggest Bitcoin ETF Has Given Up All Its Gains. Is It Time to Buy, or Is the Quantum Risk Too Great? (Motley Fool, 72h ago)
 
 ## Backtest since 2019-01-02 (daily closes; trend + 25% stop, fees included; the news rule is NOT in it)
 
