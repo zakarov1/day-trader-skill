@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" font-family="Helvetica,Arial,sans-serif" font-size="12">
 <rect width="100%" height="100%" fill="#000000"/>
-<text x="70" y="24" font-size="16" font-weight="bold" fill="#ffffff">Bitcoin demo: €2,991.01 (-0.30%)</text>
+<text x="70" y="24" font-size="16" font-weight="bold" fill="#ffffff">Bitcoin demo: €2,990.74 (-0.31%)</text>
 <line x1="70" x2="800" y1="40.0" y2="40.0" stroke="#222222"/>
 <text x="6" y="44.0" fill="#aaaaaa">€3,022</text>
 <line x1="70" x2="800" y1="95.0" y2="95.0" stroke="#222222"/>
@@ -8,12 +8,12 @@
 <line x1="70" x2="800" y1="150.0" y2="150.0" stroke="#222222"/>
 <text x="6" y="154.0" fill="#aaaaaa">€3,005</text>
 <line x1="70" x2="800" y1="205.0" y2="205.0" stroke="#222222"/>
-<text x="6" y="209.0" fill="#aaaaaa">€2,997</text>
+<text x="6" y="209.0" fill="#aaaaaa">€2,996</text>
 <line x1="70" x2="800" y1="260.0" y2="260.0" stroke="#222222"/>
 <text x="6" y="264.0" fill="#aaaaaa">€2,988</text>
-<polyline fill="none" stroke="#8a8a8a" stroke-dasharray="5 4" stroke-width="1.5" points="70.0,183.6 136.4,134.2 202.7,102.9 269.1,111.3 335.5,58.3 401.8,92.0 468.2,127.4 534.5,168.6 600.9,130.3 667.3,136.0 733.6,212.2 800.0,228.4"/>
+<polyline fill="none" stroke="#8a8a8a" stroke-dasharray="5 4" stroke-width="1.5" points="70.0,182.4 130.8,133.5 191.7,102.4 252.5,110.8 313.3,58.3 374.2,91.7 435.0,126.8 495.8,167.5 556.7,129.6 617.5,135.3 678.3,210.7 739.2,226.8 800.0,231.8"/>
 <text x="800" y="24" fill="#8a8a8a" text-anchor="end">dashed: just holding bitcoin</text>
-<polyline fill="none" stroke="#ff5c5c" stroke-width="2.5" points="70.0,183.6 136.4,183.6 202.7,183.6 269.1,183.6 335.5,183.6 401.8,196.5 468.2,208.3 534.5,221.9 600.9,209.2 667.3,211.1 733.6,236.3 800.0,241.7"/>
+<polyline fill="none" stroke="#ff5c5c" stroke-width="2.5" points="70.0,182.4 130.8,182.4 191.7,182.4 252.5,182.4 313.3,182.4 374.2,195.2 435.0,206.9 495.8,220.4 556.7,207.8 617.5,209.7 678.3,234.6 739.2,239.9 800.0,241.7"/>
 <circle cx="800.0" cy="241.7" r="4" fill="#ff5c5c"/>
 <text x="70" y="286" fill="#888888">01 Jan 15:37 UTC</text>
 <text x="800" y="286" fill="#888888" text-anchor="end">01 Jan 21:00 UTC</text>

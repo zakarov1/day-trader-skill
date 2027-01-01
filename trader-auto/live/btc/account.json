@@ -80,6 +80,11 @@
    1798837200,
    2991.01,
    48801.34
+  ],
+  [
+   1798837212,
+   2990.74,
+   48788.51
   ]
  ],
  "rounds": [
@@ -238,6 +243,19 @@
    "equity": 2991.01,
    "note": "",
    "traded": false
+  },
+  {
+   "at": "2027-01-01 21:00 UTC",
+   "price": 48788.51,
+   "fx": 1.0551863,
+   "trend": 0.0,
+   "news": "none",
+   "headline": null,
+   "target": 0.0,
+   "held_after": 0.331,
+   "equity": 2990.74,
+   "note": "",
+   "traded": false
   }
  ],
  "news_seen": [
@@ -268,7 +286,7 @@
   {
    "title": "BlackRock Canada Announces Final December Cash Distributions for iShares ETFs",
    "publisher": "CanadianMarkets.news",
-   "age_h": 63.7,
+   "age_h": 63.8,
    "link": "https://finance.yahoo.com/markets/stocks/articles/blackrock-canada-announces-final-december-051506424.html"
   },
   {
