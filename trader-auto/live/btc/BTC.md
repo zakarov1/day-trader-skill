@@ -2,10 +2,10 @@
 
 Paper money, separate from the stock demo. Trades only bitcoin, every 30 minutes, day and night, weekends included. No borrowing: at most 100% in bitcoin.
 
-**€3,000.00** at 2027-01-01 16:00 UTC (started with €3,000.00 on 2027-01-01 15:37 UTC: **+0.00%**, +€0.00).
-Just holding bitcoin from the same moment: **€3,007.65** (+0.26%).
+**€3,000.00** at 2027-01-01 16:30 UTC (started with €3,000.00 on 2027-01-01 15:37 UTC: **+0.00%**, +€0.00).
+Just holding bitcoin from the same moment: **€3,012.51** (+0.42%).
 
-Now: 0% in bitcoin at $49,039. Trend says 0%, news: none.
+Now: 0% in bitcoin at $49,118. Trend says 0%, news: none.
 
 
 ![bitcoin demo](btc.svg)
@@ -23,9 +23,9 @@ Now: 0% in bitcoin at $49,039. Trend says 0%, news: none.
 Latest headlines checked:
 
 - Strategy's Real Risk: Even 1.5x Bitcoin Swings Since 2024 (Trefis, 24h ago)
-- BC-Most Active Stocks (Associated Press, 24h ago)
-- The Zacks Analyst Blog Highlights IBIT, FBTC,BTC and MSBT (Zacks, 33h ago)
-- Bitcoin ETFs to Buy on the Dip as 2027 Price Forecasts Stretch to $150,000 (Zacks, 49h ago)
+- BC-Most Active Stocks (Associated Press, 25h ago)
+- The Zacks Analyst Blog Highlights IBIT, FBTC,BTC and MSBT (Zacks, 34h ago)
+- Bitcoin ETFs to Buy on the Dip as 2027 Price Forecasts Stretch to $150,000 (Zacks, 50h ago)
 - BlackRock Canada Announces Final December Cash Distributions for iShares ETFs (CanadianMarkets.news, 59h ago)
 - The World’s Biggest Bitcoin ETF Has Given Up All Its Gains. Is It Time to Buy, or Is the Quantum Risk Too Great? (Motley Fool, 68h ago)
 
@@ -34,6 +34,6 @@ Latest headlines checked:
 | | per year | total | worst drop | swings (vol) | last 12 months |
 |---|---:|---:|---:|---:|---:|
 | this bot | +30.5% | +742% | -58.6% | 39% | -7.4% |
-| just holding bitcoin | +37.4% | +1176% | -76.6% | 61% | -44.7% |
+| just holding bitcoin | +37.5% | +1178% | -76.6% | 61% | -44.6% |
 
 Rules: trend from the 20/50/200-day averages; bad news halves the position, good news adds 25 points only in an uptrend; 25% below the peak it sells everything and waits for the trend to turn up again. Not financial advice.
