@@ -668,6 +668,30 @@ class EndToEnd(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_bitcoin_manual_buy_is_kept_apart(self):
+        from autotrader import btc
+        closes = [60000.0] * 250 + [40000.0] * 20          # downtrend: rule says 0%
+        base = dt.date(2026, 4, 1)
+        ts = [int((dt.datetime.combine(base + dt.timedelta(days=i), dt.time()) -
+                   dt.datetime(1970, 1, 1)).total_seconds()) for i in range(len(closes))]
+
+        def get(url, **kw):
+            return {"chart": {"result": [{"timestamp": ts, "meta": {"regularMarketPrice": 40000},
+                                          "indicators": {"quote": [{"close": closes}]}}]}}
+        tmp = tempfile.mkdtemp()
+        try:
+            acct = btc.BtcAccount(os.path.join(tmp, "a.json"), 3000, "EUR")
+            now = dt.datetime.combine(base + dt.timedelta(days=len(closes)), dt.time(18))
+            btc.run_round(acct, now, get=get, news_items=[], fx=1.0, manual_buy=1000)
+            q = acct.s["btc"]
+            self.assertAlmostEqual(q * 40000, 1000 * (1 - btc.cost_of("BTC-USD") / 2), places=2)
+            btc.run_round(acct, now + dt.timedelta(minutes=30), get=get, news_items=[], fx=1.0,
+                          manual_buy=1000)
+            self.assertEqual(acct.s["btc"], q)                # not sold, not bought twice
+            self.assertEqual(len(acct.s["trades"]), 1)
+        finally:
+            shutil.rmtree(tmp)
+
     def test_ny_clock(self):
         self.assertEqual(engine.ny_now(dt.datetime(2026, 7, 1, 14, 0)).hour, 10)
         self.assertEqual(engine.ny_now(dt.datetime(2026, 12, 1, 14, 0)).hour, 9)

@@ -204,7 +204,8 @@ class BtcAccount:
         return (self.s["cash_usd"] + self.s["btc"] * px) / self.rate(fx)
 
 
-def run_round(acct, now_utc, get=net.get_json, news_items=None, fx=None, rules=RULES):
+def run_round(acct, now_utc, get=net.get_json, news_items=None, fx=None, rules=RULES,
+              manual_buy=0.0):
     """One round. Returns the round record (also stored in the account)."""
     dates, closes, px = daily_closes(get, "2y")
     fx = fx or (acct.s["rounds"][-1]["fx"] if acct.s["rounds"] else 1.08)
@@ -213,6 +214,25 @@ def run_round(acct, now_utc, get=net.get_json, news_items=None, fx=None, rules=R
     if s["cash_usd"] is None:
         s["cash_usd"] = s["start_amount"] * acct.rate(fx)
         s["created"], s["fx_at_start"], s["btc_at_start"] = when, fx, px
+    # a one-off manual buy (the owner's choice): bought once at the live price with
+    # fees, kept apart from the rule until the trend turns fully up or the stop hits
+    note = ""
+    if manual_buy and not s.get("manual_done"):
+        usd = min(manual_buy * acct.rate(fx), s["cash_usd"])
+        fee = usd * cost_of(SYM) / 2
+        qty = (usd - fee) / px
+        s["cash_usd"] -= usd
+        s["btc"] += qty
+        s["manual_btc"] = qty
+        s["manual_done"] = True
+        s["manual"] = {"at": when, "price": round(px, 2), "qty": round(qty, 8),
+                       "paid": round(usd / acct.rate(fx), 2), "fee": round(fee / acct.rate(fx), 2)}
+        s["trades"].append({"at": when, "side": "buy", "qty": round(qty, 8), "price": round(px, 2),
+                            "value": round(usd / acct.rate(fx), 2), "target": None,
+                            "why": "manual buy (owner's choice)"})
+        note = "manual buy of %s%.0f done" % ("\u20ac" if s["currency"] == "EUR" else "$",
+                                              manual_buy)
+    man = s.get("manual_btc") or 0.0
     eq = acct.equity(px, fx)
     s["peak"] = max(s["peak"] or eq, eq)
 
@@ -222,7 +242,9 @@ def run_round(acct, now_utc, get=net.get_json, news_items=None, fx=None, rules=R
     items = news_items if news_items is not None else headlines(now_utc, get)
     sig, head = news_signal(items, rules)
     target = apply_news(base, sig, rules)
-    note = ""
+    if man and base == 1.0:
+        s["manual_btc"] = man = 0.0          # trend fully up: the rule takes it over
+        note = (note + "; " if note else "") + "trend up: manual buy handed to the rule"
     if s["stopped"]:
         s50 = sma(closes, 50, i)
         s["was_below"] = s["was_below"] or (s50 is not None and px < s50)
@@ -234,13 +256,16 @@ def run_round(acct, now_utc, get=net.get_json, news_items=None, fx=None, rules=R
     elif eq < s["peak"] * (1 - rules["stop"]):
         target, note = 0.0, "safety stop: 25% below the peak, sold everything"
         s["stopped"], s["was_below"] = True, False
+        s["manual_btc"] = man = 0.0          # the stop sells the manual buy too
 
-    held = s["btc"] * px / (s["cash_usd"] + s["btc"] * px)
+    # the rule runs on the account minus the manual buy
+    rule_btc = s["btc"] - man
+    tot_usd = s["cash_usd"] + rule_btc * px
+    held = rule_btc * px / tot_usd if tot_usd > 0 else 0.0
     trade = None
     if abs(target - held) > rules["band"] or (target == 0.0 and held > 1e-6):
-        tot_usd = s["cash_usd"] + s["btc"] * px
         want = target * tot_usd
-        delta = want - s["btc"] * px
+        delta = want - rule_btc * px
         fee = abs(delta) * cost_of(SYM) / 2
         if delta > 0:
             qty = (delta - fee) / px
@@ -349,7 +374,18 @@ def write_report(out_dir, acct, bt=None):
         100 * r["held_after"], "{:,.0f}".format(px), 100 * r["trend"], r["news"],
         (" (\"%s\", %s, %.0fh ago)" % (r["headline"]["title"], r["headline"]["publisher"],
                                         r["headline"]["age_h"])) if r.get("headline") else ""),
-          "" if not r["note"] else "\n**%s**" % r["note"], "", "![bitcoin demo](btc.svg)", "",
+          "" if not r["note"] else "\n**%s**" % r["note"], ""]
+    m = s.get("manual")
+    if m:
+        now_v = m["qty"] * px / acct.rate(fx)
+        L += ["## Manual buy (your choice, outside the rule)", "",
+              "Bought %.6f BTC at $%s on %s for %s (fee %s). Worth %s now: **%+.2f%%**. %s" % (
+                  m["qty"], "{:,.0f}".format(m["price"]), m["at"], e(m["paid"]), e(m["fee"]),
+                  e(now_v), 100 * (now_v / m["paid"] - 1),
+                  "Held apart until the trend turns fully up or the 25% stop hits."
+                  if s.get("manual_btc") else "Now part of the rule's position (or sold by the "
+                  "stop)."), ""]
+    L += ["![bitcoin demo](btc.svg)", "",
           "## Trades", "", "| time | side | BTC | price | value |", "|---|---|---:|---:|---:|"]
     for t in s["trades"][-30:][::-1]:
         L.append("| %s | %s | %.6f | $%s | %s |" % (t["at"], t["side"], t["qty"],
