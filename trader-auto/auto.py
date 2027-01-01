@@ -235,7 +235,7 @@ def cmd_btc(cfg, args):
     acct.save()
     bt = None
     try:
-        d, c, _ = btc.daily_closes(rng="max")
+        d, c, _ = btc.daily_closes(rng="10y")   # "max" comes back monthly
         bt = btc.backtest(d, c)
     except (net.NetError, ValueError) as exc:
         print("btc backtest skipped: %s" % exc, file=sys.stderr)
