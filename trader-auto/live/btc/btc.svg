@@ -2,19 +2,19 @@
 <rect width="100%" height="100%" fill="#000000"/>
 <text x="70" y="24" font-size="16" font-weight="bold" fill="#ffffff">Bitcoin demo: €3,000.00 (+0.00%)</text>
 <line x1="70" x2="800" y1="40.0" y2="40.0" stroke="#222222"/>
-<text x="6" y="44.0" fill="#aaaaaa">€3,001</text>
+<text x="6" y="44.0" fill="#aaaaaa">€3,009</text>
 <line x1="70" x2="800" y1="95.0" y2="95.0" stroke="#222222"/>
-<text x="6" y="99.0" fill="#aaaaaa">€3,001</text>
+<text x="6" y="99.0" fill="#aaaaaa">€3,006</text>
 <line x1="70" x2="800" y1="150.0" y2="150.0" stroke="#222222"/>
-<text x="6" y="154.0" fill="#aaaaaa">€3,000</text>
+<text x="6" y="154.0" fill="#aaaaaa">€3,004</text>
 <line x1="70" x2="800" y1="205.0" y2="205.0" stroke="#222222"/>
-<text x="6" y="209.0" fill="#aaaaaa">€2,999</text>
+<text x="6" y="209.0" fill="#aaaaaa">€3,001</text>
 <line x1="70" x2="800" y1="260.0" y2="260.0" stroke="#222222"/>
 <text x="6" y="264.0" fill="#aaaaaa">€2,999</text>
-<polyline fill="none" stroke="#8a8a8a" stroke-dasharray="5 4" stroke-width="1.5" points="70.0,150.0"/>
+<polyline fill="none" stroke="#8a8a8a" stroke-dasharray="5 4" stroke-width="1.5" points="70.0,233.7 800.0,66.3"/>
 <text x="800" y="24" fill="#8a8a8a" text-anchor="end">dashed: just holding bitcoin</text>
-<polyline fill="none" stroke="#2ecc71" stroke-width="2.5" points="70.0,150.0"/>
-<circle cx="70.0" cy="150.0" r="4" fill="#2ecc71"/>
+<polyline fill="none" stroke="#2ecc71" stroke-width="2.5" points="70.0,233.7 800.0,233.7"/>
+<circle cx="800.0" cy="233.7" r="4" fill="#2ecc71"/>
 <text x="70" y="286" fill="#888888">01 Jan 15:37 UTC</text>
-<text x="800" y="286" fill="#888888" text-anchor="end">01 Jan 15:37 UTC</text>
+<text x="800" y="286" fill="#888888" text-anchor="end">01 Jan 16:00 UTC</text>
 </svg>
