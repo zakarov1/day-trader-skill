@@ -11,10 +11,10 @@
 <text x="6" y="209.0" fill="#aaaaaa">€3,003</text>
 <line x1="70" x2="800" y1="260.0" y2="260.0" stroke="#222222"/>
 <text x="6" y="264.0" fill="#aaaaaa">€2,999</text>
-<polyline fill="none" stroke="#8a8a8a" stroke-dasharray="5 4" stroke-width="1.5" points="70.0,241.7 435.0,129.5 800.0,58.3"/>
+<polyline fill="none" stroke="#8a8a8a" stroke-dasharray="5 4" stroke-width="1.5" points="70.0,241.7 313.3,129.5 556.7,58.3 800.0,77.5"/>
 <text x="800" y="24" fill="#8a8a8a" text-anchor="end">dashed: just holding bitcoin</text>
-<polyline fill="none" stroke="#2ecc71" stroke-width="2.5" points="70.0,241.7 435.0,241.7 800.0,241.7"/>
+<polyline fill="none" stroke="#2ecc71" stroke-width="2.5" points="70.0,241.7 313.3,241.7 556.7,241.7 800.0,241.7"/>
 <circle cx="800.0" cy="241.7" r="4" fill="#2ecc71"/>
 <text x="70" y="286" fill="#888888">01 Jan 15:37 UTC</text>
-<text x="800" y="286" fill="#888888" text-anchor="end">01 Jan 16:30 UTC</text>
+<text x="800" y="286" fill="#888888" text-anchor="end">01 Jan 17:00 UTC</text>
 </svg>
