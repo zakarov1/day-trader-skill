@@ -625,6 +625,49 @@ class EndToEnd(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_bitcoin_demo(self):
+        from autotrader import btc
+        import math as _m
+        days = 700
+        base = dt.date(2025, 1, 1)
+        dates = [(base + dt.timedelta(days=i)).isoformat() for i in range(days)]
+        closes = [30000 * (1 + 0.5 * _m.sin(i / 60)) + 20 * i for i in range(days)]
+        self.assertEqual(btc.trend_target([1.0] * 250 + [2.0] * 30, 279), 1.0)
+        self.assertEqual(btc.trend_target([2.0] * 250 + [1.0] * 30, 279), 0.0)
+        self.assertEqual(btc.news_signal([{"title": "Exchange hacked, $200m stolen", "age_h": 2},
+                                          {"title": "ETF inflows hit record", "age_h": 1}])[0],
+                         "bad")
+        self.assertEqual(btc.news_signal([{"title": "Bitcoin ETF inflows surge", "age_h": 3}])[0],
+                         "good")
+        self.assertEqual(btc.news_signal([{"title": "Bitcoin hacked", "age_h": 20}])[0], "none")
+        self.assertEqual(btc.apply_news(0.0, "good"), 0.0)       # news never buys a downtrend
+        self.assertEqual(btc.apply_news(1.0, "bad"), 0.5)
+        bt = btc.backtest(dates, closes, start="2025-06-01")
+        a, h = btc.stats(bt["strategy"]), btc.stats(bt["hold"])
+        self.assertGreater(a["max_dd"], -0.40)                   # the stop limits the drop
+        self.assertLess(h["max_dd"], a["max_dd"])
+        ts = [int((dt.datetime.fromisoformat(d) - dt.datetime(1970, 1, 1)).total_seconds())
+              for d in dates]
+
+        def get(url, **kw):
+            return {"chart": {"result": [{"timestamp": ts, "meta": {"regularMarketPrice":
+                                                                    closes[-1]},
+                                          "indicators": {"quote": [{"close": closes}]}}]}}
+        tmp = tempfile.mkdtemp()
+        try:
+            acct = btc.BtcAccount(os.path.join(tmp, "account.json"), 3000, "EUR")
+            now = dt.datetime.fromisoformat(dates[-1]) + dt.timedelta(hours=15)
+            rec = btc.run_round(acct, now, get=get, news_items=[], fx=1.1)
+            self.assertAlmostEqual(acct.equity(closes[-1], 1.1), 3000, delta=10)
+            acct.save()
+            btc.write_report(tmp, acct, bt)
+            md = open(os.path.join(tmp, "BTC.md"), encoding="utf-8").read()
+            self.assertIn("Just holding bitcoin", md)
+            self.assertIn('fill="#000000"', open(os.path.join(tmp, "btc.svg")).read())
+            self.assertIn(rec["trend"], (0.0, 0.5, 1.0))
+        finally:
+            shutil.rmtree(tmp)
+
     def test_ny_clock(self):
         self.assertEqual(engine.ny_now(dt.datetime(2026, 7, 1, 14, 0)).hour, 10)
         self.assertEqual(engine.ny_now(dt.datetime(2026, 12, 1, 14, 0)).hour, 9)

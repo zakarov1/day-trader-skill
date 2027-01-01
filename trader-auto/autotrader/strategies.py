@@ -255,6 +255,34 @@ class CryptoTrend(Strategy):
         return inverse_vol(panel, i, pick, target_vol=0.40, cap=0.5)
 
 
+class BitcoinHold(Strategy):
+    name = "bitcoin_hold"
+    description = "Bitcoin, bought and held (only used as a fixed sleeve)."
+
+    def universe(self):
+        return ["BTC-USD"]
+
+    def compute(self, panel, i):
+        return {"BTC-USD": 1.0} if panel.has("BTC-USD", i) else {}
+
+
+class BitcoinTrend(Strategy):
+    name = "bitcoin_trend"
+    rebalance_every = 1
+    description = ("Bitcoin trend: hold BTC while it is above its 100-day average and the "
+                   "20-day average is above the 100-day; otherwise cash. Fixed sleeve.")
+
+    def universe(self):
+        return ["BTC-USD"]
+
+    def compute(self, panel, i):
+        if not panel.has("BTC-USD", i, 100):
+            return {}
+        px = panel.px("BTC-USD", i)
+        a, b = panel.sma("BTC-USD", 20)[i], panel.sma("BTC-USD", 100)[i]
+        return {"BTC-USD": 1.0} if (a and b and px and px > b and a > b) else {}
+
+
 class RiskParity(Strategy):
     name = "risk_parity"
     rebalance_every = 21
@@ -290,7 +318,7 @@ class SectorRotation(Strategy):
 def rules_strategies():
     return [BuyHoldSPY(), TrendSMA(), TimeSeriesMomentum(), CrossSectionMomentum(),
             DualMomentum(), RSI2MeanReversion(), DonchianBreakout(), LowVolatility(),
-            CryptoTrend(), RiskParity(), SectorRotation()]
+            CryptoTrend(), RiskParity(), SectorRotation(), BitcoinHold(), BitcoinTrend()]
 
 
 def all_universe(strats):
