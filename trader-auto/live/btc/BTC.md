@@ -2,15 +2,15 @@
 
 Paper money, separate from the stock demo. Trades only bitcoin, every 30 minutes, day and night, weekends included. No borrowing: at most 100% in bitcoin.
 
-**€2,957.85** at 2027-01-02 13:30 UTC (started with €3,000.00 on 2027-01-01 15:37 UTC: **-1.40%**, -€42.15).
-Just holding bitcoin from the same moment: **€2,888.48** (-3.72%).
+**€2,958.00** at 2027-01-02 13:30 UTC (started with €3,000.00 on 2027-01-01 15:37 UTC: **-1.40%**, -€42.00).
+Just holding bitcoin from the same moment: **€2,888.93** (-3.70%).
 
-Now: 32% in bitcoin at $47,061. Trend says 0%, news: none.
+Now: 32% in bitcoin at $47,069. Trend says 0%, news: none.
 
 
 ## Manual buy (your choice, outside the rule)
 
-Bought 0.021428 BTC at $49,146 on 2027-01-01 18:00 UTC for €1,000.00 (fee €2.00). Worth €956.38 now: **-4.36%**. Held apart until the trend turns fully up or the 25% stop hits.
+Bought 0.021428 BTC at $49,146 on 2027-01-01 18:00 UTC for €1,000.00 (fee €2.00). Worth €956.53 now: **-4.35%**. Held apart until the trend turns fully up or the 25% stop hits.
 
 ![bitcoin demo](btc.svg)
 
@@ -38,6 +38,6 @@ Latest headlines checked:
 | | per year | total | worst drop | swings (vol) | last 12 months |
 |---|---:|---:|---:|---:|---:|
 | this bot | +30.5% | +742% | -58.6% | 39% | -7.4% |
-| just holding bitcoin | +36.7% | +1124% | -76.6% | 61% | -47.7% |
+| just holding bitcoin | +36.7% | +1125% | -76.6% | 61% | -47.7% |
 
 Rules: trend from the 20/50/200-day averages; bad news halves the position, good news adds 25 points only in an uptrend; 25% below the peak it sells everything and waits for the trend to turn up again. Not financial advice.
