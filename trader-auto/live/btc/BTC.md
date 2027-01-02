@@ -2,15 +2,15 @@
 
 Paper money, separate from the stock demo. Trades only bitcoin, every 30 minutes, day and night, weekends included. No borrowing: at most 100% in bitcoin.
 
-**€2,960.66** at 2027-01-02 02:30 UTC (started with €3,000.00 on 2027-01-01 15:37 UTC: **-1.31%**, -€39.34).
-Just holding bitcoin from the same moment: **€2,896.96** (-3.43%).
+**€2,960.53** at 2027-01-02 02:30 UTC (started with €3,000.00 on 2027-01-01 15:37 UTC: **-1.32%**, -€39.47).
+Just holding bitcoin from the same moment: **€2,896.55** (-3.45%).
 
-Now: 32% in bitcoin at $47,200. Trend says 0%, news: none.
+Now: 32% in bitcoin at $47,193. Trend says 0%, news: none.
 
 
 ## Manual buy (your choice, outside the rule)
 
-Bought 0.021428 BTC at $49,146 on 2027-01-01 18:00 UTC for €1,000.00 (fee €2.00). Worth €959.19 now: **-4.08%**. Held apart until the trend turns fully up or the 25% stop hits.
+Bought 0.021428 BTC at $49,146 on 2027-01-01 18:00 UTC for €1,000.00 (fee €2.00). Worth €959.05 now: **-4.09%**. Held apart until the trend turns fully up or the 25% stop hits.
 
 ![bitcoin demo](btc.svg)
 
