@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" font-family="Helvetica,Arial,sans-serif" font-size="12">
 <rect width="100%" height="100%" fill="#000000"/>
-<text x="70" y="24" font-size="16" font-weight="bold" fill="#ffffff">Bitcoin demo: €2,963.15 (-1.23%)</text>
+<text x="70" y="24" font-size="16" font-weight="bold" fill="#ffffff">Bitcoin demo: €2,949.08 (-1.70%)</text>
 <line x1="70" x2="800" y1="40.0" y2="40.0" stroke="#222222"/>
-<text x="6" y="44.0" fill="#aaaaaa">€3,032</text>
+<text x="6" y="44.0" fill="#aaaaaa">€3,035</text>
 <line x1="70" x2="800" y1="95.0" y2="95.0" stroke="#222222"/>
-<text x="6" y="99.0" fill="#aaaaaa">€2,995</text>
+<text x="6" y="99.0" fill="#aaaaaa">€2,987</text>
 <line x1="70" x2="800" y1="150.0" y2="150.0" stroke="#222222"/>
-<text x="6" y="154.0" fill="#aaaaaa">€2,958</text>
+<text x="6" y="154.0" fill="#aaaaaa">€2,940</text>
 <line x1="70" x2="800" y1="205.0" y2="205.0" stroke="#222222"/>
-<text x="6" y="209.0" fill="#aaaaaa">€2,922</text>
+<text x="6" y="209.0" fill="#aaaaaa">€2,892</text>
 <line x1="70" x2="800" y1="260.0" y2="260.0" stroke="#222222"/>
-<text x="6" y="264.0" fill="#aaaaaa">€2,885</text>
-<polyline fill="none" stroke="#8a8a8a" stroke-dasharray="5 4" stroke-width="1.5" points="70.0,87.4 110.6,76.0 151.1,68.7 191.7,70.6 232.2,58.3 272.8,66.2 313.3,74.4 353.9,83.9 394.4,75.0 435.0,76.4 475.6,94.1 516.1,97.8 556.7,99.0 597.2,184.0 637.8,191.7 678.3,188.8 718.9,216.1 759.4,241.7 800.0,233.9"/>
+<text x="6" y="264.0" fill="#aaaaaa">€2,844</text>
+<polyline fill="none" stroke="#8a8a8a" stroke-dasharray="5 4" stroke-width="1.5" points="70.0,80.6 108.4,71.8 146.8,66.3 185.3,67.8 223.7,58.3 262.1,64.3 300.5,70.6 338.9,78.0 377.4,71.1 415.8,72.2 454.2,85.7 492.6,88.6 531.1,89.5 569.5,154.6 607.9,160.5 646.3,158.3 684.7,179.2 723.2,198.8 761.6,192.8 800.0,241.7"/>
 <text x="800" y="24" fill="#8a8a8a" text-anchor="end">dashed: just holding bitcoin</text>
-<polyline fill="none" stroke="#ff5c5c" stroke-width="2.5" points="70.0,87.4 110.6,87.4 151.1,87.4 191.7,87.4 232.2,87.4 272.8,90.4 313.3,93.2 353.9,96.3 394.4,93.4 435.0,93.8 475.6,99.7 516.1,100.9 556.7,101.3 597.2,129.4 637.8,132.0 678.3,127.8 718.9,136.8 759.4,145.3 800.0,142.7"/>
-<circle cx="800.0" cy="142.7" r="4" fill="#ff5c5c"/>
+<polyline fill="none" stroke="#ff5c5c" stroke-width="2.5" points="70.0,80.6 108.4,80.6 146.8,80.6 185.3,80.6 223.7,80.6 262.1,82.9 300.5,85.0 338.9,87.4 377.4,85.2 415.8,85.5 454.2,90.0 492.6,91.0 531.1,91.3 569.5,112.8 607.9,114.8 646.3,111.5 684.7,118.4 723.2,124.9 761.6,123.0 800.0,139.1"/>
+<circle cx="800.0" cy="139.1" r="4" fill="#ff5c5c"/>
 <text x="70" y="286" fill="#888888">01 Jan 15:37 UTC</text>
-<text x="800" y="286" fill="#888888" text-anchor="end">02 Jan 00:00 UTC</text>
+<text x="800" y="286" fill="#888888" text-anchor="end">02 Jan 00:30 UTC</text>
 </svg>
