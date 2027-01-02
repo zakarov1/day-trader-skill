@@ -2,15 +2,15 @@
 
 Paper money, separate from the stock demo. Trades only bitcoin, every 30 minutes, day and night, weekends included. No borrowing: at most 100% in bitcoin.
 
-**€2,950.83** at 2027-01-02 08:00 UTC (started with €3,000.00 on 2027-01-01 15:37 UTC: **-1.64%**, -€49.17).
-Just holding bitcoin from the same moment: **€2,867.25** (-4.43%).
+**€2,953.83** at 2027-01-02 08:30 UTC (started with €3,000.00 on 2027-01-01 15:37 UTC: **-1.54%**, -€46.17).
+Just holding bitcoin from the same moment: **€2,876.32** (-4.12%).
 
-Now: 32% in bitcoin at $46,715. Trend says 0%, news: none.
+Now: 32% in bitcoin at $46,863. Trend says 0%, news: none.
 
 
 ## Manual buy (your choice, outside the rule)
 
-Bought 0.021428 BTC at $49,146 on 2027-01-01 18:00 UTC for €1,000.00 (fee €2.00). Worth €949.35 now: **-5.07%**. Held apart until the trend turns fully up or the 25% stop hits.
+Bought 0.021428 BTC at $49,146 on 2027-01-01 18:00 UTC for €1,000.00 (fee €2.00). Worth €952.35 now: **-4.76%**. Held apart until the trend turns fully up or the 25% stop hits.
 
 ![bitcoin demo](btc.svg)
 
@@ -28,9 +28,9 @@ Latest headlines checked:
 
 - Crypto Market Today, Jan. 1: Bitcoin Starts 2027 in the Red After a Brutal Year. Can Crypto Stage a Comeback? (Motley Fool, 10h ago)
 - Strategy's Real Risk: Even 1.5x Bitcoin Swings Since 2024 (Trefis, 40h ago)
-- BC-Most Active Stocks (Associated Press, 40h ago)
-- The Zacks Analyst Blog Highlights IBIT, FBTC,BTC and MSBT (Zacks, 49h ago)
-- Bitcoin ETFs to Buy on the Dip as 2027 Price Forecasts Stretch to $150,000 (Zacks, 65h ago)
+- BC-Most Active Stocks (Associated Press, 41h ago)
+- The Zacks Analyst Blog Highlights IBIT, FBTC,BTC and MSBT (Zacks, 50h ago)
+- Bitcoin ETFs to Buy on the Dip as 2027 Price Forecasts Stretch to $150,000 (Zacks, 66h ago)
 - BlackRock Canada Announces Final December Cash Distributions for iShares ETFs (CanadianMarkets.news, 75h ago)
 
 ## Backtest since 2019-01-02 (daily closes; trend + 25% stop, fees included; the news rule is NOT in it)
@@ -38,6 +38,6 @@ Latest headlines checked:
 | | per year | total | worst drop | swings (vol) | last 12 months |
 |---|---:|---:|---:|---:|---:|
 | this bot | +30.5% | +742% | -58.6% | 39% | -7.4% |
-| just holding bitcoin | +36.6% | +1115% | -76.6% | 61% | -48.1% |
+| just holding bitcoin | +36.7% | +1119% | -76.6% | 61% | -47.9% |
 
 Rules: trend from the 20/50/200-day averages; bad news halves the position, good news adds 25 points only in an uptrend; 25% below the peak it sells everything and waits for the trend to turn up again. Not financial advice.
